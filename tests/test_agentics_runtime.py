@@ -77,6 +77,14 @@ def test_agentics_runtime_retrieves_ske_and_persists_validated_plan(tmp_path):
         assert [event["stage"] for event in result["trace"]][-2:] == [
             "workflow_validation", "plan_persisted",
         ]
+        import json
+        from pathlib import Path
+        from jsonschema import Draft202012Validator
+        trace_schema = json.loads(Path(
+            "services/ai/schemas/agentics-trace-v1.schema.json"
+        ).read_text())
+        for event in result["trace"]:
+            Draft202012Validator(trace_schema).validate(event)
     finally:
         platform.close()
 
@@ -194,6 +202,13 @@ def test_answer_composer_requires_real_artifact_fields(tmp_path):
         assert report["statements"][0]["value"] == "ACDE"
         assert report["statements"][0]["evidence"]["artifact_sha256"] == artifact.digest
         assert "does not prove" in report["limitations"][0]
+        import json
+        from pathlib import Path
+        from jsonschema import Draft202012Validator
+        report_schema = json.loads(Path(
+            "services/ai/schemas/agentics-grounded-report-v1.schema.json"
+        ).read_text())
+        Draft202012Validator(report_schema).validate(report)
     finally:
         platform.close()
 
