@@ -27,7 +27,44 @@
       "minItems": 1,
       "maxItems": 256,
       "items": {
-        "$ref": "agentics-trace-v1.schema.json"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "stage",
+          "status",
+          "elapsed_ms",
+          "details"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "enum": [
+              "started",
+              "completed",
+              "required",
+              "failed",
+              "cancelled",
+              "skipped"
+            ]
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "details": {
+            "type": "object"
+          }
+        }
       }
     }
   }
