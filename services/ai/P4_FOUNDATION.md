@@ -1,6 +1,6 @@
 # Agentics Molecularis — P4 integrated runtime
 
-**Engineering status:** Implemented on `agentics/p4-completion`; awaiting branch CI.  
+**Engineering status:** Implemented and CI-verified on `agentics/p4-completion` at `3e1d2da34656167453a6a02a7d9c00a8bd508381`. GitHub Actions [run #46663153000](https://github.com/AssayFlux/Molecularis/actions/runs/46663153000): all four jobs passed; core suite 933 passed / 12 skipped; sequence, genomics and chemistry optional profiles passed; dependency audit, schema validation, Ruff, compilation and benchmark smoke steps passed.  
 **Scientific acceptance:** Not yet accepted. This is an orchestration implementation, not a scientifically validated autonomous researcher.
 
 ## Integrated architecture
