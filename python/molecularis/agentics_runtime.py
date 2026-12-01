@@ -295,10 +295,45 @@ class AgenticsRuntime:
         )
         return result
 
-    @staticmethod
-    def compose_answer(statements: list[EvidenceStatement], artifacts: Mapping[str, Any]) -> dict[str, Any]:
-        """Render artifact-backed values only; labels are not treated as verified entailments."""
-        return compose_grounded_report(statements, artifacts)
+    def compose_answer(self, statements: list[EvidenceStatement]) -> dict[str, Any]:
+        """Resolve evidence only from verified Core artifacts, never caller-supplied values."""
+        if not isinstance(statements, list) or len(statements) > 100:
+            raise ValidationError("answer statements must be a list of at most 100 items")
+        artifacts: dict[str, Any] = {}
+        metadata: dict[str, dict[str, Any]] = {}
+        for statement in statements:
+            if not isinstance(statement, EvidenceStatement):
+                raise ValidationError("answer statements must be EvidenceStatement values")
+            artifact = self.platform.store.get(statement.artifact_id)
+            if artifact.size_bytes > self.budget.max_bytes:
+                raise ValidationError("evidence artifact exceeds the configured byte budget")
+            raw = b"".join(self.platform.store.read(statement.artifact_id, budget=self.budget))
+            try:
+                def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+                    result: dict[str, Any] = {}
+                    for key, value in pairs:
+                        if key in result:
+                            raise ValueError("duplicate JSON object key")
+                        result[key] = value
+                    return result
+                artifacts[statement.artifact_id] = json.loads(
+                    raw.decode("utf-8"), object_pairs_hook=unique,
+                    parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)),
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
+                raise ValidationError("evidence artifact is not strict JSON") from exc
+            metadata[statement.artifact_id] = {
+                "artifact_sha256": artifact.digest, "schema_id": artifact.schema_id,
+                "media_type": artifact.media_type,
+            }
+        report = compose_grounded_report(statements, artifacts)
+        for item in report["statements"]:
+            item["evidence"].update(metadata[item["evidence"]["artifact_id"]])
+        report["limitations"].append(
+            "Evidence values were resolved from the Core ArtifactStore; labels are headings, "
+            "not independently verified scientific conclusions."
+        )
+        return report
 
 
 __all__ = ["AgenticsRuntime", "CancellationToken", "DeterministicMockProvider",
