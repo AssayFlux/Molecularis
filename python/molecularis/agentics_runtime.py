@@ -15,7 +15,7 @@ from typing import Any, Callable, Mapping
 
 from .agentics import AgenticsIntent, EvidenceStatement, compose_grounded_report, interpret_request, rank_capabilities
 from .ai import AIPlan, ExecutionApproval, MolecularisAI
-from .knowledge import ScientificKnowledgeEngine
+from .knowledge import ScientificKnowledgeEngine, SourcePermission
 from .platform.contracts import ArtifactNotFound, Budget, ExecutionContext, ValidationError
 from .workflows_service import WorkflowDocument
 
@@ -128,6 +128,7 @@ class AgenticsRuntime:
         self, platform: Any, knowledge: ScientificKnowledgeEngine, provider: Callable[[PlannerRequest], Mapping[str, Any]],
         schemas: JSONSchemaCatalog, *, budget: Budget | None = None,
         max_operations: int = 25, max_planning_iterations: int = 1,
+        provider_mode: str = "local",
     ) -> None:
         if getattr(getattr(platform, "state", None), "value", None) != "ready":
             raise ValidationError("Agentics requires a ready Molecularis platform")
@@ -137,6 +138,8 @@ class AgenticsRuntime:
             raise TypeError("provider must be a callable provider adapter")
         if not isinstance(schemas, JSONSchemaCatalog):
             raise TypeError("schemas must be a JSONSchemaCatalog")
+        if provider_mode != "local":
+            raise ValidationError("external provider egress is disabled pending P0 institutional approval")
         if (isinstance(max_operations, bool) or not isinstance(max_operations, int)
                 or not 1 <= max_operations <= 100
                 or isinstance(max_planning_iterations, bool) or max_planning_iterations != 1):
@@ -144,6 +147,7 @@ class AgenticsRuntime:
         self.platform, self.knowledge, self.provider, self.schemas = platform, knowledge, provider, schemas
         self.budget = budget or Budget()
         self.max_operations, self.max_planning_iterations = max_operations, max_planning_iterations
+        self.provider_mode = provider_mode
 
     def _retrieve(self, intent: AgenticsIntent) -> dict[str, Any]:
         """Retrieve only installed SKE packages; preserve package/source/evidence identity."""
@@ -294,6 +298,8 @@ class AgenticsRuntime:
                     input_artifacts=inputs,
                     policy={"max_operations": self.max_operations,
                             "max_iterations": self.max_planning_iterations,
+                            "provider_mode": self.provider_mode,
+                            "external_provider_egress": False,
                             "execution_requires_external_one_use_approval": True},
                 )
                 token.check()
