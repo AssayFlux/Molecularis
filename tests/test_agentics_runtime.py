@@ -71,6 +71,16 @@ def test_agentics_runtime_retrieves_ske_and_persists_validated_plan(tmp_path):
         assert result["execution_performed"] is False
         assert result["knowledge"]["packages"][0]["package_id"] == "protein.reference"
         assert result["plan"].workflow.operations[0].capability_id == "protein.inspect.v1"
+        trace_artifact = platform.store.get(result["trace_artifact_id"])
+        assert trace_artifact.parents == (result["plan"].artifact_id,)
+        import json
+        from pathlib import Path
+        from jsonschema import Draft202012Validator
+        trace_report = json.loads(b"".join(platform.store.read(result["trace_artifact_id"])))
+        trace_report_schema = json.loads(Path(
+            "services/ai/schemas/agentics-trace-report-v1.schema.json"
+        ).read_text())
+        Draft202012Validator(trace_report_schema).validate(trace_report)
         assert provider.calls == 1
         assert provider.last_request is not None
         assert len(provider.last_request.capabilities) == 1
@@ -272,7 +282,8 @@ def test_agentics_versioned_contract_schemas_validate_runtime_payloads():
     intent_schema = json.loads((schema_dir / "agentics-intent-v1.schema.json").read_text())
     trace_schema = json.loads((schema_dir / "agentics-trace-v1.schema.json").read_text())
     report_schema = json.loads((schema_dir / "agentics-grounded-report-v1.schema.json").read_text())
-    for schema in (intent_schema, trace_schema, report_schema):
+    trace_report_schema = json.loads((schema_dir / "agentics-trace-report-v1.schema.json").read_text())
+    for schema in (intent_schema, trace_schema, report_schema, trace_report_schema):
         Draft202012Validator.check_schema(schema)
     intent = interpret_request("Analyze protein sequence motifs")
     Draft202012Validator(intent_schema).validate({
