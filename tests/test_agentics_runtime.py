@@ -74,6 +74,8 @@ def test_agentics_runtime_retrieves_ske_and_persists_validated_plan(tmp_path):
         assert provider.calls == 1
         assert provider.last_request is not None
         assert len(provider.last_request.capabilities) == 1
+        assert provider.last_request.policy["provider_mode"] == "local"
+        assert provider.last_request.policy["external_provider_egress"] is False
         assert [event["stage"] for event in result["trace"]][-2:] == [
             "workflow_validation", "plan_persisted",
         ]
@@ -290,6 +292,18 @@ def test_agentics_planning_is_single_pass_and_explicitly_bounded(tmp_path):
             AgenticsRuntime(
                 platform, runtime.knowledge, provider, runtime.schemas,
                 max_planning_iterations=2,
+            )
+    finally:
+        platform.close()
+
+
+def test_agentics_disables_external_provider_egress_pending_p0(tmp_path):
+    platform, artifact, provider, runtime = _runtime(tmp_path)
+    try:
+        with pytest.raises(ValidationError, match="external provider egress is disabled"):
+            AgenticsRuntime(
+                platform, runtime.knowledge, provider, runtime.schemas,
+                provider_mode="external",
             )
     finally:
         platform.close()
