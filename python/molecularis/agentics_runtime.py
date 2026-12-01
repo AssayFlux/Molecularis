@@ -170,6 +170,7 @@ class AgenticsRuntime:
                 continue
             packages.append({"package_id": package_id, "version": version,
                              "domain": domain, "content_sha256": package.content_sha256,
+                             "metadata": dict(package.metadata),
                              "source_ids": [x.source_id for x in package.sources]})
             concepts.extend({"concept_id": x.concept_id, "domain": x.domain,
                              "label": x.label, "definition": x.definition,
