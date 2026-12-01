@@ -72,6 +72,8 @@ def test_agentics_runtime_retrieves_ske_and_persists_validated_plan(tmp_path):
         assert result["knowledge"]["packages"][0]["package_id"] == "protein.reference"
         assert result["plan"].workflow.operations[0].capability_id == "protein.inspect.v1"
         assert provider.calls == 1
+        assert provider.last_request is not None
+        assert len(provider.last_request.capabilities) == 1
         assert [event["stage"] for event in result["trace"]][-2:] == [
             "workflow_validation", "plan_persisted",
         ]
@@ -172,6 +174,9 @@ def test_retrieved_prompt_injection_is_data_not_policy(tmp_path):
         assert result["knowledge"]["concepts"][0]["definition"] == hostile
         assert "not instructions" in result["knowledge"]["notice"]
         assert provider.calls == 1
+        assert provider.last_request is not None
+        assert hostile in provider.last_request.knowledge["concepts"][0]["definition"]
+        assert "not instructions" in provider.last_request.knowledge["notice"]
     finally:
         platform.close()
 
