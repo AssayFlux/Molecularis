@@ -158,8 +158,26 @@ class AgenticsRuntime:
                              "domain": domain, "content_sha256": package.content_sha256,
                              "source_ids": [x.source_id for x in package.sources]})
             concepts.extend({"concept_id": x.concept_id, "domain": x.domain,
-                             "label": x.label, "definition": x.definition}
+                             "label": x.label, "definition": x.definition,
+                             "synonyms": list(x.synonyms)}
                             for x in package.concepts)
+            entities.extend({"entity_id": x.entity_id, "entity_type": x.entity_type,
+                             "domain": x.domain, "label": x.label,
+                             "concept_ids": list(x.concept_ids),
+                             "external_identifiers": dict(x.external_identifiers),
+                             "properties": dict(x.properties)}
+                            for x in package.entities)
+            relations.extend({"relation_id": x.relation_id, "subject_id": x.subject_id,
+                              "predicate": x.predicate, "object_id": x.object_id,
+                              "domain": x.domain, "evidence_ids": list(x.evidence_ids),
+                              "qualifiers": dict(x.qualifiers)}
+                             for x in package.relations)
+            sources.extend({"source_id": x.source_id, "source_type": x.source_type,
+                            "locator": x.locator, "title": x.title,
+                            "publisher": x.publisher, "version": x.version,
+                            "content_sha256": x.content_sha256, "license_id": x.license_id,
+                            "permission": x.permission.value}
+                           for x in package.sources)
             equations.extend({"equation_id": x.equation_id, "domain": x.domain,
                               "label": x.label, "expression": x.expression,
                               "assumptions": list(x.assumptions), "applicability": x.applicability,
