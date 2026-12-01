@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/agentics-trace-v1.schema.json",
+  "title": "Agentics trace event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sequence",
+    "stage",
+    "status",
+    "elapsed_ms",
+    "details"
+  ],
+  "properties": {
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "status": {
+      "enum": [
+        "started",
+        "completed",
+        "required",
+        "failed",
+        "cancelled",
+        "skipped"
+      ]
+    },
+    "elapsed_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "details": {
+      "type": "object"
+    }
+  }
+}
