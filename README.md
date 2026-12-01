@@ -286,7 +286,7 @@ It does not replace scientific engines, execute arbitrary model-generated code o
 <details>
 <summary><strong>AI implementation status and technical notes</strong></summary>
 
-The model-agnostic planning and approval-gated execution framework is implemented in `python/molecularis/ai.py`; the integrated Agentics runtime in `python/molecularis/agentics_runtime.py` connects deterministic intent, SKE retrieval, request-scoped A–N capability selection, JSON-Schema-constrained Workflow v1 planning, Core artifact-grounded answers and the existing one-use approval gate. A deterministic mock provider and P4 regression/evaluation suite are included. See [P4 implementation and acceptance status](services/ai/P4_FOUNDATION.md). The provider interface is pluggable rather than a shipped hosted LLM, and scientific/institutional acceptance remains pending.
+The model-agnostic planning and approval-gated execution framework is implemented in `python/molecularis/ai.py`; the integrated Agentics runtime in `python/molecularis/agentics_runtime.py` connects deterministic intent, permission-aware SKE retrieval, request-scoped A–N capability selection, JSON-Schema-constrained Workflow v1 planning, durable Core traces, artifact-grounded answers and the existing one-use approval gate. A deterministic mock provider and P4 regression/evaluation suite are included. Provider execution is local-only; external egress is disabled pending P0 institutional approval. See [P4 implementation and acceptance status](services/ai/P4_FOUNDATION.md). No hosted LLM is shipped, and scientific/institutional acceptance remains pending.
 
 Still required for a complete AI product:
 
