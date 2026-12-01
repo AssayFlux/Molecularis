@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/agentics-intent-v1.schema.json",
+  "title": "Agentics intent frame v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request",
+    "task_kind",
+    "domains",
+    "construction_mode",
+    "objective",
+    "constraints",
+    "requested_outputs",
+    "clarification_questions",
+    "confidence"
+  ],
+  "properties": {
+    "request": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768
+    },
+    "task_kind": {
+      "enum": [
+        "explain",
+        "analyze",
+        "compare",
+        "construct",
+        "simulate",
+        "workflow"
+      ]
+    },
+    "domains": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "molecular",
+          "sequence",
+          "structure",
+          "chemistry",
+          "protein",
+          "genomics",
+          "dna_rna",
+          "simulation",
+          "kinetics",
+          "omics",
+          "phylogeny",
+          "pharmacogenomics",
+          "cohorts",
+          "workflows"
+        ]
+      }
+    },
+    "construction_mode": {
+      "enum": [
+        "none",
+        "reconstruction",
+        "generalization",
+        "exploration"
+      ]
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32768
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "requested_outputs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 64
+      }
+    },
+    "clarification_questions": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
+    },
+    "confidence": {
+      "const": "heuristic"
+    }
+  }
+}
