@@ -176,13 +176,13 @@ def test_answer_composer_requires_real_artifact_fields(tmp_path):
     try:
         with pytest.raises(ValidationError):
             runtime.compose_answer(
-                [EvidenceStatement("A fabricated conclusion", "missing", "/value")], {},
+                [EvidenceStatement("A fabricated conclusion", "missing", "/value")],
             )
         report = runtime.compose_answer(
-            [EvidenceStatement("Recorded input", "input-1", "/sequence")],
-            {"input-1": {"sequence": "ACDE"}},
+            [EvidenceStatement("Recorded input", artifact.artifact_id, "/sequence")],
         )
         assert report["statements"][0]["value"] == "ACDE"
+        assert report["statements"][0]["evidence"]["artifact_sha256"] == artifact.digest
         assert "does not prove" in report["limitations"][0]
     finally:
         platform.close()
