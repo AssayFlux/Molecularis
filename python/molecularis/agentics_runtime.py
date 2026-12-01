@@ -124,12 +124,11 @@ class AgenticsRuntime:
             raise TypeError("provider must be a callable provider adapter")
         if not isinstance(schemas, JSONSchemaCatalog):
             raise TypeError("schemas must be a JSONSchemaCatalog")
-        if not 1 <= max_operations <= 100 or not 1 <= max_planning_iterations <= 3:
-            raise ValidationError("Agentics operation/iteration limits are outside safe bounds")
+        if not 1 <= max_operations <= 100 or max_planning_iterations != 1:
+            raise ValidationError("Agentics supports 1..100 operations and exactly one provider planning pass")
         self.platform, self.knowledge, self.provider, self.schemas = platform, knowledge, provider, schemas
         self.budget = budget or Budget()
         self.max_operations, self.max_planning_iterations = max_operations, max_planning_iterations
-        self._active: set[str] = set()
 
     def _retrieve(self, intent: AgenticsIntent) -> dict[str, Any]:
         """Retrieve only installed SKE packages; preserve package/source/evidence identity."""
@@ -273,12 +272,28 @@ class AgenticsRuntime:
 
     def execute(self, plan: AIPlan, *, input_artifacts: Mapping[str, str],
                 approval: ExecutionApproval, approval_verifier: Callable[..., bool],
-                context: ExecutionContext | None = None) -> dict[str, Any]:
-        """Delegate to MolecularisAI; never execute on plan creation or provider response."""
+                context: ExecutionContext | None = None,
+                cancellation: CancellationToken | None = None) -> dict[str, Any]:
+        """Delegate to MolecularisAI; cancellation is cooperative at call boundaries."""
+        token = cancellation or CancellationToken()
+        started = time.monotonic()
+        token.check()
         ai = MolecularisAI(self.platform, lambda *_: {}, planner_id="agentics-execution",
                            budget=self.budget, max_operations=self.max_operations)
-        return ai.execute(plan, input_artifacts=input_artifacts, approval=approval,
-                          approval_verifier=approval_verifier, context=context)
+        result = ai.execute(plan, input_artifacts=input_artifacts, approval=approval,
+                            approval_verifier=approval_verifier, context=context)
+        token.check()
+        result["agentics_trace"] = [
+            asdict(TraceEvent(0, "approved_execution", "completed",
+                              int((time.monotonic() - started) * 1000),
+                              {"run_id": result.get("run_id"),
+                               "approval_id": result.get("approval_id")})),
+        ]
+        result["cancellation_semantics"] = (
+            "Cancellation is checked before and after the Core execution call; "
+            "it cannot preempt a handler already running."
+        )
+        return result
 
     @staticmethod
     def compose_answer(statements: list[EvidenceStatement], artifacts: Mapping[str, Any]) -> dict[str, Any]:
