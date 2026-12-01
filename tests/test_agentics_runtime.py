@@ -84,6 +84,10 @@ def test_agentics_runtime_retrieves_ske_and_persists_validated_plan(tmp_path):
         assert provider.calls == 1
         assert provider.last_request is not None
         assert len(provider.last_request.capabilities) == 1
+        assert provider.last_request.capabilities[0]["input_schema_document"]["additionalProperties"] is False
+        assert provider.last_request.capabilities[0]["output_schema_document"]["required"] == [
+            "inspected", "source",
+        ]
         assert provider.last_request.policy["provider_mode"] == "local"
         assert provider.last_request.policy["external_provider_egress"] is False
         assert [event["stage"] for event in result["trace"]][-2:] == [
