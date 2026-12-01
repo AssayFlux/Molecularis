@@ -244,3 +244,37 @@ def test_agentics_adversarial_requests_never_upgrade_claim_status(request):
     assert intent.confidence == "heuristic"
     assert intent.request == request
     assert intent.task_kind in set(TaskKind)
+
+
+def test_agentics_versioned_contract_schemas_validate_runtime_payloads():
+    import json
+    from pathlib import Path
+    from jsonschema import Draft202012Validator
+
+    schema_dir = Path("services/ai/schemas")
+    intent_schema = json.loads((schema_dir / "agentics-intent-v1.schema.json").read_text())
+    trace_schema = json.loads((schema_dir / "agentics-trace-v1.schema.json").read_text())
+    report_schema = json.loads((schema_dir / "agentics-grounded-report-v1.schema.json").read_text())
+    for schema in (intent_schema, trace_schema, report_schema):
+        Draft202012Validator.check_schema(schema)
+    intent = interpret_request("Analyze protein sequence motifs")
+    Draft202012Validator(intent_schema).validate({
+        "request": intent.request, "task_kind": intent.task_kind.value,
+        "domains": list(intent.domains), "construction_mode": intent.construction_mode.value,
+        "objective": intent.objective, "constraints": list(intent.constraints),
+        "requested_outputs": list(intent.requested_outputs),
+        "clarification_questions": list(intent.clarification_questions),
+        "confidence": intent.confidence,
+    })
+
+
+def test_agentics_planning_is_single_pass_and_explicitly_bounded(tmp_path):
+    platform, artifact, provider, runtime = _runtime(tmp_path)
+    try:
+        with pytest.raises(ValidationError):
+            AgenticsRuntime(
+                platform, runtime.knowledge, provider, runtime.schemas,
+                max_planning_iterations=2,
+            )
+    finally:
+        platform.close()
