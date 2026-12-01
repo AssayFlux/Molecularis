@@ -16,7 +16,7 @@ from typing import Any, Callable, Mapping
 from .agentics import AgenticsIntent, EvidenceStatement, compose_grounded_report, interpret_request, rank_capabilities
 from .ai import AIPlan, ExecutionApproval, MolecularisAI
 from .knowledge import ScientificKnowledgeEngine
-from .platform.contracts import Budget, ExecutionContext, ValidationError
+from .platform.contracts import ArtifactNotFound, Budget, ExecutionContext, ValidationError
 from .workflows_service import WorkflowDocument
 
 _MAX_KNOWLEDGE_ITEMS = 200
@@ -342,7 +342,11 @@ class AgenticsRuntime:
         for statement in statements:
             if not isinstance(statement, EvidenceStatement):
                 raise ValidationError("answer statements must be EvidenceStatement values")
-            artifact = self.platform.store.get(statement.artifact_id)
+            try:
+                artifact = self.platform.store.get(statement.artifact_id)
+            except ArtifactNotFound as exc:
+                raise ValidationError("evidence artifact does not exist in Core ArtifactStore",
+                                      details={"artifact_id": statement.artifact_id}) from exc
             if artifact.size_bytes > min(self.budget.max_bytes, 1_000_000):
                 raise ValidationError("evidence artifact exceeds the 1 MB answer-evidence budget")
             raw = b"".join(self.platform.store.read(statement.artifact_id, budget=self.budget))
