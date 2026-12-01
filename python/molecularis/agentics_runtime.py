@@ -103,9 +103,11 @@ class DeterministicMockProvider:
     def __init__(self, response: Mapping[str, Any]) -> None:
         self._response = json.loads(json.dumps(response, ensure_ascii=False, allow_nan=False))
         self.calls = 0
+        self.last_request: PlannerRequest | None = None
 
     def __call__(self, request: PlannerRequest) -> Mapping[str, Any]:
         self.calls += 1
+        self.last_request = request
         return json.loads(json.dumps(self._response, ensure_ascii=False, allow_nan=False))
 
 
