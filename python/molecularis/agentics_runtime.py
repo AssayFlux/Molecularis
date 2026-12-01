@@ -88,6 +88,11 @@ class JSONSchemaCatalog:
             raise ValidationError("capability JSON Schema is invalid",
                                   details={"schema_id": schema_id}) from exc
 
+    def document(self, schema_id: str) -> dict[str, Any]:
+        """Return a defensive copy of the exact schema contract for provider tool binding."""
+        self.require(schema_id)
+        return json.loads(json.dumps(self._schemas[schema_id], ensure_ascii=False, allow_nan=False))
+
     def validate(self, schema_id: str, value: Any) -> None:
         self.require(schema_id)
         schema = self._schemas[schema_id]
@@ -296,9 +301,20 @@ class AgenticsRuntime:
                 if not ranked:
                     raise ValidationError("no registered capabilities match the request")
                 allowed_ids = {item.capability_id for item in ranked}
+                tool_specs = []
+                for item in catalog:
+                    if item["id"] not in allowed_ids:
+                        continue
+                    self.schemas.require(item["input_schema"])
+                    self.schemas.require(item["output_schema"])
+                    tool_specs.append({
+                        **item,
+                        "input_schema_document": self.schemas.document(item["input_schema"]),
+                        "output_schema_document": self.schemas.document(item["output_schema"]),
+                    })
                 planner_request = PlannerRequest(
                     request_id=request_id, request=request, intent=asdict(intent),
-                    capabilities=tuple(item for item in catalog if item["id"] in allowed_ids),
+                    capabilities=tuple(tool_specs),
                     knowledge=knowledge,
                     input_artifacts=inputs,
                     policy={"max_operations": self.max_operations,
