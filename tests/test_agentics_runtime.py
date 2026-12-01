@@ -8,7 +8,7 @@ from molecularis.agentics_runtime import (
 from molecularis.ai import ExecutionApproval, MolecularisAI
 from molecularis.knowledge import KnowledgePackage, ScientificConcept, ScientificKnowledgeEngine
 from molecularis.platform import Capability, MolecularisPlatform
-from molecularis.platform.contracts import ValidationError
+from molecularis.platform.contracts import ConflictError, ValidationError
 
 
 def _runtime(tmp_path, *, parameters=None, definition="A protein is a scientific entity."):
@@ -117,7 +117,7 @@ def test_agentics_runtime_executes_only_after_existing_one_use_approval(tmp_path
         )
         assert executed["approval_id"] == "approval-1"
         assert executed["result"]["inspection"]["inspected"] is True
-        with pytest.raises(ValidationError):
+        with pytest.raises(ConflictError):
             runtime.execute(
                 plan, input_artifacts=inputs, approval=approval,
                 approval_verifier=lambda *_: True,
