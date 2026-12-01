@@ -11,8 +11,8 @@
 
 1. **Intent:** interpret the request into a typed task/domain frame. The parser is lexical and explicitly marks confidence as heuristic. Ambiguous requests stop for clarification.
 2. **Knowledge:** retrieve only installed Scientific Knowledge Engine packages relevant to the requested domains. Package digests, source IDs, equation assumptions, mechanism references, evidence class/status, uncertainty and applicability are preserved. Retrieved text is labelled untrusted data, never policy.
-3. **Tools:** rank only active registry capabilities and expose only the request-scoped shortlist to the provider. Each proposed operation must use a shortlisted capability with a bound handler.
-4. **Arguments:** validate proposed operation parameters against caller-supplied JSON Schema documents. Validate outputs against the corresponding output schemas after execution. Missing schemas fail closed.
+3. **Tools:** rank only active registry capabilities and expose only the request-scoped shortlist to the provider. Each tool specification includes the exact input and output JSON Schema documents; each proposed operation must use a shortlisted capability with a bound handler.
+4. **Arguments:** validate proposed operation parameters against the registered input JSON Schema and validate outputs against the corresponding output schema after execution. Missing or invalid schemas fail closed.
 5. **Workflow:** parse and validate the exact Workflow v1 contract, topological dependencies, input keys, operation budget and registered capabilities. Persist the plan through existing `MolecularisAI` and Core ArtifactStore with input lineage.
 6. **Approval and execution:** planning never executes. Execution delegates to the existing externally authenticated, single-use approval envelope bound to the exact plan, input identities, capability catalog, resource budget and execution policy. Atomic replay prevention remains in Core.
 7. **Answer:** resolve evidence JSON Pointers from actual Core ArtifactStore artifacts, not caller-supplied data. Reports include artifact digest, schema ID and media type. Labels are headings; the composer does not claim semantic entailment.
