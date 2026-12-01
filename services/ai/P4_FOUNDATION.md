@@ -16,22 +16,23 @@
 5. **Workflow:** parse and validate the exact Workflow v1 contract, topological dependencies, input keys, operation budget and registered capabilities. Persist the plan through existing `MolecularisAI` and Core ArtifactStore with input lineage.
 6. **Approval and execution:** planning never executes. Execution delegates to the existing externally authenticated, single-use approval envelope bound to the exact plan, input identities, capability catalog, resource budget and execution policy. Atomic replay prevention remains in Core.
 7. **Answer:** resolve evidence JSON Pointers from actual Core ArtifactStore artifacts, not caller-supplied data. Reports include artifact digest, schema ID and media type. Labels are headings; the composer does not claim semantic entailment.
-8. **Trace and bounds:** emit ordered stage events, cap trace size and operation count, and use cooperative cancellation between orchestration stages. The existing synchronous Core executor cannot be interrupted once a handler is running; this is not represented as hard cancellation.
+8. **Trace and bounds:** emit ordered stage events, persist the trace as a Core ArtifactStore artifact parented to the validated plan, cap trace/context size and operation count, and use cooperative cancellation between orchestration stages. The existing synchronous Core executor cannot be interrupted once a handler is running; this is not represented as hard cancellation.
 
 ## Provider contract
 
-The runtime accepts a provider-neutral callable receiving a typed `PlannerRequest` containing the bounded request, intent, request-scoped capability shortlist, retrieved SKE context, input artifact IDs and policy limits. `DeterministicMockProvider` supplies a reproducible test/development adapter. No vendor SDK, network call, model weights or automatic provider selection is included. A real provider must be integrated as an explicit adapter and must not bypass workflow/schema/approval checks.
+The runtime accepts a provider-neutral callable receiving a typed `PlannerRequest` containing the bounded request, intent, request-scoped capability shortlist, retrieved SKE context, input artifact IDs and policy limits. It is local-provider-only; external provider egress is explicitly disabled pending P0 institutional approval. SKE packages with unknown or prohibited source permissions are excluded. `DeterministicMockProvider` supplies a reproducible test/development adapter. No vendor SDK, network client, model weights or automatic provider selection is included. A future provider adapter must be explicitly approved and must not bypass workflow/schema/approval checks.
 
 ## Versioned contracts
 
 - `services/ai/schemas/agentics-intent-v1.schema.json`
 - `services/ai/schemas/agentics-trace-v1.schema.json`
 - `services/ai/schemas/agentics-grounded-report-v1.schema.json`
+- `services/ai/schemas/agentics-trace-report-v1.schema.json`
 
 ## Regression and evaluation coverage
 
 - `tests/test_agentics_core.py`: deterministic intent, capability ranking and pointer contracts.
-- `tests/test_agentics_runtime.py`: SKE retrieval, shortlist restriction, schema-constrained planning, approval-gated execution/replay, cancellation boundary, hostile retrieved text, artifact-store answer grounding and schema validation.
+- `tests/test_agentics_runtime.py`: SKE retrieval, shortlist restriction, schema-constrained planning, approval-gated execution/replay, cancellation boundary, hostile retrieved text, durable trace lineage, artifact-store answer grounding and schema validation.
 - 56 deterministic domain/task interpretation cases plus 8 adversarial request cases. These are software-contract tests, not scientific accuracy or model robustness benchmarks.
 
 ## Explicit limitations and next gate
