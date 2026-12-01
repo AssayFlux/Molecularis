@@ -70,20 +70,24 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 
 ## P4 — Agentics orchestration maturity
 
-**Partial implementation:** `python/molecularis/agentics.py` adds deterministic request interpretation, A–N domain hints, clarification questions, registered-capability ranking and artifact-field-grounded value rendering. Tests are in `tests/test_agentics_core.py`. See [P4 foundation report](P4_FOUNDATION.md). This is a first slice only; provider adapter, schema-derived argument construction, SKE-aware planning, traces/cancellation, policy enforcement and 50+ adversarial evaluations remain open. Do not mark P4 passed until the full gate below is evidenced.
+**Engineering implementation:** the P4 runtime is implemented on `agentics/p4-completion`. It connects deterministic intent interpretation, permission-aware Scientific Knowledge Engine retrieval, the live A–N capability registry, schema-constrained provider proposals, Workflow v1 validation/persistence and the existing externally authenticated one-use execution approval. The provider interface is model/vendor neutral and local-only; external provider egress is disabled pending P0 institutional approval. A deterministic mock is included. It does not ship a hosted LLM or vendor SDK.
 
+- [x] Deterministic intent/task and clarification contracts; confidence is explicitly heuristic.
+- [x] Provider-neutral callable adapter and deterministic mock provider.
+- [x] Request-scoped registered capability shortlist; tool arguments and outputs validated against caller-supplied JSON Schemas.
+- [x] SKE package/concept/entity/relation/equation/mechanism/source/evidence retrieval with package digests and source IDs; packages with unknown or prohibited source permissions are excluded.
+- [x] Workflow v1 plan validation, artifact persistence and input lineage through existing `MolecularisAI`.
+- [x] Execution remains bound to exact plan, input artifacts, capability catalog, budget and policy through the existing one-use external approval verifier.
+- [x] Artifact-grounded answer renderer resolves JSON Pointers from Core ArtifactStore and emits artifact digest/schema/media provenance; labels are headings, not verified scientific claims.
+- [x] Bounded single-pass planning, ordered trace events persisted as a Core ArtifactStore artifact with plan lineage, and cooperative cancellation at orchestration boundaries. It cannot preempt a handler already running.
+- [x] 56 deterministic domain/task evaluation cases plus 8 adversarial request cases, alongside integration, schema, approval/replay and evidence-reference tests.
+- [x] Adversarial request cases include prompt-injection text in retrieved knowledge, fabricated-law requests, unsupported tools, simulation/observation conflation, uncertainty suppression and unsafe unit-conversion requests. These assert conservative intent/no-claim behavior; they are not a scientific model-robustness benchmark.
 
-- [x] Deterministic intent/task and clarification baseline (lexical heuristic; not semantic acceptance).
-- [ ] Optional provider-neutral LLM adapter and deterministic mock.
-- [ ] Capability-schema-derived constrained tool calls.
-- [ ] SKE-aware Workflow v1 planner and approval binding.
-- [x] Artifact-field-grounded value renderer with explicit JSON Pointer references (does not prove semantic entailment).
-- [ ] Trace, cancellation, bounded iteration and policy enforcement.
-- [ ] At least 50 grounded/adversarial evaluation cases.
-- [ ] Prompt injection, fabricated laws, unit errors, uncertainty, out-of-domain and unsupported-claim tests.
+**Engineering status: IMPLEMENTED AND CI-VERIFIED.** GitHub Actions [run #46663153000](https://github.com/AssayFlux/Molecularis/actions/runs/46663153000) on exact tested commit `3e1d2da34656167453a6a02a7d9c00a8bd508381`: all four jobs passed; core suite 933 passed / 12 skipped; sequence, genomics and chemistry optional profiles passed; dependency audit, schema validation, Ruff, compilation and benchmark smoke steps passed. The tests are software-contract evaluations, not a scientific accuracy benchmark. No external provider, model weights, curated scientific corpus or training run is included.
 
-**Gate:** curated evaluation thresholds pass; zero unsupported scientific claims in the curated suite; every claim resolves to artifact fields.
+**Acceptance boundary remains open:** the current deterministic intent interpreter is lexical, and the provider is an injected interface rather than a deployed LLM. The answer composer deliberately emits artifact values rather than asserting semantic entailment. Independent scientific claim verification, curated reference-based domain evaluations, measured provider performance and institutional approval remain required before describing Agentics as scientifically validated or production-ready.
 
+**P4 gate:** engineering implementation is present; scientific acceptance is **NOT YET ACCEPTED** until the curated domain evaluation and independent verification criteria are completed.
 ## P5 — Optional scientific models and training
 
 - [ ] Baseline demonstrates a measured need.

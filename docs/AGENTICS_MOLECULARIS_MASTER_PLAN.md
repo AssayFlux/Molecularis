@@ -363,6 +363,8 @@ Connect intent interpretation, planner, knowledge, tool registry, approval, reso
 
 **Gate:** orchestration is policy-controlled, reproducible, auditable and passes the defined adversarial/evaluation suite.
 
+**Implementation snapshot — 2026-12-01:** the P4 engineering runtime now connects deterministic intent, permission-aware SKE retrieval, request-scoped A–N tools with their JSON Schema contracts, Workflow v1 planning, Core ArtifactStore lineage, durable traces and the existing one-use external approval gate. The provider adapter is local-only; external egress remains disabled pending P0 institutional approval. A 64-case software-contract suite is included. CI run [#46663153000](https://github.com/AssayFlux/Molecularis/actions/runs/46663153000) passed all four jobs (core: 933 passed/12 skipped; all three optional profiles passed). This is not a scientific accuracy benchmark: intent remains heuristic, no hosted LLM is shipped, and semantic claim verification/independent domain evaluation remain open. See [P4 implementation status](../services/ai/P4_FOUNDATION.md) and [acceptance record](../services/ai/ACCEPTANCE.md).
+
 ### P5 — Optional scientific models and training
 Adopt or train models only when a measured gap justifies them. Complete data/model permission review, manifests, leakage-resistant benchmarks, reproducibility and rollback.
 

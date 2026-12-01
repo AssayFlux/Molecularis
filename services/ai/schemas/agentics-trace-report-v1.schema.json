@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/agentics-trace-report-v1.schema.json",
+  "title": "Agentics orchestration trace report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_id",
+    "plan_artifact_id",
+    "events"
+  ],
+  "properties": {
+    "schema": {
+      "const": "molecularis.agentics-trace.v1"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{24}$"
+    },
+    "plan_artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sequence",
+          "stage",
+          "status",
+          "elapsed_ms",
+          "details"
+        ],
+        "properties": {
+          "sequence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "status": {
+            "enum": [
+              "started",
+              "completed",
+              "required",
+              "failed",
+              "cancelled",
+              "skipped"
+            ]
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "details": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

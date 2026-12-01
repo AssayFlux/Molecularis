@@ -262,3 +262,22 @@ Implemented on branch `agentics/p4-foundation`:
 - Focused regression tests in `tests/test_agentics_core.py`.
 
 This is a partial P4 implementation, not a phase pass. The intent parser is lexical/heuristic, capability ranking is not execution authorization, and the report renderer does not prove semantic entailment. Provider integration, SKE retrieval/lineage, schema-derived tool arguments, orchestration traces/cancellation, policy enforcement and the 50+ adversarial evaluation suite remain open. Existing Workflow v1 validation and externally authenticated one-use approval remain mandatory.
+
+
+## P4 implementation update — integrated Agentics runtime
+
+Implemented on `agentics/p4-completion`:
+
+- Added `python/molecularis/agentics_runtime.py` to connect intent interpretation, the installed Scientific Knowledge Engine, the active A–N capability registry, Workflow v1, Core ArtifactStore and the existing `MolecularisAI` approval/execution path.
+- Added a provider-neutral typed request contract and deterministic mock provider. No provider SDK or network access is introduced.
+- Restricted provider-visible tools to a request-scoped shortlist of registered capabilities with bound handlers; proposed operation arguments and post-execution outputs are checked against caller-supplied JSON Schemas.
+- Retrieved SKE package digests, source IDs, typed concepts/entities/relations, source permission metadata, equation assumptions/applicability, mechanism references and evidence status/uncertainty as untrusted evidence context. Packages with unknown or prohibited source permissions are excluded.
+- Persisted plans through Workflow v1 and Core ArtifactStore with input lineage. Execution remains disabled until the existing exact-scope, externally authenticated, atomic one-use approval succeeds.
+- Grounded answer values in actual Core ArtifactStore JSON artifacts and emitted artifact digest/schema/media provenance; no semantic entailment is claimed.
+- Added bounded single-pass planning, ordered trace events persisted as a Core ArtifactStore trace artifact parented to the plan, and cooperative cancellation at orchestration boundaries. A running synchronous handler cannot be preempted.
+- Added versioned Agentics intent, trace-event, trace-report and grounded-report schemas plus 56 deterministic domain/task cases and 8 adversarial request cases.
+- Enforced local-only provider mode; external provider egress remains disabled until P0 institutional approval.
+
+**Files:** `python/molecularis/agentics_runtime.py`, `tests/test_agentics_runtime.py`, `services/ai/schemas/agentics-intent-v1.schema.json`, `services/ai/schemas/agentics-trace-v1.schema.json`, `services/ai/schemas/agentics-grounded-report-v1.schema.json`, `services/ai/schemas/agentics-trace-report-v1.schema.json`, `services/ai/P4_FOUNDATION.md`, `services/ai/ACCEPTANCE.md`.
+
+**Validation:** GitHub Actions [run #46663153000](https://github.com/AssayFlux/Molecularis/actions/runs/46663153000) on exact tested commit `3e1d2da34656167453a6a02a7d9c00a8bd508381`: all four jobs passed; core 933 passed/12 skipped; Sequence, Genomics and Chemistry optional profiles passed; dependency audit, schema validation, Ruff, compilation and benchmark smoke steps passed. The evaluation cases validate software contracts and conservative request handling, not scientific accuracy or production LLM robustness. P4 engineering implementation is CI-verified; scientific claim verification, curated domain reference evaluations, real provider integration and P0 institutional acceptance remain open.

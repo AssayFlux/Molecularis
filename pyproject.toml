@@ -13,6 +13,9 @@ dependencies = []
 molecularis = "molecularis.cli:main"
 
 [project.optional-dependencies]
+agentics = [
+  "jsonschema[format]>=4.23,<5",
+]
 docking = [
   "vina==1.2.7",
 ]
