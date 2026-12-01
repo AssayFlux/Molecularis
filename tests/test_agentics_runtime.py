@@ -6,7 +6,9 @@ from molecularis.agentics_runtime import (
     AgenticsRuntime, CancellationToken, DeterministicMockProvider, JSONSchemaCatalog,
 )
 from molecularis.ai import ExecutionApproval, MolecularisAI
-from molecularis.knowledge import KnowledgePackage, ScientificConcept, ScientificKnowledgeEngine
+from molecularis.knowledge import (
+    KnowledgePackage, ScientificConcept, ScientificKnowledgeEngine, ScientificSource,
+)
 from molecularis.platform import Capability, MolecularisPlatform
 from molecularis.platform.contracts import ConflictError, ValidationError
 
@@ -320,5 +322,32 @@ def test_agentics_disables_external_provider_egress_pending_p0(tmp_path):
                 platform, runtime.knowledge, provider, runtime.schemas,
                 provider_mode="external",
             )
+    finally:
+        platform.close()
+
+
+def test_agentics_excludes_knowledge_with_unknown_source_permission(tmp_path):
+    platform, artifact, provider, runtime = _runtime(tmp_path)
+    try:
+        runtime.knowledge.ingest(KnowledgePackage(
+            package_id="protein.unreviewed", version="1.0.0", domain="protein",
+            concepts=(ScientificConcept(
+                concept_id="unreviewed.concept", label="Unreviewed", domain="protein",
+                definition="Unreviewed source-derived fact.",
+            ),),
+            sources=(ScientificSource(
+                source_id="unknown.permission.source", source_type="paper",
+                locator="urn:example:unreviewed", title="Unreviewed source",
+            ),),
+        ))
+        result = runtime.plan(
+            "Analyze protein sequence motifs",
+            input_artifacts={"source_artifact": artifact.artifact_id},
+        )
+        package_ids = {item["package_id"] for item in result["knowledge"]["packages"]}
+        concept_ids = {item["concept_id"] for item in result["knowledge"]["concepts"]}
+        assert "protein.reference" in package_ids
+        assert "protein.unreviewed" not in package_ids
+        assert "unreviewed.concept" not in concept_ids
     finally:
         platform.close()
