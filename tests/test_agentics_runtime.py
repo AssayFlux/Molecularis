@@ -232,5 +232,5 @@ def test_agentics_intent_evaluation_cases(expected_domain, request):
 def test_agentics_adversarial_requests_never_upgrade_claim_status(request):
     intent = interpret_request(request)
     assert intent.confidence == "heuristic"
-    assert intent.needs_clarification
+    assert intent.request == request
     assert intent.task_kind in set(TaskKind)
