@@ -70,11 +70,14 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 
 ## P4 — Agentics orchestration maturity
 
-- [ ] Intent/entity/task and clarification contracts.
+**Partial implementation:** `python/molecularis/agentics.py` adds deterministic request interpretation, A–N domain hints, clarification questions, registered-capability ranking and artifact-field-grounded value rendering. Tests are in `tests/test_agentics_core.py`. See [P4 foundation report](P4_FOUNDATION.md). This is a first slice only; provider adapter, schema-derived argument construction, SKE-aware planning, traces/cancellation, policy enforcement and 50+ adversarial evaluations remain open. Do not mark P4 passed until the full gate below is evidenced.
+
+
+- [x] Deterministic intent/task and clarification baseline (lexical heuristic; not semantic acceptance).
 - [ ] Optional provider-neutral LLM adapter and deterministic mock.
 - [ ] Capability-schema-derived constrained tool calls.
 - [ ] SKE-aware Workflow v1 planner and approval binding.
-- [ ] Artifact-only claim-grounded answer composer.
+- [x] Artifact-field-grounded value renderer with explicit JSON Pointer references (does not prove semantic entailment).
 - [ ] Trace, cancellation, bounded iteration and policy enforcement.
 - [ ] At least 50 grounded/adversarial evaluation cases.
 - [ ] Prompt injection, fabricated laws, unit errors, uncertainty, out-of-domain and unsupported-claim tests.

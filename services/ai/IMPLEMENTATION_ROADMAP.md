@@ -250,3 +250,15 @@ Implemented in python/molecularis/reasoning.py and exported from python/molecula
 - Added operator runbook for audit, backup, restore drills and corruption response.
 
 **Verification:** GitHub Actions [run #45088241792](https://github.com/AssayFlux/Molecularis/actions/runs/45088241792) on exact commit `2c9ae812ec7ecf213ca8fbc4303132e5e34b43a3`: core 817 passed/12 skipped; Genomics 818/11; Chemistry 825/4; Sequence 820/9 (4 existing warnings); 69 JSON schemas validated; installed-environment SPDX 2.3 inventory generated (43 Python distributions); Ruff, compilation and benchmark smoke steps passed. External identity, egress, real container-runtime, recovery and scientific/institutional acceptance remain open.
+
+
+## P4 implementation update — first foundation slice
+
+Implemented on branch `agentics/p4-foundation`:
+
+- Deterministic request intent frame with task kind, domain hints, construction mode, explicit constraint/output hints and clarification questions.
+- Registry-only capability ranking; the ranker cannot invent capability IDs.
+- Artifact-field-grounded value report renderer using explicit JSON Pointer references and fail-closed missing-reference handling.
+- Focused regression tests in `tests/test_agentics_core.py`.
+
+This is a partial P4 implementation, not a phase pass. The intent parser is lexical/heuristic, capability ranking is not execution authorization, and the report renderer does not prove semantic entailment. Provider integration, SKE retrieval/lineage, schema-derived tool arguments, orchestration traces/cancellation, policy enforcement and the 50+ adversarial evaluation suite remain open. Existing Workflow v1 validation and externally authenticated one-use approval remain mandatory.

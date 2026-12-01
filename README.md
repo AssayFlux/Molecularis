@@ -286,7 +286,7 @@ It does not replace scientific engines, execute arbitrary model-generated code o
 <details>
 <summary><strong>AI implementation status and technical notes</strong></summary>
 
-The model-agnostic planning and approval-gated execution framework is implemented in `python/molecularis/ai.py`. The A–N platform bootstrap is implemented in `python/molecularis/bootstrap.py`.
+The model-agnostic planning and approval-gated execution framework is implemented in `python/molecularis/ai.py`. The A–N platform bootstrap is implemented in `python/molecularis/bootstrap.py`. The first P4 foundation slice adds deterministic intent interpretation, clarification prompts, registry-only capability ranking and artifact-field-grounded report rendering in `python/molecularis/agentics.py`; see [P4 foundation status](services/ai/P4_FOUNDATION.md).
 
 Still required for a complete AI product:
 
