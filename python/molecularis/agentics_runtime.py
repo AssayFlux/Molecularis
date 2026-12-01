@@ -268,6 +268,7 @@ class AgenticsRuntime:
                 planner_request = PlannerRequest(
                     request_id=request_id, request=request, intent=asdict(intent),
                     capabilities=tuple(item for item in catalog if item["id"] in allowed_ids),
+                    knowledge=knowledge,
                     input_artifacts=inputs,
                     policy={"max_operations": self.max_operations,
                             "max_iterations": self.max_planning_iterations,
