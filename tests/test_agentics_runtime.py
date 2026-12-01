@@ -49,6 +49,11 @@ def _runtime(tmp_path, *, parameters=None, definition="A protein is a scientific
         "protein.input.v1": {
             "type": "object", "properties": {}, "additionalProperties": False,
         },
+        "protein.output.v1": {
+            "type": "object", "required": ["inspected", "source"],
+            "properties": {"inspected": {"const": True}, "source": {"type": "string"}},
+            "additionalProperties": False,
+        },
     })
     runtime = AgenticsRuntime(platform, knowledge, provider, schemas)
     return platform, artifact, provider, runtime
