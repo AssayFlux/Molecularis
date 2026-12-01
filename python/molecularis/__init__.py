@@ -192,3 +192,15 @@ __all__ += ["ExecutionApproval", "MolecularisAI"]
 from .sandbox import OCIContainerRunner, SandboxPolicy, SandboxResult
 
 __all__ += ["OCIContainerRunner", "SandboxPolicy", "SandboxResult"]
+
+
+# P4 Agentics orchestration runtime (provider-neutral; approval-gated).
+from .agentics_runtime import (
+    AgenticsRuntime, CancellationToken, DeterministicMockProvider,
+    JSONSchemaCatalog, PlannerRequest, TraceEvent,
+)
+
+__all__ += [
+    "AgenticsRuntime", "CancellationToken", "DeterministicMockProvider",
+    "JSONSchemaCatalog", "PlannerRequest", "TraceEvent",
+]
