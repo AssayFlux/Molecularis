@@ -81,7 +81,7 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 - [x] Artifact-grounded answer renderer resolves JSON Pointers from Core ArtifactStore and emits artifact digest/schema/media provenance; labels are headings, not verified scientific claims.
 - [x] Bounded single-pass planning, ordered trace events and cooperative cancellation at orchestration boundaries. It cannot preempt a handler already running.
 - [x] 56 deterministic domain/task evaluation cases plus 8 adversarial request cases, alongside integration, schema, approval/replay and evidence-reference tests.
-- [x] Prompt-injection-in-knowledge, fabricated-law requests, unsupported tools, simulation/observation conflation, uncertainty suppression and unsafe unit-conversion requests are covered as fail-closed/no-claim orchestration tests.
+- [x] Adversarial request cases include prompt-injection text in retrieved knowledge, fabricated-law requests, unsupported tools, simulation/observation conflation, uncertainty suppression and unsafe unit-conversion requests. These assert conservative intent/no-claim behavior; they are not a scientific model-robustness benchmark.
 
 **Engineering status: IMPLEMENTED; CI validation pending for this branch.** The tests are software-contract evaluations, not a scientific accuracy benchmark. No external provider, model weights, curated scientific corpus or training run is included.
 
