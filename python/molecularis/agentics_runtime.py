@@ -220,6 +220,10 @@ class AgenticsRuntime:
         cancellation: CancellationToken | None = None,
     ) -> dict[str, Any]:
         token = cancellation or CancellationToken()
+        if not isinstance(request, str) or not request.strip():
+            raise ValidationError("research request must be non-empty text")
+        if input_artifacts is not None and not isinstance(input_artifacts, Mapping):
+            raise ValidationError("input_artifacts must be a mapping")
         supplied = dict(input_artifacts or {})
         if len(supplied) > 256:
             raise ValidationError("at most 256 input artifacts may be supplied")
@@ -269,7 +273,9 @@ class AgenticsRuntime:
                             "max_iterations": self.max_planning_iterations,
                             "execution_requires_external_one_use_approval": True},
                 )
+                token.check()
                 result = self.provider(planner_request)
+                token.check()
                 workflow = self._validate_plan(result, inputs, allowed_ids)
                 return workflow.to_dict()
             ai = MolecularisAI(self.platform, planner, planner_id="agentics-provider-neutral",
@@ -301,6 +307,10 @@ class AgenticsRuntime:
         token = cancellation or CancellationToken()
         started = time.monotonic()
         token.check()
+        for operation in plan.workflow.operations:
+            capability = self.platform.registry.get(operation.capability_id)
+            self.schemas.validate(capability.input_schema, operation.parameters)
+            self.schemas.require(capability.output_schema)
         ai = MolecularisAI(self.platform, lambda *_: {}, planner_id="agentics-execution",
                            budget=self.budget, max_operations=self.max_operations)
         result = ai.execute(plan, input_artifacts=input_artifacts, approval=approval,
@@ -333,8 +343,8 @@ class AgenticsRuntime:
             if not isinstance(statement, EvidenceStatement):
                 raise ValidationError("answer statements must be EvidenceStatement values")
             artifact = self.platform.store.get(statement.artifact_id)
-            if artifact.size_bytes > self.budget.max_bytes:
-                raise ValidationError("evidence artifact exceeds the configured byte budget")
+            if artifact.size_bytes > min(self.budget.max_bytes, 1_000_000):
+                raise ValidationError("evidence artifact exceeds the 1 MB answer-evidence budget")
             raw = b"".join(self.platform.store.read(statement.artifact_id, budget=self.budget))
             try:
                 def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
