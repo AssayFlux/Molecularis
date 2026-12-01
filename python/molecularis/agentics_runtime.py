@@ -158,6 +158,9 @@ class AgenticsRuntime:
             if domains and domain not in domains:
                 continue
             package = self.knowledge.get(package_id, version)
+            if any(source.permission in {SourcePermission.UNKNOWN, SourcePermission.PROHIBITED}
+                   for source in package.sources):
+                continue
             packages.append({"package_id": package_id, "version": version,
                              "domain": domain, "content_sha256": package.content_sha256,
                              "source_ids": [x.source_id for x in package.sources]})
