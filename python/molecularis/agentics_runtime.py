@@ -21,6 +21,8 @@ from .workflows_service import WorkflowDocument
 
 _MAX_KNOWLEDGE_ITEMS = 200
 _MAX_TRACE_EVENTS = 256
+TRACE_SCHEMA_ID = "molecularis.agentics-trace.v1"
+TRACE_MEDIA_TYPE = "application/vnd.molecularis.agentics-trace+json"
 
 
 @dataclass(frozen=True, slots=True)
@@ -321,9 +323,25 @@ class AgenticsRuntime:
                 "operation_count": len(plan.workflow.operations),
                 "workflow_sha256": plan.workflow.sha256})
             record("plan_persisted", "completed", {"plan_artifact_id": plan.artifact_id})
+            trace_payload = {
+                "schema": TRACE_SCHEMA_ID, "request_id": request_id,
+                "plan_artifact_id": plan.artifact_id,
+                "events": [asdict(x) for x in events],
+            }
+            trace_bytes = json.dumps(
+                trace_payload, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                separators=(",", ":"),
+            ).encode("utf-8")
+            trace_artifact = self.platform.ingest(
+                trace_bytes, media_type=TRACE_MEDIA_TYPE, schema_id=TRACE_SCHEMA_ID,
+                metadata={"request_id": request_id, "plan_artifact_id": plan.artifact_id,
+                          "event_count": len(events)},
+                parents=(plan.artifact_id,), budget=self.budget,
+            )
             return {"status": "planned", "request_id": request_id,
                     "intent": asdict(intent), "knowledge": knowledge,
                     "plan": plan, "trace": [asdict(x) for x in events],
+                    "trace_artifact_id": trace_artifact.artifact_id,
                     "approval_required": True, "execution_performed": False}
         except Exception as exc:
             record("orchestration", "cancelled" if token.cancelled else "failed",
