@@ -14,6 +14,7 @@ import re
 from dataclasses import asdict, dataclass
 from typing import Callable, Mapping, Sequence
 
+from .platform.store import Artifact, ArtifactStore
 from .reasoning import (
     ConstructionCandidate, ConstructionTask, IndependentVerification,
     ObjectiveSpec, audit_candidate,
@@ -159,7 +160,7 @@ def explore_numeric_candidates(
         raise TypeError("an independent verifier callback is required")
     if not proposer_id.strip() or not proposer_method.strip() or not verifier_id.strip() or not verifier_method.strip():
         raise ValueError("proposer and verifier identities/methods are required")
-    if proposer_id == verifier_id or proposer_method == verifier_method:
+    if proposer_id.strip() == verifier_id.strip() or proposer_method.strip() == verifier_method.strip():
         raise ValueError("proposer and verifier identities and methods must be distinct")
     if not evidence_refs or any(not isinstance(ref, str) or not ref.strip() for ref in evidence_refs):
         raise ValueError("candidate proposals require source/evidence references")
@@ -281,7 +282,9 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
             raise ValueError("objective values must be finite")
 
 
-def persist_discovery_report(store, report: DiscoveryReport, *, parent_artifact_ids: Sequence[str] = ()):
+def persist_discovery_report(
+    store: ArtifactStore, report: DiscoveryReport, *, parent_artifact_ids: Sequence[str] = (),
+) -> Artifact:
     """Persist a validated discovery report in the existing Core ArtifactStore."""
     validate_discovery_report(report)
     payload = _canonical(report.to_dict())
