@@ -4,7 +4,10 @@ These builders create typed candidate representations and run bounded structural
 They do not establish scientific truth, experimental realizability, biological function or novelty.
 """
 from __future__ import annotations
-import hashlib, json, math, re
+import hashlib
+import json
+import math
+import re
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping, Sequence
 from .chemistry_rdkit import analyze_smiles
@@ -275,12 +278,17 @@ def construct_workflow_dag(candidate_id: str, *, nodes: Sequence[Mapping[str, An
     adjacency = {node: [] for node in node_ids}
     indegree = {node: 0 for node in node_ids}
     normalized_edges = []
+    seen_edges = set()
     for edge in edges:
         if len(edge) != 2 or edge[0] not in known or edge[1] not in known or edge[0] == edge[1]:
             raise ValueError("workflow edge must connect two distinct known nodes")
+        edge_key = (edge[0], edge[1])
+        if edge_key in seen_edges:
+            raise ValueError("workflow graph contains a duplicate edge")
+        seen_edges.add(edge_key)
         adjacency[edge[0]].append(edge[1])
         indegree[edge[1]] += 1
-        normalized_edges.append(tuple(edge))
+        normalized_edges.append(edge_key)
     ready = sorted(node for node, degree in indegree.items() if degree == 0)
     visited = []
     while ready:
