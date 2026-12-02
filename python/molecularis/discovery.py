@@ -224,7 +224,7 @@ def explore_numeric_candidates(
             verification_passed=result.passed,
             verification_checks=tuple(check.check_id for check in result.checks),
             verification_evidence_refs=result.evidence_refs,
-            disposition="verified_candidate" if result.passed else "rejected_by_verifier",
+            disposition="passed_independent_checks" if result.passed else "rejected_by_verifier",
         ))
     body = {
         "schema": "molecularis.discovery-report.v1", "task_id": task.task_id,
@@ -262,7 +262,7 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
     for item in report.evaluations:
         if not _SHA256.fullmatch(item.candidate_sha256):
             raise ValueError("candidate digest is invalid")
-        if item.disposition == "verified_candidate" and not item.verification_passed:
+        if item.disposition == "passed_independent_checks" and not item.verification_passed:
             raise ValueError("verified disposition requires passed independent verification")
 
 
