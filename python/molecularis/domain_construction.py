@@ -89,8 +89,9 @@ def construct_smiles_candidate(candidate_id: str, smiles: str, *,
                                evidence_refs: Sequence[str]) -> DomainCandidate:
     result = analyze_smiles(smiles)
     return _candidate(candidate_id, "D", "chemical_structure",
-        {"input_smiles": smiles, "canonical_isomeric_smiles": result["canonical_smiles"],
-         "descriptors": result.get("descriptors", {}), "backend": result.get("backend", {})},
+        {"input_smiles": smiles, "canonical_isomeric_smiles": result["canonical_isomeric_smiles"],
+         "rdkit_engine": result["engine"], "rdkit_engine_version": result["engine_version"],
+         "rdkit_report": result},
         ("RDKit sanitization and canonicalization of caller-supplied SMILES",), evidence_refs,
         ("rdkit_parse", "rdkit_sanitize", "canonical_smiles_generated"),
         ("RDKit availability/version is environment-dependent and recorded by adapter",
