@@ -6,7 +6,8 @@ import pytest
 
 from molecularis.learning import (
     DatasetManifest, DatasetSnapshot, ExperimentSpec, PermissionReview, Sample,
-    binary_classification_metrics, model_card, regression_metrics,
+    binary_classification_metrics, duplicate_fingerprints, model_card, regression_metrics,
+    TrainingRunRecord,
 )
 
 
@@ -105,3 +106,20 @@ def test_model_card_never_claims_scientific_acceptance() -> None:
                       experiment_id="baseline-001", evaluation_ids=["eval-001"])
     assert card["clinical_use"] is False
     assert card["scientific_acceptance"] == "not_established"
+
+def test_duplicate_detection_and_training_run_completion_require_checkpoint() -> None:
+    from molecularis.learning import ExperimentSpec
+    snapshot = _snapshot()
+    spec = ExperimentSpec("baseline-001", "binary_classification", snapshot.snapshot_sha256,
+                          "a" * 64, 7, "git:deadbeef", {"python": "3.11"}, {})
+    assert duplicate_fingerprints({"a": "same", "b": "same", "c": "other"}) == {
+        "same": ["a", "b"]}
+    planned = TrainingRunRecord(spec, "planned", "2026-12-02T00:00:00Z")
+    planned.validate()
+    invalid = TrainingRunRecord(spec, "completed", "2026-12-02T00:00:00Z",
+                                "2026-12-02T00:01:00Z")
+    with pytest.raises(ValueError, match="checkpoint digest"):
+        invalid.validate()
+    completed = TrainingRunRecord(spec, "completed", "2026-12-02T00:00:00Z",
+                                  "2026-12-02T00:01:00Z", "b" * 64, {"loss": 0.1})
+    completed.validate()
