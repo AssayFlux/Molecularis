@@ -461,3 +461,8 @@ The P6 implementation adds bounded digital constructors across A–N while prese
 ## P7 implementation note — generalization and scientific reasoning
 
 P7 now includes an explicit cross-domain mapping and falsifiable-hypothesis substrate, permission-aware evidence admission, dimension-checked derivation from approved SKE equations, contradiction inventory, held-out out-of-domain evaluation and digest-protected evaluation artifact persistence. See [P7 Generalization](../services/ai/P7_GENERALIZATION.md). Hypotheses remain hypothesized/not validated; contradiction analysis does not adjudicate truth. Independent university replication, leakage-resistant benchmark curation, calibration, distribution-shift robustness, scaling/recovery and P0 institutional acceptance remain open.
+
+
+## Initial owned model architecture — 2026-12-02
+
+The first trainable scientific representation model is implemented in `python/molecularis/scientific_model.py` and documented in [MODEL_FOUNDATION](../services/ai/MODEL_FOUNDATION.md). It uses a modality-aware Transformer with masked-token and pooled regression heads, an optional PyTorch backend, deterministic vocabulary contracts and a training API gated by P0 institutional approval plus dataset-specific authorization. PR #24 merged at `e0ac10526e482f283bb336a22435a22c00b616a4`; CI run [#46858108281](https://github.com/AssayFlux/Molecularis/actions/runs/46858108281) passed all four jobs (core 988 passed/0 skipped). This does not mean Agentics has been trained: no production weights, curated corpus or scientific validation exist. Actual training remains blocked until P0 and dataset permissions are independently verified.
