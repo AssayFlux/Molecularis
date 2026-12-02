@@ -563,3 +563,8 @@ See [LICENSE](LICENSE). Third-party libraries, scientific engines, pretrained mo
   <sub>A scientific systems project by AssayFlux</sub><br>
   <sub>Every result should be traceable. Every workflow should be inspectable. Every claim should carry evidence.</sub>
 </p>
+
+
+## P6 — Domain-specific construction
+
+P6 now adds bounded digital candidate builders across the A–N service map: molecular graphs, sequence records, coordinate models, RDKit-backed chemical structures, protein sequences, genome fragments, DNA/RNA sequences, analytic physics models, mass-action reaction-network simulations, omics matrices, phylogenetic topologies, PGx allele-label representations, explicitly synthetic cohorts and workflow DAGs. Candidate envelopes preserve assumptions, evidence references, named checks, limitations and SHA-256 integrity. See [P6 domain construction](services/ai/P6_DOMAIN_CONSTRUCTION.md). These are engineering construction capabilities, not proof of scientific validity, novelty, stability, biological function or experimental realizability.
