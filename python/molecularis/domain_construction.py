@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Mapping, Sequence
 from .chemistry_rdkit import analyze_smiles
 from .discovery import DiscoveryPolicy
-from .platform.store import Artifact, ArtifactStore
+from .platform.store import ArtifactStore
 from .reasoning import IndependentVerification
 from .kinetics_service import ReactionNetworkDocument, simulate_reaction_network
 from .molecular_model import Molecule, MolecularAtom, MolecularBond
