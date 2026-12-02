@@ -6,7 +6,7 @@ import pytest
 
 from molecularis.discovery import (
     DiscoveryPolicy, SearchVariable, explore_numeric_candidates,
-    validate_discovery_report,
+    validate_discovery_report, persist_discovery_report,
 )
 from molecularis.reasoning import (
     ConstructionTask, ConstraintSpec, IndependentVerification, ObjectiveSpec,
@@ -17,7 +17,8 @@ from molecularis.reasoning import (
 def _fixture(*, enabled: bool = True):
     policy = DiscoveryPolicy("digital-test-policy", "toy-domain", "low",
                              enabled=enabled, max_candidates=16,
-                             authorization_ref="test-approval-reference")
+                             authorization_ref="test-approval-reference",
+                             human_review_ref="human-review-1", safety_review_ref="safety-review-1")
     task = ConstructionTask(
         "toy-search", "toy-domain", "exploration", "minimize x squared",
         ("Synthetic numerical fixture; not a physical model",),
@@ -43,6 +44,7 @@ def _run():
         verifier_id="independent-test-verifier", verifier_method="separate fixture rule",
         verifier=verifier,
         authorization_check=lambda ref, domain: ref == "test-approval-reference" and domain == "toy-domain",
+        review_check=lambda human, safety, domain: human == "human-review-1" and safety == "safety-review-1" and domain == "toy-domain",
     )
 
 
@@ -65,7 +67,7 @@ def test_disabled_policy_fails_closed() -> None:
             task, policy, variables, objectives, evidence_refs=("fixture:source",),
             proposer_id="p", proposer_method="grid", verifier_id="v",
             verifier_method="separate", verifier=verifier,
-            authorization_check=lambda *_: True,
+            authorization_check=lambda *_: True, review_check=lambda *_: True,
         )
 
 
@@ -79,7 +81,7 @@ def test_missing_external_authorization_and_budget_overrun_fail_closed() -> None
     too_many = (SearchVariable("x", -1, 1, 5), SearchVariable("y", -1, 1, 5))
     with pytest.raises(ValueError, match="budget"):
         explore_numeric_candidates(task, policy, too_many, objectives, **args,
-                                   authorization_check=lambda *_: True)
+                                   authorization_check=lambda *_: True, review_check=lambda *_: True)
 
 
 def test_verifier_identity_mismatch_blocks_report() -> None:
@@ -123,3 +125,17 @@ def test_verification_failure_is_recorded_as_rejected_not_publishable() -> None:
     )
     assert all(item.disposition == "rejected_by_verifier" for item in report.evaluations)
     assert report.publication_state == "not_published"
+
+
+def test_persist_report_uses_core_artifact_store_and_preserves_parents(tmp_path) -> None:
+    from molecularis.platform.store import ArtifactStore
+    parent_store = ArtifactStore(tmp_path / "store")
+    source = parent_store.ingest(b"source", schema_id="test.source.v1")
+    report = _run()
+    artifact = persist_discovery_report(parent_store, report, parent_artifact_ids=(source.artifact_id,))
+    stored = parent_store.get(artifact.artifact_id)
+    assert stored.schema_id == "molecularis.discovery-report.v1"
+    assert stored.parents == (source.artifact_id,)
+    assert stored.metadata["publication_state"] == "not_published"
+    payload = b"".join(parent_store.read(artifact.artifact_id))
+    assert b'"publication_state":"not_published"' in payload
