@@ -388,7 +388,7 @@ class AgenticsRuntime:
         except Exception as exc:
             record("orchestration", "cancelled" if token.cancelled else "failed",
                    {"error_code": getattr(exc, "code", "UNHANDLED_EXCEPTION"),
-                    "error_type": type(exc).__name__, "message": str(exc)[:512]})
+                    "error_type": type(exc).__name__})
             raise
 
     def execute(self, plan: AIPlan, *, input_artifacts: Mapping[str, str],
