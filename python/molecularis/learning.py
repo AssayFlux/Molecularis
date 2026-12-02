@@ -170,13 +170,12 @@ class DatasetSplit:
         counts = [0, 0, 0]
         total = len(samples)
         for group in sorted(group_ids, key=lambda key: len(groups[key]), reverse=True):
-            destination = (len([part for part in partitions if part]) if len(group_ids) - len(
-                [g for g in group_ids if g in {k for i, part in enumerate(partitions) for k in []}]
-            ) < 0 else max(range(3), key=lambda i: targets[i] * total - counts[i]))
-            # Reserve one group for each partition before greedy balancing.
+            # Reserve one independent group for each partition before balancing.
             assigned_groups = sum(bool(part) for part in partitions)
             if assigned_groups < 3:
                 destination = assigned_groups
+            else:
+                destination = max(range(3), key=lambda i: targets[i] * total - counts[i])
             partitions[destination].extend(groups[group])
             counts[destination] += len(groups[group])
         if any(not part for part in partitions):
@@ -280,6 +279,48 @@ def regression_metrics(y_true: Sequence[float], y_predicted: Sequence[float]) ->
     sst = sum((actual - mean) ** 2 for actual, _ in pairs)
     return {"n": len(pairs), "mae": sum(abs(a - p) for a, p in pairs) / len(pairs),
             "rmse": math.sqrt(sse / len(pairs)), "r2": 1 - sse / sst if sst else 0.0}
+
+
+@dataclass(frozen=True)
+class TrainingRunRecord:
+    """Auditable outcome record; execution must be supplied by an approved trainer."""
+
+    experiment: ExperimentSpec
+    status: str
+    started_at: str
+    finished_at: str | None = None
+    checkpoint_sha256: str | None = None
+    metrics: Mapping[str, float] | None = None
+    failure_code: str | None = None
+
+    def validate(self) -> None:
+        self.experiment.validate()
+        if self.status not in {"planned", "completed", "failed"}:
+            raise ValueError("training status must be planned, completed or failed")
+        if not _aware(self.started_at) or (self.finished_at is not None and not _aware(self.finished_at)):
+            raise ValueError("training timestamps must be timezone-aware")
+        if self.status == "completed":
+            if self.finished_at is None or self.checkpoint_sha256 is None:
+                raise ValueError("completed training requires finish time and checkpoint digest")
+            if not _SHA256.fullmatch(self.checkpoint_sha256):
+                raise ValueError("checkpoint digest must be SHA-256")
+        if self.status == "failed" and not self.failure_code:
+            raise ValueError("failed training requires a stable failure code")
+        if self.metrics is not None:
+            for name, value in self.metrics.items():
+                if not name.strip() or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                    raise ValueError("training metrics must be named finite numbers")
+
+
+def duplicate_fingerprints(fingerprints: Mapping[str, str]) -> dict[str, list[str]]:
+    """Return exact duplicate groups; callers must resolve them before splitting."""
+    if any(not sample_id.strip() or not fingerprint.strip()
+           for sample_id, fingerprint in fingerprints.items()):
+        raise ValueError("sample IDs and fingerprints must be non-empty")
+    grouped: dict[str, list[str]] = {}
+    for sample_id, fingerprint in fingerprints.items():
+        grouped.setdefault(fingerprint, []).append(sample_id)
+    return {fingerprint: sorted(ids) for fingerprint, ids in grouped.items() if len(ids) > 1}
 
 
 def model_card(*, model_id: str, version: str, task_type: str, intended_use: str,
