@@ -7,7 +7,7 @@ import json
 import time
 
 from .contracts import (
-    ArtifactNotFound, Capability, ExecutionContext, ResourceLimitError, ValidationError,
+    ArtifactNotFound, Capability, ExecutionCancelled, ExecutionContext, ResourceLimitError, ValidationError,
 )
 from .store import ArtifactStore
 
@@ -126,6 +126,9 @@ class RulebookExecutor:
         try:
             for op in ordered:
                 active_operation = op.id
+                if context.cancellation_event is not None and context.cancellation_event.is_set():
+                    raise ExecutionCancelled("Rulebook execution was cancelled",
+                                             details={"operation": op.id, "boundary": "before_handler"})
                 if time.monotonic() - started_clock > context.budget.max_wall_seconds:
                     raise ResourceLimitError("Rulebook wall-time budget exceeded")
                 capability = self.registry.get(op.capability_id)
@@ -149,6 +152,14 @@ class RulebookExecutor:
                                 details={"artifact_id": value, "operation": op.id},
                             ) from exc
                 result = handler(inputs, dict(op.parameters), context)
+                # In-process handlers cannot be preempted safely. Observe cancellation
+                # immediately after they return, before publishing their output.
+                if context.cancellation_event is not None and context.cancellation_event.is_set():
+                    raise ExecutionCancelled("Rulebook execution was cancelled",
+                                             details={"operation": op.id, "boundary": "after_handler"})
+                if time.monotonic() - started_clock > context.budget.max_wall_seconds:
+                    raise ResourceLimitError("Rulebook wall-time budget exceeded",
+                                             details={"operation": op.id, "boundary": "after_handler"})
                 encoded = json.dumps(result, sort_keys=True, ensure_ascii=False, allow_nan=False,
                                      separators=(",", ":")).encode("utf-8")
                 if len(encoded) > context.budget.max_bytes:
