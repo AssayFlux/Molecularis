@@ -4,20 +4,22 @@ These builders create typed candidate representations and run bounded structural
 They do not establish scientific truth, experimental realizability, biological function or novelty.
 """
 from __future__ import annotations
+
 import hashlib
 import json
 import math
 import re
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping, Sequence
+
 from .chemistry_rdkit import analyze_smiles
 from .discovery import DiscoveryPolicy
-from .platform.store import ArtifactStore
-from .reasoning import IndependentVerification
 from .kinetics_service import ReactionNetworkDocument, simulate_reaction_network
 from .molecular_model import Molecule, MolecularAtom, MolecularBond
+from .platform.store import ArtifactStore
 from .protein import protein_descriptors
-from .sequence import DNA, RNA, PROTEIN, SequenceRecord, reverse_complement, transcribe, validate_sequence
+from .reasoning import IndependentVerification
+from .sequence import DNA, PROTEIN, RNA, SequenceRecord, reverse_complement, transcribe, validate_sequence
 
 _SCHEMA = "molecularis.domain-candidate.v1"
 _SHA = re.compile(r"^[0-9a-f]{64}$")
