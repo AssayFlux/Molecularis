@@ -90,3 +90,14 @@ The university/system owner must supply or approve:
 
 **Final gate:** P0 remains **OPEN / NOT PASSED** until all mandatory engineering evidence is complete and authorized institutional owners sign the acceptance record.
 
+
+
+## 2026-12-02 project-authority authorization record
+
+A project authority explicitly authorized the assistant in the project conversation on 2026-12-02 to proceed with P0 completion work. The statement was: “Yes I am the authority, authorising you to complete p0”. This is recorded as a **self-attested project authorization**, not as independently verified identity, a cryptographic signature, or evidence that the speaker holds every separate university statutory/security/privacy role.
+
+**Authorization scope:** proceed with repository engineering, documentation, test development, CI evidence collection and preparation of deployment/acceptance materials for P0. Continue to apply fail-closed data governance and least-privilege controls.
+
+**Not granted or established by this chat statement:** permission to use any particular dataset; consent/ethics approval for human-subject or clinical data; authority to issue or custody institutional signing/encryption keys; approval of a university host, firewall, identity provider, OCI runtime or backup destination; proof of target-host testing; or independent security/privacy review. These require source-specific records, configured infrastructure and/or evidence from the responsible systems.
+
+**Decision:** engineering closure is authorized to proceed. The P0 acceptance status remains **OPEN / NOT PASSED** until every mandatory technical and external evidence item is satisfied. No restricted/confidential data processing or real model training is enabled by this record.
