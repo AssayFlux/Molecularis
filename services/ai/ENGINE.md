@@ -102,3 +102,10 @@ Every tool adapter declares stable capability ID, domain, exact tool/version, li
 Before construction, run the pre-generation audit: objective and input validation, knowledge/version and source checks, unit/dimension validation, assumptions and boundary-condition checks, domain applicability, safety policy and resource feasibility. After construction, run independent domain verification and record evidence, uncertainty, limitations and decision state. The proposer is never the sole verifier.
 
 See [AI_CONSTITUTION.md](AI_CONSTITUTION.md), [SCIENTIFIC_FOUNDATION.md](SCIENTIFIC_FOUNDATION.md), [SCIENTIFIC_TOOL_REGISTRY.md](SCIENTIFIC_TOOL_REGISTRY.md) and [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md).
+
+
+## Scientific foundation model — implementation update (2026-12-02)
+
+A first Molecularis-owned, modality-aware trainable Transformer foundation now exists in `python/molecularis/scientific_model.py`. It provides deterministic vocabulary construction, token/modality/position embeddings, optional scalar feature projection, masked-token logits and a pooled regression head. PyTorch is an optional `model` extra; CPU is the fallback and CUDA is selected only when available.
+
+Training is gated by a trusted institutional verifier callback, explicit P0 acceptance, explicit dataset training permission, a dataset snapshot digest and patient-data rejection. Training saves a digest-bound checkpoint and manifest. This is an architecture/training substrate only: there are no production weights, scientific training datasets or model-performance claims. See [MODEL_FOUNDATION](MODEL_FOUNDATION.md) and [MODEL_TRAINING_PLAN](MODEL_TRAINING_PLAN.md).
