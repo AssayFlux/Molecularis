@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/learning-experiment-v1.schema.json",
+  "title": "Molecularis reproducible learning experiment v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "experiment_id",
+    "task_type",
+    "dataset_snapshot_sha256",
+    "split_sha256",
+    "seed",
+    "code_revision",
+    "environment",
+    "hyperparameters"
+  ],
+  "properties": {
+    "schema": {
+      "const": "molecularis.learning-experiment.v1"
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "task_type": {
+      "enum": [
+        "binary_classification",
+        "multiclass_classification",
+        "regression",
+        "sequence_prediction",
+        "structure_prediction",
+        "other_research"
+      ]
+    },
+    "dataset_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "split_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "code_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hyperparameters": {
+      "type": "object"
+    }
+  }
+}

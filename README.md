@@ -301,6 +301,18 @@ Read: [Agentics Master Plan](docs/AGENTICS_MOLECULARIS_MASTER_PLAN.md) · [Engin
 
 </details>
 
+## P5 — Governed scientific learning foundation
+
+P5 adds a fail-closed dataset permission gate, immutable SHA-256 dataset snapshots, deterministic leakage-group train/validation/test partitions, reproducible experiment specifications, auditable training-run records, a bounded binary logistic-regression reference trainer, model cards, and classification/regression evaluation metrics including calibration.
+
+- [P5 implementation and limitations](services/ai/P5_LEARNING_FOUNDATION.md)
+- [Dataset snapshot schema](services/ai/schemas/dataset-snapshot-v1.schema.json)
+- [Dataset split schema](services/ai/schemas/dataset-split-v1.schema.json)
+- [Learning experiment schema](services/ai/schemas/learning-experiment-v1.schema.json)
+- [Model card schema](services/ai/schemas/model-card-v1.schema.json)
+
+P5 does not download datasets or authorize unknown/restricted data. The existing public dataset catalog remains metadata-only with no acquired entries. The included trainer is a narrow deterministic tabular baseline, not a production deep-learning system. Scientific/model acceptance and P0 institutional approval remain open.
+
 ## P0 platform safety and acceptance status
 
 **OPEN — NOT ACCEPTED**
