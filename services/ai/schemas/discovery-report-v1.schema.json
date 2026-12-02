@@ -9,6 +9,9 @@
     "task_id",
     "policy_id",
     "domain",
+    "authorization_ref",
+    "human_review_ref",
+    "safety_review_ref",
     "generated_count",
     "rejected_count",
     "evaluations",
@@ -117,6 +120,18 @@
     },
     "publication_state": {
       "const": "not_published"
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_review_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safety_review_ref": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }
