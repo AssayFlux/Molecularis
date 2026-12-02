@@ -40,6 +40,8 @@ class DiscoveryPolicy:
     max_candidates: int = 32
     max_dimensions: int = 6
     authorization_ref: str = ""
+    human_review_ref: str = ""
+    safety_review_ref: str = ""
 
     def validate(self) -> None:
         if not self.policy_id.strip() or not self.domain.strip():
@@ -58,6 +60,8 @@ class DiscoveryPolicy:
             raise ValueError("max_dimensions must be between 1 and 6")
         if not self.authorization_ref.strip():
             raise ValueError("an external authorization reference is required")
+        if not self.human_review_ref.strip() or not self.safety_review_ref.strip():
+            raise ValueError("separate human and domain-safety review references are required")
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,6 +132,7 @@ def explore_numeric_candidates(
     verifier_method: str,
     verifier: Callable[[ConstructionCandidate], IndependentVerification],
     authorization_check: Callable[[str, str], bool],
+    review_check: Callable[[str, str, str], bool],
 ) -> DiscoveryReport:
     """Run a bounded grid proposal and independently screen every feasible candidate.
 
@@ -140,6 +145,8 @@ def explore_numeric_candidates(
         raise ValueError("policy and task domains must match")
     if not callable(authorization_check) or not authorization_check(policy.authorization_ref, task.domain):
         raise PermissionError("external authorization check did not approve this discovery task")
+    if not callable(review_check) or not review_check(policy.human_review_ref, policy.safety_review_ref, task.domain):
+        raise PermissionError("human and domain-safety review references were not approved")
     if not callable(verifier):
         raise TypeError("an independent verifier callback is required")
     if not proposer_id.strip() or not proposer_method.strip() or not verifier_id.strip() or not verifier_method.strip():
@@ -242,3 +249,17 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
             raise ValueError("candidate digest is invalid")
         if item.disposition == "verified_candidate" and not item.verification_passed:
             raise ValueError("verified disposition requires passed independent verification")
+
+
+def persist_discovery_report(store, report: DiscoveryReport, *, parent_artifact_ids: Sequence[str] = ()):
+    """Persist a validated discovery report in the existing Core ArtifactStore."""
+    validate_discovery_report(report)
+    payload = _canonical(report.to_dict())
+    return store.ingest(
+        payload, media_type="application/vnd.molecularis.discovery-report+json",
+        schema_id="molecularis.discovery-report.v1",
+        metadata={"task_id": report.task_id, "policy_id": report.policy_id,
+                  "domain": report.domain, "report_sha256": report.report_sha256,
+                  "publication_state": report.publication_state},
+        parents=tuple(parent_artifact_ids),
+    )
