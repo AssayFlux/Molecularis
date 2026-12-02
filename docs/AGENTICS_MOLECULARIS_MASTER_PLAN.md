@@ -382,6 +382,8 @@ Evaluate performance beyond training/reference examples, test robustness and ope
 
 **Gate:** acceptance only for claims supported by independent evidence, replication and stated limitations.
 
+**Implementation snapshot — 2026-12-02 (P7 engineering verification):** P7 is merged into `CORE` at `09c4499362e32779dda7bc8a191a5336d93beaf0`. Post-merge workflow [#46852602586](https://github.com/AssayFlux/Molecularis/actions/runs/46852602586) passed all four jobs: core 969 passed/12 skipped; 82 JSON Schemas validated; Ruff, compilation, dependency audit, benchmark smoke steps and Chemistry/Genomics/Sequence optional profiles passed. This verifies software contracts, not scientific accuracy. Independent university replication, benchmark curation, leakage audit, calibration/uncertainty, distribution-shift robustness, scale/recovery and P0 institutional acceptance remain open.
+
 ## 15. Scientific foundation subphases
 
 The shared scientific foundation is implemented in this order:
