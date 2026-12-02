@@ -16,7 +16,7 @@ from typing import Any, Callable, Mapping, Sequence
 from .knowledge import (
     Dimension, EvidenceClass, EvidenceRecord, EvidenceStatus, KnowledgePackage,
     Quantity, ScientificEquation, ScientificMechanism,
-    ScientificConcept, SourcePermission, UnitRegistry,
+    ScientificConcept, SourcePermission,
 )
 from .platform.store import ArtifactStore
 from .reasoning import SymbolicExpression
