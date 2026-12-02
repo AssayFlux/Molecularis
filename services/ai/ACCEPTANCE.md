@@ -122,7 +122,7 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 - [ ] Adversarial/domain-shift screening, uncertainty/novelty evaluation and qualified chemical/biosecurity review.
 - [ ] University/institutional acceptance and explicit authorization for each deployment domain.
 
-**Engineering scope:** implemented on `agentics/p6-scientific-construction`; CI pending.  
+**Engineering scope:** merged into `CORE` in PR #21; CI validation run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906) passed all four profiles (core 951 passed / 12 skipped; 78 schemas validated).  
 **Scientific/institutional gate:** BLOCKED. The included proposer is a generic numeric grid baseline, not a domain-specific scientific generator. It cannot publish candidates or execute generated code, synthesis, wet-lab, clinical or external actions.
 
 ## P7 — Generalization and independent research evaluation
