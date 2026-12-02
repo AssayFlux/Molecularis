@@ -486,6 +486,17 @@ All A–N services follow **Understand → Represent → Reason → Construct �
 
 The candidate package/engine catalogue is not an installation list. Each integration requires a repository gap audit, version/license review, typed adapter, resource controls, provenance and independent tests. See [AI Constitution](services/ai/AI_CONSTITUTION.md), [Scientific Foundation](services/ai/SCIENTIFIC_FOUNDATION.md), [Scientific Tool Registry](services/ai/SCIENTIFIC_TOOL_REGISTRY.md) and [Implementation Roadmap](services/ai/IMPLEMENTATION_ROADMAP.md).
 
+## P6 — Controlled scientific discovery and design
+
+P6 adds a disabled-by-default, digital-only candidate exploration coordinator built on the existing construction and verification contracts. It performs bounded deterministic numeric candidate enumeration, hard-constraint prechecks, explicit objective evaluation, external authorization and human/safety review callbacks, independent verifier screening, and digest-validated report persistence through the Core ArtifactStore.
+
+- [P6 discovery foundation](services/ai/P6_DISCOVERY_FOUNDATION.md)
+- [Discovery report schema](services/ai/schemas/discovery-report-v1.schema.json)
+- [P6 tests](tests/test_discovery.py)
+- [P6 implementation](python/molecularis/discovery.py)
+
+This is a generic numeric exploration baseline, not yet a molecular/chemical/sequence/structure generator. It cannot publish candidates or execute generated code, simulations, synthesis, wet-lab, clinical or external actions. Real institutional identity, review and verifier-isolation integration remain open. P6 engineering CI is pending; scientific and institutional acceptance remain blocked.
+
 ## Molecularis Observatory
 
 A live, read-only repository control centre for engineering progress, A–N service inventory, capability declarations, scientific evidence levels and recent repository activity. It uses live GitHub metadata and deliberately does not equate declared capabilities with scientific validation.

@@ -375,6 +375,8 @@ Enable bounded novel candidate exploration only after domain-specific risk asses
 
 **Gate:** separate domain approvals; no autonomous wet-lab, clinical or hazardous action.
 
+**Implementation snapshot — 2026-12-02 (P6 engineering foundation):** the new `python/molecularis/discovery.py` coordinator reuses P2 construction contracts for disabled-by-default digital numeric exploration. It requires domain/risk policy, an external authorization callback, separate human and safety review callbacks, bounded deterministic grid search, hard-constraint prechecks, independent verifier identity/method/evidence, digest-validated reports and Core ArtifactStore lineage. The report is explicitly not published. This is not a domain-specific molecular/chemical/sequence/structure generator, and it does not enable simulation execution, synthesis, wet-lab, clinical or external actions. Domain risk matrices, institutional identity/PKI, reviewer enforcement, verifier isolation, domain-owned validators and university scientific acceptance remain open. See [P6 foundation](../services/ai/P6_DISCOVERY_FOUNDATION.md) and [acceptance record](../services/ai/ACCEPTANCE.md).
+
 ### P7 — Generalization, scaling and research evaluation
 Evaluate performance beyond training/reference examples, test robustness and operating envelopes, improve recovery/scaling and conduct independent university/research evaluation.
 

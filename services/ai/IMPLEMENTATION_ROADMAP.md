@@ -294,5 +294,23 @@ Implemented on `agentics/p5-scientific-learning`:
 6. Include a bounded deterministic binary logistic-regression baseline, validation/test metric separation, classification calibration metrics, regression metrics and model-card contracts.
 7. Add versioned schemas, focused tests, README and P5 foundation documentation.
 
-**P5 engineering scope:** implementation present; CI pending.  
+**P5 engineering scope:** merged into CORE in PR #20; CI validation run [#46837644041](https://github.com/AssayFlux/Molecularis/actions/runs/46837644041) passed all four profiles; core 943 passed/12 skipped; 77 schemas validated.  
 **P5 scientific gate:** blocked pending real source permissions, curated benchmark datasets, domain-specific leakage controls, external reference evaluation, uncertainty studies and institutional acceptance. No production training is authorized by this milestone.
+
+
+## P6 — Controlled scientific discovery and design
+
+Implemented on `agentics/p6-scientific-construction`:
+
+1. Reuse the P2 construction tasks, candidate, constraint, objective and independent-verification contracts.
+2. Add disabled-by-default digital-only discovery policy with explicit domain/risk tier, authorization reference, separate human-review and domain-safety-review references.
+3. Require deployment-supplied external authorization and review callbacks before any candidate enumeration.
+4. Add deterministic bounded numeric grid proposal (1–6 dimensions; at most 64 candidates), finite bounds, explicit objective ordering and task/policy budgets.
+5. Reject hard-constraint failures before independent verification; bind each feasible candidate to source evidence and a stable digest.
+6. Require a distinct verifier identity/method and typed independent verification evidence; failed checks become rejected candidates.
+7. Add tamper-evident discovery reports retaining candidate values, assumptions, source references, review references, objective values and verifier outcomes.
+8. Persist reports through the existing Core ArtifactStore with caller-supplied parent lineage. Publication state is fixed to `not_published`.
+9. Add a versioned report schema, regression tests and P6/README/acceptance documentation.
+
+**P6 engineering scope:** implementation present; CI pending.  
+**P6 scientific/institutional gate:** blocked. The generic numeric proposer is not a molecular, chemical, sequence, structure or simulation generator. Domain-specific constructors/validators, real institutional authorization and verifier isolation, risk assessment, adversarial/domain-shift evaluation and university acceptance remain required. No experimental, clinical or autonomous external action is enabled.
