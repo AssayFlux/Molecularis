@@ -362,7 +362,6 @@ def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
         raise ValueError("learning_rate and l2 must be finite numbers")
     if not 0 < learning_rate <= 1 or not 0 <= l2 <= 10:
         raise ValueError("learning_rate must be in (0, 1] and l2 in [0, 10]")
-    by_id = {sample.sample_id: sample for sample in samples}
     dimension: int | None = None
     clean: dict[str, tuple[float, ...]] = {}
     for sample_id, row in features.items():
