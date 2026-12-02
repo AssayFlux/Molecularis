@@ -324,3 +324,10 @@ Implemented on `agentics/p6-scientific-construction`:
 - Candidate construction is digital-only and never implies publication, synthesis, clinical use or scientific validation.
 
 **Engineering gate:** implementation and deterministic CI tests. **Scientific gate:** domain-by-domain reference benchmarks, expert review, calibration/uncertainty, and independently operated verifier; still open.
+
+
+### P7 — Generalization and scientific reasoning implementation
+
+Implemented as `python/molecularis/generalization.py` and documented in [P7 Generalization](P7_GENERALIZATION.md): explicit cross-domain structural mapping; evidence- and permission-gated hypothesis proposals; dimensional derivation from approved SKE equations; contradiction inventory without automatic adjudication; held-out in-domain/out-of-domain predictor evaluation; and digest-protected Core ArtifactStore report persistence. Versioned hypothesis and evaluation schemas plus deterministic tests are included.
+
+**Engineering gate:** pending exact-commit CI. **Scientific gate:** blocked pending independently curated cross-domain benchmarks, leakage audits, calibration/uncertainty, domain expert replication, scale/recovery testing and P0 institutional acceptance. This does not constitute a trained general intelligence or autonomous scientific discovery.
