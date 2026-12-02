@@ -110,7 +110,7 @@
           },
           "disposition": {
             "enum": [
-              "verified_candidate",
+              "passed_independent_checks",
               "rejected_by_verifier"
             ]
           },
