@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import random
+from datetime import datetime
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
@@ -55,6 +56,7 @@ class TrainingAuthorization:
     reviewed_at: str
     evidence_reference: str
     approved_scope: str
+    dataset_snapshot_sha256: str
 
     def validate(self) -> None:
         if self.p0_accepted is not True:
@@ -64,10 +66,17 @@ class TrainingAuthorization:
         if self.patient_data is not False:
             raise PermissionError("training blocked: patient data is outside current policy")
         if not all(isinstance(v, str) and v.strip() for v in
-                   (self.reviewer, self.reviewed_at, self.evidence_reference, self.approved_scope)):
+                   (self.reviewer, self.reviewed_at, self.evidence_reference, self.approved_scope,
+                    self.dataset_snapshot_sha256)):
             raise PermissionError("training authorization requires reviewer, date, evidence and scope")
-        if not self.reviewed_at.endswith(("Z", "+00:00")):
+        try:
+            reviewed = datetime.fromisoformat(self.reviewed_at.replace("Z", "+00:00"))
+        except ValueError as error:
+            raise PermissionError("training review timestamp must be valid ISO-8601 UTC") from error
+        if reviewed.tzinfo is None or reviewed.utcoffset() is None or reviewed.utcoffset().total_seconds() != 0:
             raise PermissionError("training review timestamp must be timezone-aware UTC")
+        if len(self.dataset_snapshot_sha256) != 64 or any(ch not in "0123456789abcdef" for ch in self.dataset_snapshot_sha256):
+            raise PermissionError("training requires an exact lowercase SHA-256 dataset snapshot identity")
 
 
 @dataclass(frozen=True)
@@ -158,6 +167,8 @@ def create_scientific_model(config: ScientificModelConfig) -> Any:
                 raise ValueError("token, modality and attention tensors need identical [batch, sequence] shapes")
             if token_ids.shape[1] > config.max_sequence_length:
                 raise ValueError("sequence exceeds configured maximum length")
+            if not attention_mask.bool().any(dim=1).all():
+                raise ValueError("every sequence must contain at least one attended token")
             positions = torch.arange(token_ids.shape[1], device=token_ids.device).unsqueeze(0)
             hidden = (self.token_embedding(token_ids) + self.modality_embedding(modality_ids)
                       + self.position_embedding(positions))
@@ -188,6 +199,8 @@ def train_masked_model(model: Any, batches: Iterable[Mapping[str, Any]], *,
     if not callable(authorization_verifier) or authorization_verifier(authorization) is not True:
         raise PermissionError("training blocked: trusted institutional authorization verifier rejected request")
     authorization.validate()
+    if not isinstance(getattr(model, "config", None), ScientificModelConfig):
+        raise ValueError("model must be created by create_scientific_model with a validated config")
     if isinstance(epochs, bool) or not isinstance(epochs, int) or not 1 <= epochs <= 100:
         raise ValueError("epochs must be an integer from 1 through 100")
     if not math.isfinite(learning_rate) or not 0 < learning_rate <= 1e-2:
@@ -205,6 +218,8 @@ def train_masked_model(model: Any, batches: Iterable[Mapping[str, Any]], *,
         raise RuntimeError("CUDA was requested but is unavailable")
     if device != "cpu" and not device.startswith("cuda"):
         raise ValueError("device must be auto, cpu or CUDA")
+    if epochs > 1 and iter(batches) is batches:
+        raise ValueError("multi-epoch training requires a re-iterable batch source")
     random.seed(seed)
     torch.manual_seed(seed)
     if device.startswith("cuda"):
