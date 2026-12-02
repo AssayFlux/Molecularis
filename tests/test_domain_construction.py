@@ -60,3 +60,24 @@ def test_workflow_dag_rejects_cycles():
 def test_candidate_tampering_is_detected():
     candidate=construct_harmonic_oscillator("osc",mass_kg=1,spring_constant_n_m=2,displacement_m=1,evidence_refs=REFS)
     with pytest.raises(ValueError,match="digest"): validate_domain_candidate(replace(candidate,digest="0"*64))
+
+def test_sequence_record_phylogeny_and_reaction_network_builders():
+    from molecularis.domain_construction import (
+        construct_sequence_record, construct_phylogeny_candidate, construct_reaction_network,
+    )
+    from molecularis.kinetics_service import ReactionNetworkDocument
+    sequence = construct_sequence_record("seq", "ATGC", alphabet="DNA", evidence_refs=REFS)
+    tree = construct_phylogeny_candidate("tree", newick="(alpha:0.1,beta:0.2);", evidence_refs=REFS)
+    network = ReactionNetworkDocument("A-to-B", ("A","B"), (1.0,0.0),
+        ({"reactants":{"A":1},"products":{"B":1},"rate_constant":0.7},))
+    reaction = construct_reaction_network("kin", network, evidence_refs=REFS, duration=0.2, step_size=0.01)
+    assert sequence.service == "B"
+    assert tree.representation["leaf_names"] == ["alpha","beta"]
+    assert reaction.representation["simulation"]["steps"] == 20
+
+def test_optional_rdkit_builder_fails_explicitly_when_backend_missing():
+    from molecularis.domain_construction import construct_smiles_candidate
+    from molecularis.chemistry_rdkit import rdkit_backend_info
+    if rdkit_backend_info()["available"] == "false":
+        with pytest.raises(RuntimeError, match="RDKit backend is unavailable"):
+            construct_smiles_candidate("ethanol", "CCO", evidence_refs=REFS)
