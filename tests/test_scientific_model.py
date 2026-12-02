@@ -56,3 +56,19 @@ def test_torch_is_optional_for_core_contracts():
         assert "optional model extra" in str(error)
     else:
         assert model.config == config
+
+
+
+def test_training_requires_trusted_institutional_verifier(tmp_path):
+    from molecularis.scientific_model import train_masked_model
+
+    authorization = TrainingAuthorization(
+        p0_accepted=True, dataset_training_approved=True, patient_data=False,
+        reviewer="reviewer", reviewed_at="2026-12-02T00:00:00Z",
+        evidence_reference="https://example.org/review", approved_scope="synthetic only",
+    )
+    with pytest.raises(PermissionError, match="trusted institutional"):
+        train_masked_model(
+            model=object(), batches=[], authorization=authorization,
+            authorization_verifier=lambda _: False, output_dir=tmp_path,
+        )
