@@ -576,3 +576,8 @@ Domain candidates can be passed through the existing P6 DiscoveryPolicy using th
 ## P7 — Generalization and scientific reasoning
 
 P7 adds deterministic cross-domain hypothesis proposals from explicit structural mappings, permission-aware SKE evidence checks, dimensionally checked derivations from approved equations, contradiction inventories and held-out out-of-domain evaluation with artifact lineage. Hypotheses remain explicitly unvalidated. See [P7 Generalization](services/ai/P7_GENERALIZATION.md). This is a reasoning/evaluation substrate, not a trained general intelligence or proof of autonomous scientific discovery.
+
+
+## Agentics Molecularis model preparation — T0
+
+The T0 hardware/runtime discovery probe is available at [`python/molecularis/hardware_probe.py`](python/molecularis/hardware_probe.py). Run it from the repository root with `PYTHONPATH=python python -m molecularis.hardware_probe --output t0-hardware-report.json`. See [T0 operator instructions](services/ai/T0_HARDWARE_DISCOVERY.md). The probe does not train, download or install anything. T0 is not complete until a report from the intended training machine has been reviewed. P0 institutional acceptance and dataset-specific training permission remain hard prerequisites for real training.
