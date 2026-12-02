@@ -137,3 +137,18 @@ def test_governed_logistic_baseline_trains_and_keeps_test_partition_separate() -
     assert result.validation_metrics["n"] > 0
     assert result.test_metrics["n"] > 0
     assert result.test_metrics["accuracy"] >= 0.5
+
+
+def test_logistic_baseline_rejects_boolean_features_and_bounds_compute() -> None:
+    snapshot = _snapshot()
+    samples = [Sample(f"s{i}", f"group-{i // 2}", i % 2) for i in range(12)]
+    from molecularis.learning import DatasetSplit
+    split = DatasetSplit.grouped(snapshot, samples, seed=42)
+    features = {sample.sample_id: (float(sample.label) * 2 - 1,) for sample in samples}
+    features["s0"] = (True,)
+    with pytest.raises(ValueError, match="not booleans"):
+        fit_binary_logistic_baseline(snapshot, split, samples, features)
+    features["s0"] = (0.0,)
+    with pytest.raises(ValueError, match="compute budget"):
+        fit_binary_logistic_baseline(snapshot, split, samples, features, epochs=10000,
+                                     learning_rate=0.1)
