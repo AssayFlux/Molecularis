@@ -164,3 +164,15 @@ University scientific/privacy review remains separate from engineering CI.
 - [ ] Model training is blocked until permission, baseline, leakage, evaluation and rollback gates pass.
 
 **Scientific foundation gate:** at least one reproducible end-to-end knowledge-to-computation-to-verification example passes in two distinct scientific domains, with provenance and limitations. This is an engineering gate; independent scientific review remains separate.
+
+
+## P6 — Domain-specific scientific construction (engineering implementation)
+
+- [x] Generic bounded numeric discovery coordinator with disabled-by-default policy, authorization/review callbacks, independent verifier contract and non-publication report.
+- [x] A–N domain construction catalog and candidate envelope with evidence, assumptions, named checks, limitations and SHA-256 integrity.
+- [x] Molecular graph, sequence, coordinate structure, RDKit SMILES, protein, genome fragment, DNA/RNA, analytic physics, mass-action kinetics, omics matrix, phylogeny, PGx label, synthetic cohort and workflow DAG builders.
+- [x] Versioned domain-candidate schema and deterministic positive/negative tests.
+- [ ] Independent scientific reference validation for each enabled domain; full chemical valence/stability, protein folding/function, physical/chemical simulation and biological-function verification remain separate work.
+- [ ] Institutional identity, isolated verifier deployment, OCI runtime acceptance and signed domain policy approval.
+
+**P6 engineering status:** domain-specific digital construction adapters implemented. **Scientific/institutional acceptance remains BLOCKED** pending independent expert benchmarks, domain reference cases, actual verifier isolation and P0 institutional acceptance. Passing structural tests does not validate a scientific claim.
