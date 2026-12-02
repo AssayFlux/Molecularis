@@ -97,3 +97,21 @@ def test_missing_artifact_reference_is_rejected_before_handler_execution(tmp_pat
     with pytest.raises(ValidationError, match="artifact"):
         executor.execute(book, {"source": "art_missing-reference"})
     assert called == []
+
+
+def test_failed_run_evidence_does_not_persist_exception_message(tmp_path):
+    from molecularis.platform import ExecutionContext
+    registry = ServiceRegistry()
+    registry.register(Capability("test.secret", "1", "test", "secret", "in:v1", "out:v1"))
+    store = ArtifactStore(tmp_path)
+    executor = RulebookExecutor(registry, store)
+    executor.bind("test.secret", lambda *_: (_ for _ in ()).throw(
+        RuntimeError("token=do-not-store /private/input")))
+    context = ExecutionContext(run_id="sanitized-failure-evidence")
+    book = Rulebook("secret-failure", "1", (Operation("fail", "test.secret", (), "out", {}),))
+    with pytest.raises(RuntimeError):
+        executor.execute(book, {}, context=context)
+    evidence = store.get_run(context.run_id)["evidence"]
+    assert "error_message" not in evidence
+    assert "do-not-store" not in repr(evidence)
+    assert "/private/input" not in repr(evidence)
