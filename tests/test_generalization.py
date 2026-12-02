@@ -83,7 +83,6 @@ def test_p7_rejects_unknown_or_prohibited_evidence_and_missing_invariants():
         CrossDomainMapping("bad", "physics", "chemistry", "law:newton",
             ("evidence:newton",), {"a": "x", "b": "y"}, (),
             "target", ("assumption",), ("prediction",), ("falsifier",), "reviewer")
-    package = _p7_package()
     # A mapping cannot silently use disputed/inferred evidence as established support.
     bad = CrossDomainMapping("bad-evidence", "physics", "chemistry", "law:newton",
         ("evidence:counter",), {"a": "x", "b": "y"}, ("invariant",),
