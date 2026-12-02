@@ -281,3 +281,18 @@ Implemented on `agentics/p4-completion`:
 **Files:** `python/molecularis/agentics_runtime.py`, `tests/test_agentics_runtime.py`, `services/ai/schemas/agentics-intent-v1.schema.json`, `services/ai/schemas/agentics-trace-v1.schema.json`, `services/ai/schemas/agentics-grounded-report-v1.schema.json`, `services/ai/schemas/agentics-trace-report-v1.schema.json`, `services/ai/P4_FOUNDATION.md`, `services/ai/ACCEPTANCE.md`.
 
 **Validation:** GitHub Actions [run #46663153000](https://github.com/AssayFlux/Molecularis/actions/runs/46663153000) on exact tested commit `3e1d2da34656167453a6a02a7d9c00a8bd508381`: all four jobs passed; core 933 passed/12 skipped; Sequence, Genomics and Chemistry optional profiles passed; dependency audit, schema validation, Ruff, compilation and benchmark smoke steps passed. The evaluation cases validate software contracts and conservative request handling, not scientific accuracy or production LLM robustness. P4 engineering implementation is CI-verified; scientific claim verification, curated domain reference evaluations, real provider integration and P0 institutional acceptance remain open.
+
+## P5 — Governed scientific learning foundation
+
+Implemented on `agentics/p5-scientific-learning`:
+
+1. Extend the existing public-dataset governance boundary with explicit research, training, redistribution and patient-data permissions. Unknown permissions fail closed.
+2. Create immutable snapshots by verifying payload SHA-256 against the reviewed manifest and hashing the canonical manifest/snapshot identity.
+3. Provide deterministic grouped splitting with whole-group isolation, exact duplicate fingerprint reporting and explicit snapshot binding. Specialized scaffold/homology/structure/subject/time strategies remain domain-specific.
+4. Bind experiments to exact dataset and split digests, seeds, code revision, environment and hyperparameters.
+5. Record planned/completed/failed training runs; completed runs require a checkpoint digest and timezone-aware timestamps.
+6. Include a bounded deterministic binary logistic-regression baseline, validation/test metric separation, classification calibration metrics, regression metrics and model-card contracts.
+7. Add versioned schemas, focused tests, README and P5 foundation documentation.
+
+**P5 engineering scope:** implementation present; CI pending.  
+**P5 scientific gate:** blocked pending real source permissions, curated benchmark datasets, domain-specific leakage controls, external reference evaluation, uncertainty studies and institutional acceptance. No production training is authorized by this milestone.
