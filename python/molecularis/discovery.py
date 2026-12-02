@@ -87,6 +87,9 @@ class SearchVariable:
 class CandidateEvaluation:
     candidate_id: str
     candidate_sha256: str
+    representation: Mapping[str, float]
+    assumptions: tuple[str, ...]
+    source_evidence_refs: tuple[str, ...]
     objective_values: Mapping[str, float]
     hard_constraints_passed: bool
     verifier_id: str
@@ -214,6 +217,8 @@ def explore_numeric_candidates(
             raise ValueError("verifier result does not match the declared independent verifier")
         evaluations.append(CandidateEvaluation(
             candidate_id=candidate.candidate_id, candidate_sha256=candidate.digest,
+            representation=dict(candidate.representation), assumptions=candidate.assumptions,
+            source_evidence_refs=candidate.evidence_refs,
             objective_values=values, hard_constraints_passed=True,
             verifier_id=result.verifier_id, verifier_method=result.method,
             verification_passed=result.passed,
