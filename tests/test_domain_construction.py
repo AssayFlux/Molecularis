@@ -1,0 +1,62 @@
+from dataclasses import replace
+import pytest
+from molecularis.domain_construction import (
+    DOMAIN_CONSTRUCTION_CATALOG, construct_coordinate_model, construct_genome_fragment,
+    construct_harmonic_oscillator, construct_molecular_graph, construct_nucleic_acid,
+    construct_omics_matrix, construct_pgx_haplotype, construct_protein_sequence,
+    construct_synthetic_cohort, construct_workflow_dag, validate_domain_candidate,
+)
+REFS = ("fixture:source-1",)
+
+def test_catalog_covers_all_fourteen_services():
+    assert tuple(DOMAIN_CONSTRUCTION_CATALOG) == tuple("ABCDEFGHIJKLMN")
+
+def test_molecular_graph_construction_and_digest():
+    candidate = construct_molecular_graph("water", atoms=[
+        {"atom_id":"O","element":"O"},{"atom_id":"H1","element":"H"},{"atom_id":"H2","element":"H"}],
+        bonds=[{"bond_id":"b1","atom_1":"O","atom_2":"H1"},{"bond_id":"b2","atom_1":"O","atom_2":"H2"}],
+        evidence_refs=REFS)
+    validate_domain_candidate(candidate)
+    assert candidate.representation["formula"] == "H2O"
+    with pytest.raises(ValueError, match="unknown atom"):
+        construct_molecular_graph("bad", atoms=[{"atom_id":"C","element":"C"}],
+            bonds=[{"bond_id":"b","atom_1":"C","atom_2":"X"}], evidence_refs=REFS)
+
+def test_protein_nucleic_and_genome_builders_validate_alphabets():
+    protein=construct_protein_sequence("pep","ACDE",evidence_refs=REFS)
+    dna=construct_nucleic_acid("dna","ATGC",molecule_type="DNA",evidence_refs=REFS)
+    genome=construct_genome_fragment("genome","ATGC",evidence_refs=REFS)
+    assert protein.representation["descriptors"]["length"] == 4
+    assert dna.representation["transcript"] == "AUGC"
+    assert genome.representation["gc_fraction"] == 0.5
+    with pytest.raises(ValueError): construct_protein_sequence("bad","AC*D",evidence_refs=REFS)
+
+def test_coordinate_builder_rejects_atom_overlap():
+    atoms=[{"atom_id":"a","element":"C","position_angstrom":(0.,0.,0.)},
+           {"atom_id":"b","element":"C","position_angstrom":(0.1,0.,0.)}]
+    with pytest.raises(ValueError,match="overlap"):
+        construct_coordinate_model("overlap",atoms=atoms,bonds=[],evidence_refs=REFS)
+
+def test_physics_and_omics_candidates_are_finite_and_typed():
+    physics=construct_harmonic_oscillator("osc",mass_kg=1,spring_constant_n_m=4,displacement_m=.5,evidence_refs=REFS)
+    omics=construct_omics_matrix("matrix",sample_ids=["s1","s2"],feature_ids=["g1"],values=[[1.],[2.]],evidence_refs=REFS)
+    assert physics.representation["period_s"] == pytest.approx(3.141592653589793)
+    assert omics.representation["shape"] == [2,1]
+
+def test_pgx_and_synthetic_cohort_reject_unapproved_semantics():
+    assert construct_pgx_haplotype("pgx",gene="CYP2D6",allele_labels=["*1","*4"],evidence_refs=REFS).service == "L"
+    with pytest.raises(ValueError,match="synthetic"):
+        construct_synthetic_cohort("cohort",members=[{"member_id":"x"}],evidence_refs=REFS)
+    cohort=construct_synthetic_cohort("cohort",members=[{"member_id":"x","synthetic":True}],evidence_refs=REFS)
+    assert cohort.representation["member_count"] == 1
+
+def test_workflow_dag_rejects_cycles():
+    nodes=[{"node_id":"a"},{"node_id":"b"}]
+    candidate=construct_workflow_dag("dag",nodes=nodes,edges=[("a","b")],evidence_refs=REFS)
+    assert candidate.representation["topological_order"] == ["a","b"]
+    with pytest.raises(ValueError,match="cycle"):
+        construct_workflow_dag("cycle",nodes=nodes,edges=[("a","b"),("b","a")],evidence_refs=REFS)
+
+def test_candidate_tampering_is_detected():
+    candidate=construct_harmonic_oscillator("osc",mass_kg=1,spring_constant_n_m=2,displacement_m=1,evidence_refs=REFS)
+    with pytest.raises(ValueError,match="digest"): validate_domain_candidate(replace(candidate,digest="0"*64))
