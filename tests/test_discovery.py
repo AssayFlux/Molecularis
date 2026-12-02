@@ -6,7 +6,7 @@ import pytest
 
 from molecularis.discovery import (
     DiscoveryPolicy, SearchVariable, explore_numeric_candidates,
-    validate_discovery_report, persist_discovery_report,
+    persist_discovery_report, validate_discovery_report,
 )
 from molecularis.reasoning import (
     ConstructionTask, ConstraintSpec, IndependentVerification, ObjectiveSpec,
@@ -27,6 +27,7 @@ def _fixture(*, enabled: bool = True):
     )
     variables = (SearchVariable("x", -1, 1, 5),)
     objectives = (ObjectiveSpec("energy_proxy", SymbolicExpression("x**2")),)
+
     def verifier(candidate):
         return IndependentVerification(
             "independent-test-verifier", "separate fixture rule",
@@ -143,3 +144,14 @@ def test_persist_report_uses_core_artifact_store_and_preserves_parents(tmp_path)
     assert stored.metadata["publication_state"] == "not_published"
     payload = b"".join(parent_store.read(artifact.artifact_id))
     assert b'"publication_state":"not_published"' in payload
+
+
+def test_human_and_safety_review_callbacks_are_mandatory() -> None:
+    policy, task, variables, objectives, verifier = _fixture()
+    with pytest.raises(PermissionError, match="human and domain-safety"):
+        explore_numeric_candidates(
+            task, policy, variables, objectives, evidence_refs=("fixture:source",),
+            proposer_id="p", proposer_method="grid", verifier_id="v",
+            verifier_method="separate", verifier=verifier,
+            authorization_check=lambda *_: True, review_check=lambda *_: False,
+        )
