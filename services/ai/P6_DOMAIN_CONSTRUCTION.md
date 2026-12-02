@@ -36,3 +36,10 @@ The builders do not publish candidates. A caller must connect candidate reports 
 - RDKit is optional and version-dependent; chemistry construction fails explicitly if unavailable.
 - OpenMM/GROMACS/Vina remain separately governed adapters and are not run automatically.
 - P6 remains not scientifically accepted until university/domain experts validate reference cases, uncertainty, boundary behavior, reproducibility and independent verifier separation.
+
+
+## Governed candidate review and persistence
+
+The public API also provides a P6 review/persistence path that reuses the existing DiscoveryPolicy rather than creating a second approval model. It validates the candidate digest, requires external authorization plus separate human/safety review callbacks, enforces distinct proposer/verifier identity and method labels, requires an IndependentVerification result with check/evidence records, records failed verification as rejected, and persists the immutable review report through Core ArtifactStore with caller-supplied parent lineage. Publication remains explicitly disabled. Deployment must enforce actual verifier process/credential separation; labels and callbacks alone are not institutional identity proof.
+
+Versioned schemas: domain-candidate-v1 and domain-candidate-review-v1. Deterministic tests cover A-N catalog mapping, candidate construction, negative validation, review gate rejection, independent verification and ArtifactStore lineage.
