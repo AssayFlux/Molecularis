@@ -312,5 +312,5 @@ Implemented on `agentics/p6-scientific-construction`:
 8. Persist reports through the existing Core ArtifactStore with caller-supplied parent lineage. Publication state is fixed to `not_published`.
 9. Add a versioned report schema, regression tests and P6/README/acceptance documentation.
 
-**P6 engineering scope:** implementation present; CI pending.  
+**P6 engineering scope:** merged into `CORE` in PR #21; CI validation run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906) passed all four profiles; core 951 passed/12 skipped; 78 schemas validated.  
 **P6 scientific/institutional gate:** blocked. The generic numeric proposer is not a molecular, chemical, sequence, structure or simulation generator. Domain-specific constructors/validators, real institutional authorization and verifier isolation, risk assessment, adversarial/domain-shift evaluation and university acceptance remain required. No experimental, clinical or autonomous external action is enabled.
