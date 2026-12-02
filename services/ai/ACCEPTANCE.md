@@ -176,3 +176,6 @@ University scientific/privacy review remains separate from engineering CI.
 - [ ] Institutional identity, isolated verifier deployment, OCI runtime acceptance and signed domain policy approval.
 
 **P6 engineering status:** domain-specific digital construction adapters implemented. **Scientific/institutional acceptance remains BLOCKED** pending independent expert benchmarks, domain reference cases, actual verifier isolation and P0 institutional acceptance. Passing structural tests does not validate a scientific claim.
+
+- [x] Reuse existing DiscoveryPolicy for domain candidate authorization/review, require independent verifier evidence, persist pass/reject reports through Core ArtifactStore with parent lineage, and keep publication disabled.
+- [x] Versioned domain-candidate and domain-candidate-review schemas.
