@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        extra: [sequence, genomics, chemistry]
+        extra: [sequence, genomics, chemistry, model]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
