@@ -186,3 +186,17 @@ University scientific/privacy review remains separate from engineering CI.
 
 - [x] Reuse existing DiscoveryPolicy for domain candidate authorization/review, require independent verifier evidence, persist pass/reject reports through Core ArtifactStore with parent lineage, and keep publication disabled.
 - [x] Versioned domain-candidate and domain-candidate-review schemas.
+
+
+## Agentics scientific model foundation — 2026-12-02
+
+- [x] Add a modality-aware shared Transformer encoder with token, modality and positional embeddings.
+- [x] Add deterministic train-partition vocabulary contract, masked-token prediction head and pooled regression head.
+- [x] Keep PyTorch optional; core Molecularis has no mandatory deep-learning dependency.
+- [x] Add bounded masked-token training API with deterministic seeds, gradient clipping, CPU/CUDA auto-selection, finite-loss guard, checkpoint digest and manifest.
+- [x] Bind training authorization to an exact dataset snapshot SHA-256 and require a trusted institutional verifier callback; P0 acceptance and dataset training permission must both be explicitly confirmed. Patient data is rejected.
+- [x] Add model architecture/training plan documentation and regression tests.
+
+**Engineering implementation:** merged PR [#24](https://github.com/AssayFlux/Molecularis/pull/24) into CORE at merge commit `e0ac10526e482f283bb336a22435a22c00b616a4`. Pull-request CI [run #46858108281](https://github.com/AssayFlux/Molecularis/actions/runs/46858108281) passed all four jobs: core 988 passed/0 skipped (4 warnings); Genomics 977 passed/11 skipped; Sequence 979 passed/9 skipped (4 warnings); Chemistry 984 passed/4 skipped. The optional profile skips reflect dependencies not installed in those isolated profiles. This is software verification, not model training or scientific performance validation.
+
+**Explicit boundary:** no production model weights have been trained; no scientific corpus was ingested; no GPU hardware was discovered; no tokenizer suite for all modalities, graph/equivariant networks, distributed training, model registry/rollback or scientific validation is claimed. Actual training remains BLOCKED until P0 institutional acceptance and dataset-specific permission are independently verified by the trusted host callback. See [MODEL_FOUNDATION](MODEL_FOUNDATION.md) and [MODEL_TRAINING_PLAN](MODEL_TRAINING_PLAN.md).
