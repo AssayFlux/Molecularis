@@ -207,19 +207,19 @@ __all__ += [
 
 # P6 domain-specific, digital-only scientific construction adapters.
 from .domain_construction import (
-    DOMAIN_CONSTRUCTION_CATALOG, DomainCandidate, construct_coordinate_model,
+    DOMAIN_CONSTRUCTION_CATALOG, DomainCandidate, DomainCandidateReview, construct_coordinate_model,
     construct_genome_fragment, construct_harmonic_oscillator, construct_molecular_graph,
     construct_nucleic_acid, construct_omics_matrix, construct_pgx_haplotype,
     construct_phylogeny_candidate, construct_protein_sequence, construct_reaction_network,
     construct_sequence_record, construct_smiles_candidate, construct_synthetic_cohort,
-    construct_workflow_dag, validate_domain_candidate,
+    construct_workflow_dag, review_verify_persist_domain_candidate, validate_domain_candidate,
 )
 
 __all__ += [
-    "DOMAIN_CONSTRUCTION_CATALOG", "DomainCandidate", "construct_coordinate_model",
+    "DOMAIN_CONSTRUCTION_CATALOG", "DomainCandidate", "DomainCandidateReview", "construct_coordinate_model",
     "construct_genome_fragment", "construct_harmonic_oscillator", "construct_molecular_graph",
     "construct_nucleic_acid", "construct_omics_matrix", "construct_pgx_haplotype",
     "construct_phylogeny_candidate", "construct_protein_sequence", "construct_reaction_network",
     "construct_sequence_record", "construct_smiles_candidate", "construct_synthetic_cohort",
-    "construct_workflow_dag", "validate_domain_candidate",
+    "construct_workflow_dag", "review_verify_persist_domain_candidate", "validate_domain_candidate",
 ]
