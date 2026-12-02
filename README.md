@@ -495,7 +495,7 @@ P6 adds a disabled-by-default, digital-only candidate exploration coordinator bu
 - [P6 tests](tests/test_discovery.py)
 - [P6 implementation](python/molecularis/discovery.py)
 
-This is a generic numeric exploration baseline, not yet a molecular/chemical/sequence/structure generator. It cannot publish candidates or execute generated code, simulations, synthesis, wet-lab, clinical or external actions. Real institutional identity, review and verifier-isolation integration remain open. P6 engineering CI is pending; scientific and institutional acceptance remain blocked.
+This is a generic numeric exploration baseline, not yet a molecular/chemical/sequence/structure generator. It cannot publish candidates or execute generated code, simulations, synthesis, wet-lab, clinical or external actions. Real institutional identity, review and verifier-isolation integration remain open. P6 engineering CI passed in PR validation run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906): 951 passed / 12 optional-dependency skips; 78 schemas validated; all four CI profiles passed. Scientific and institutional acceptance remain blocked.
 
 ## Molecularis Observatory
 
