@@ -117,7 +117,20 @@ class DatasetSnapshot:
         snapshot_digest = hashlib.sha256(_canonical(body)).hexdigest()
         return cls(manifest, content_digest, snapshot_digest, created_at)
 
+    def validate(self) -> None:
+        self.manifest.validate()
+        if self.content_sha256 != self.manifest.content_sha256 or not _SHA256.fullmatch(self.content_sha256):
+            raise ValueError("snapshot content digest does not match its manifest")
+        if not _aware(self.created_at):
+            raise ValueError("snapshot creation time must be timezone-aware")
+        body = {"manifest": asdict(self.manifest), "content_sha256": self.content_sha256,
+                "created_at": self.created_at}
+        expected = hashlib.sha256(_canonical(body)).hexdigest()
+        if self.snapshot_sha256 != expected:
+            raise ValueError("snapshot identity digest is invalid")
+
     def to_dict(self) -> dict[str, Any]:
+        self.validate()
         return {"schema": "molecularis.dataset-snapshot.v1",
                 "manifest": asdict(self.manifest), "content_sha256": self.content_sha256,
                 "snapshot_sha256": self.snapshot_sha256, "created_at": self.created_at}
@@ -190,8 +203,18 @@ class DatasetSplit:
         return result
 
     def validate(self, samples: Sequence[Sample]) -> None:
+        if not _SHA256.fullmatch(self.snapshot_sha256) or self.strategy != "grouped_random_v1":
+            raise ValueError("split snapshot identity or strategy is invalid")
+        if isinstance(self.seed, bool) or not isinstance(self.seed, int) or not 0 <= self.seed <= 2**32 - 1:
+            raise ValueError("split seed is invalid")
         if set(self.assignments) != {sample.sample_id for sample in samples}:
             raise ValueError("split must assign every sample exactly once")
+        if any(partition not in {"train", "validation", "test"} for partition in self.assignments.values()):
+            raise ValueError("split contains an unknown partition")
+        body = {"snapshot_sha256": self.snapshot_sha256, "seed": self.seed,
+                "strategy": self.strategy, "assignments": dict(self.assignments)}
+        if hashlib.sha256(_canonical(body)).hexdigest() != self.split_sha256:
+            raise ValueError("split identity digest is invalid")
         group_partitions: dict[str, set[str]] = {}
         for sample in samples:
             group_partitions.setdefault(sample.group_id, set()).add(self.assignments[sample.sample_id])
@@ -347,7 +370,7 @@ def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
     This deliberately narrow reference trainer is not a general deep-learning runtime.
     The test partition is evaluated only after fitting and is never used for updates.
     """
-    snapshot.manifest.validate()
+    snapshot.validate()
     if snapshot.manifest.permission.training_use is not True:
         raise ValueError("training permission is not approved")
     split.validate(samples)
