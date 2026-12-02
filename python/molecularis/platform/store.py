@@ -201,6 +201,9 @@ class ArtifactStore:
             if destination.exists():
                 if destination.stat().st_size != size:
                     raise IntegrityError("existing content-addressed object has unexpected size")
+                # Verify bytes before deduplicating an existing content-addressed object.
+                if self._file_sha256(destination) != hex_digest:
+                    raise IntegrityError("existing content-addressed object digest verification failed")
                 temp_path.unlink()
             else:
                 os.replace(temp_path, destination)
