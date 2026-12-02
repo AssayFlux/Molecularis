@@ -1,7 +1,7 @@
 """P5 governed scientific learning contracts and deterministic evaluation.
 
-This module prepares and evaluates research experiments; it does not fetch datasets,
-train models, approve sources, or authorize clinical/restricted-data use.
+This module provides governed reference training and evaluation; it does not fetch datasets,
+approve sources, or authorize clinical/restricted-data use.
 """
 from __future__ import annotations
 
