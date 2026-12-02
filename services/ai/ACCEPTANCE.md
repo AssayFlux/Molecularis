@@ -103,19 +103,27 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 - [ ] Persistent model registry/checkpoint storage, approved training orchestration, rollback and resource isolation.
 - [ ] Data-owner/legal/privacy review and P0 institutional acceptance for every real dataset and training environment.
 
-**Engineering scope:** implemented on `agentics/p5-scientific-learning`; CI pending.  
+**Engineering scope:** merged into `CORE` in PR #20; CI validation run [#46837644041](https://github.com/AssayFlux/Molecularis/actions/runs/46837644041) passed all four profiles. Core suite: 943 passed / 12 optional-dependency skips; 77 JSON schemas validated. This is engineering evidence only.  
 **Scientific/model gate:** BLOCKED. The tabular baseline is an engineering reference, not evidence of scientific predictive performance. No dataset payloads have been acquired, no production model has been trained and no restricted/clinical data is authorized.
 
 ## P6 — Controlled discovery and design
 
-- [ ] Per-domain risk assessment and policy.
-- [ ] Bounded candidate generation and objective/stop conditions.
-- [ ] Independent verification and adversarial screening.
-- [ ] Human and institutional review.
-- [ ] Biosecurity/chemical safety review where relevant.
-- [ ] Disabled-by-default deployment policy and audit.
+- [x] Disabled-by-default digital-only discovery policy with declared domain/risk tier and mandatory review references.
+- [x] External authorization and separate human/domain-safety review callbacks; no approval is inferred from a policy flag.
+- [x] Bounded deterministic numeric candidate enumeration (1–6 dimensions, maximum 64 candidates), explicit objectives and stop budget.
+- [x] Existing hard-constraint prechecks before independent verification.
+- [x] Separate proposer/verifier identities and methods; failed verification is recorded as rejection.
+- [x] Candidate values, assumptions, source evidence, verifier outcomes and review references retained in a digest-validated report.
+- [x] Core ArtifactStore persistence with caller-supplied parent lineage; report publication remains disabled.
+- [x] Versioned discovery report schema, focused tests, P6 documentation and README/roadmap update.
+- [ ] Domain-by-domain A–N risk assessment, policy and independent scientific validators.
+- [ ] Institutional identity/PKI authorization, reviewer-role enforcement and real verifier process/credential isolation.
+- [ ] Domain-specific construction for molecular/chemical graphs, sequences, structures, mechanisms and simulation adapters.
+- [ ] Adversarial/domain-shift screening, uncertainty/novelty evaluation and qualified chemical/biosecurity review.
+- [ ] University/institutional acceptance and explicit authorization for each deployment domain.
 
-**Gate:** separate approval for each domain/capability; no autonomous wet-lab or clinical actions.
+**Engineering scope:** implemented on `agentics/p6-scientific-construction`; CI pending.  
+**Scientific/institutional gate:** BLOCKED. The included proposer is a generic numeric grid baseline, not a domain-specific scientific generator. It cannot publish candidates or execute generated code, synthesis, wet-lab, clinical or external actions.
 
 ## P7 — Generalization and independent research evaluation
 
