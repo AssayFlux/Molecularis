@@ -77,7 +77,7 @@ def test_missing_external_authorization_and_budget_overrun_fail_closed() -> None
                 verifier_id="v", verifier_method="separate", verifier=verifier)
     with pytest.raises(PermissionError):
         explore_numeric_candidates(task, policy, variables, objectives, **args,
-                                   authorization_check=lambda *_: False)
+                                   authorization_check=lambda *_: False, review_check=lambda *_: True)
     too_many = (SearchVariable("x", -1, 1, 5), SearchVariable("y", -1, 1, 5))
     with pytest.raises(ValueError, match="budget"):
         explore_numeric_candidates(task, policy, too_many, objectives, **args,
@@ -94,7 +94,7 @@ def test_verifier_identity_mismatch_blocks_report() -> None:
             task, policy, variables, objectives, evidence_refs=("fixture:source",),
             proposer_id="p", proposer_method="grid", verifier_id="v",
             verifier_method="separate", verifier=wrong,
-            authorization_check=lambda *_: True,
+            authorization_check=lambda *_: True, review_check=lambda *_: True,
         )
 
 
