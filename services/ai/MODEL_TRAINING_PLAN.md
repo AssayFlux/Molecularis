@@ -29,3 +29,8 @@ Evaluate representation quality, mathematical/dimensional consistency, domain ta
 ## Operational gate
 
 P0 institutional acceptance and per-dataset training approval are hard prerequisites for actual training. Before then, only architecture work and synthetic software smoke tests are permitted. Real scientific model training is currently blocked.
+
+
+## T0 execution status
+
+The offline hardware probe is implemented at `python/molecularis/hardware_probe.py`, with automated coverage in `tests/test_hardware_probe.py` and operator instructions in `services/ai/T0_HARDWARE_DISCOVERY.md`. Run it on the intended training host and retain the JSON report. **T0 remains pending** until a real target-machine inventory and benchmark are reviewed; implementing the probe is not the exit evidence. No model training is performed by this probe.
