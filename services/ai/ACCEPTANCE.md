@@ -127,12 +127,19 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 
 ## P7 — Generalization and independent research evaluation
 
-- [ ] Generalization beyond training/reference examples.
-- [ ] Independent university review and reference replication.
-- [ ] Reproducibility, scaling and recovery report.
-- [ ] Formal domain contract freeze and limitations register.
+- [x] Explicit, reviewer-attributed cross-domain structural mappings with invariants, assumptions, falsifiable predictions and evidence.
+- [x] Permission-aware evidence admission; unknown/prohibited source permissions fail closed.
+- [x] Hypothesis generation preserves the `hypothesized` epistemic class and `not_validated` scientific status.
+- [x] Approved-equation derivation using the restricted symbolic expression evaluator, typed quantities and dimensional checks.
+- [x] Contradiction inventory that retains both claims without selecting a winner.
+- [x] Held-out evaluation requiring in-domain and out-of-domain cases; predictor cannot access expected outputs or reference evidence.
+- [x] Per-case/domain/split MAE, RMSE, maximum error and threshold reporting; digest-protected ArtifactStore persistence with parent lineage.
+- [x] Versioned hypothesis and P7 evaluation schemas, deterministic positive/negative tests.
+- [ ] Independent university review, reference replication and expert review of cross-domain mappings.
+- [ ] Benchmark curation, leakage-resistant split audit, calibration/uncertainty and distribution-shift robustness.
+- [ ] Scale, recovery and target-host testing; P0 institutional acceptance.
 
-**Gate:** acceptance only for claims supported by the stated evidence level.
+**P7 engineering status:** implementation delivered; CI verification pending. **Scientific/institutional status:** BLOCKED. The engine is deterministic and explicit-mapping-based, not a trained general intelligence, general theorem prover or autonomous discovery system. Passing software benchmarks does not validate a scientific hypothesis.
 
 ## Required phase report
 
