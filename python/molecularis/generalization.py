@@ -15,7 +15,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from .knowledge import (
     Dimension, EvidenceClass, EvidenceRecord, EvidenceStatus, KnowledgePackage,
-    Quantity, ScientificEquation, ScientificKnowledgeEngine, ScientificMechanism,
+    Quantity, ScientificEquation, ScientificMechanism,
     ScientificConcept, SourcePermission, UnitRegistry,
 )
 from .platform.store import ArtifactStore
@@ -302,20 +302,28 @@ class P7ScientificReasoningEngine:
         ):
             raise PermissionError("equation sources must have explicit permitted research use")
         symbols = {variable.symbol: variable for variable in equation.variables}
-        if set(values) != set(symbols):
-            raise ValueError("equation inputs must exactly match declared variables")
+        if equation.expression.count("=") != 1:
+            raise ValueError("approved equation must declare one output assignment")
+        output_symbol, rhs = (part.strip() for part in equation.expression.split("=", 1))
+        if output_symbol not in symbols:
+            raise ValueError("equation output symbol must be declared")
+        input_symbols = set(symbols) - {output_symbol}
+        if set(values) != input_symbols:
+            raise ValueError("equation inputs must exactly match declared non-output variables")
         for symbol, quantity in values.items():
             if not isinstance(quantity, Quantity):
                 raise TypeError(f"{symbol} must be a typed Quantity")
             if quantity.dimension != symbols[symbol].dimension:
                 raise ValueError(f"dimension mismatch for equation variable {symbol}")
             if symbols[symbol].unit:
-                quantity = quantity.to(symbols[symbol].unit)
-        expression = SymbolicExpression(equation.expression)
-        if set(expression.variables()) != set(symbols):
-            raise ValueError("equation expression variables must match declared variables")
-        dimensions = {name: variable.dimension for name, variable in symbols.items()}
+                quantity.to(symbols[symbol].unit)
+        expression = SymbolicExpression(rhs)
+        if set(expression.variables()) != input_symbols:
+            raise ValueError("equation expression variables must match declared inputs")
+        dimensions = {name: symbols[name].dimension for name in input_symbols}
         result_dimension = expression.infer_dimension(dimensions)
+        if result_dimension != symbols[output_symbol].dimension:
+            raise ValueError("equation output dimension is inconsistent with its declared variable")
         if expected_dimension is not None and result_dimension != expected_dimension:
             raise ValueError("derived result dimension does not match requested output dimension")
         numeric = {name: quantity.si_value for name, quantity in values.items()}
