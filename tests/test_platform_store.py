@@ -254,3 +254,13 @@ def test_concurrent_approval_consumption_allows_exactly_one_winner(tmp_path):
     with ThreadPoolExecutor(max_workers=2) as pool:
         outcomes = list(pool.map(lambda _: consume(), range(2)))
     assert sorted(outcomes) == ["consumed", "rejected"]
+
+
+def test_ingest_rejects_same_size_corrupt_existing_content_addressed_blob(tmp_path):
+    store = ArtifactStore(tmp_path)
+    first = store.ingest(b"good")
+    path = store._blob_path(first.digest)
+    path.write_bytes(b"evil")
+    with pytest.raises(IntegrityError, match="digest verification"):
+        store.ingest(b"good")
+    assert path.read_bytes() == b"evil"
