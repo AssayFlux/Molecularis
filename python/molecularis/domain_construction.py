@@ -229,8 +229,11 @@ def construct_phylogeny_candidate(candidate_id: str, *, newick: str,
                                   evidence_refs: Sequence[str]) -> DomainCandidate:
     from .phylo import leaf_names, parse_newick
     tree = parse_newick(newick)
+    leaves = leaf_names(tree)
+    if not leaves or len(set(leaves)) != len(leaves):
+        raise ValueError("phylogenetic tree must contain unique named leaves")
     return _candidate(candidate_id, "K", "phylogenetic_tree",
-        {"newick": newick, "leaf_names": list(leaf_names(tree)), "leaf_count": len(leaf_names(tree))},
+        {"newick": newick, "leaf_names": leaves, "leaf_count": len(leaves)},
         ("Caller-supplied Newick topology and branch lengths",), evidence_refs,
         ("newick_parse_valid", "leaf_names_unique"),
         ("No alignment, model selection, bootstrap support or evolutionary inference"))
