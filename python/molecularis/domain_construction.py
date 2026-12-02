@@ -11,7 +11,7 @@ from .chemistry_rdkit import analyze_smiles
 from .kinetics_service import ReactionNetworkDocument, simulate_reaction_network
 from .molecular_model import Molecule, MolecularAtom, MolecularBond
 from .protein import protein_descriptors
-from .sequence import DNA, RNA, PROTEIN, reverse_complement, transcribe, validate_sequence
+from .sequence import DNA, RNA, PROTEIN, SequenceRecord, reverse_complement, transcribe, validate_sequence
 
 _SCHEMA = "molecularis.domain-candidate.v1"
 _SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -121,6 +121,25 @@ def construct_nucleic_acid(candidate_id: str, sequence: str, *, molecule_type: s
         ("Transcription assumes supplied DNA is the coding/sense strand",
          "No promoter, expression, folding, stability or biological-function model"))
 
+
+def construct_sequence_record(candidate_id: str, sequence: str, *, alphabet: str,
+                              evidence_refs: Sequence[str], description: str = "") -> DomainCandidate:
+    """Construct a typed B-service sequence record without inferring its function."""
+    seq = "".join(sequence.split()).upper()
+    alphabets = {"DNA": DNA, "RNA": RNA, "PROTEIN": PROTEIN - {"*"}}
+    if alphabet not in alphabets:
+        raise ValueError("alphabet must be DNA, RNA or PROTEIN")
+    validate_sequence(seq, alphabets[alphabet])
+    if not seq:
+        raise ValueError("sequence must not be empty")
+    record = SequenceRecord(candidate_id, seq, description)
+    return _candidate(candidate_id, "B", "biological_sequence",
+        {"identifier": record.identifier, "sequence": record.sequence,
+         "description": record.description, "alphabet": alphabet, "length": len(seq)},
+        ("Sequence symbols are validated against the caller-declared alphabet",), evidence_refs,
+        ("declared_alphabet_valid", "non_empty_sequence", "record_identity_preserved"),
+        ("No alignment, gene annotation, translation or functional inference"))
+
 def construct_genome_fragment(candidate_id: str, sequence: str, *,
                               evidence_refs: Sequence[str]) -> DomainCandidate:
     seq = "".join(sequence.split()).upper()
@@ -208,10 +227,10 @@ def construct_omics_matrix(candidate_id: str, *, sample_ids: Sequence[str],
 
 def construct_phylogeny_candidate(candidate_id: str, *, newick: str,
                                   evidence_refs: Sequence[str]) -> DomainCandidate:
-    from .phylogeny import parse_newick
+    from .phylo import leaf_names, parse_newick
     tree = parse_newick(newick)
     return _candidate(candidate_id, "K", "phylogenetic_tree",
-        {"newick": newick, "leaf_names": list(tree.leaf_names), "leaf_count": len(tree.leaf_names)},
+        {"newick": newick, "leaf_names": list(leaf_names(tree)), "leaf_count": len(leaf_names(tree))},
         ("Caller-supplied Newick topology and branch lengths",), evidence_refs,
         ("newick_parse_valid", "leaf_names_unique"),
         ("No alignment, model selection, bootstrap support or evolutionary inference"))
@@ -278,7 +297,7 @@ def construct_workflow_dag(candidate_id: str, *, nodes: Sequence[Mapping[str, An
         ("No capability authorization, artifact binding, execution or side-effect approval"))
 
 DOMAIN_CONSTRUCTION_CATALOG = {
-    "A": "explicit molecular graph construction", "B": "existing sequence representation and validation",
+    "A": "explicit molecular graph construction", "B": "typed DNA/RNA/protein sequence record construction",
     "C": "coordinate-bearing 3-D structural representation", "D": "RDKit-backed SMILES sanitization and canonicalization",
     "E": "protein sequence candidate and descriptors", "F": "genome-fragment candidate",
     "G": "DNA/RNA sequence construction and deterministic transforms", "H": "analytic classical physics model construction",
