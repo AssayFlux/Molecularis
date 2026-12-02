@@ -11,6 +11,9 @@ import re
 from dataclasses import asdict, dataclass
 from typing import Any, Mapping, Sequence
 from .chemistry_rdkit import analyze_smiles
+from .discovery import DiscoveryPolicy
+from .platform.store import Artifact, ArtifactStore
+from .reasoning import IndependentVerification
 from .kinetics_service import ReactionNetworkDocument, simulate_reaction_network
 from .molecular_model import Molecule, MolecularAtom, MolecularBond
 from .protein import protein_descriptors
@@ -316,3 +319,92 @@ DOMAIN_CONSTRUCTION_CATALOG = {
     "K": "Newick phylogenetic topology construction", "L": "PGx haplotype-label representation only",
     "M": "explicitly synthetic cohort construction", "N": "acyclic workflow DAG construction without execution",
 }
+
+
+@dataclass(frozen=True, slots=True)
+class DomainCandidateReview:
+    candidate_id: str
+    candidate_digest: str
+    domain: str
+    verifier_id: str
+    verifier_method: str
+    verification_passed: bool
+    verification_check_ids: tuple[str, ...]
+    verification_evidence_refs: tuple[str, ...]
+    disposition: str
+    publication_state: str
+    report_digest: str
+    artifact_id: str
+
+def review_verify_persist_domain_candidate(
+    candidate: DomainCandidate,
+    policy: DiscoveryPolicy,
+    store: ArtifactStore,
+    *,
+    proposer_id: str,
+    proposer_method: str,
+    verifier_id: str,
+    verifier_method: str,
+    verifier: Any,
+    authorization_check: Any,
+    review_check: Any,
+    parent_artifact_ids: Sequence[str] = (),
+) -> DomainCandidateReview:
+    """Apply P6 authorization/review gates, independent verification and artifact lineage.
+
+    The callback must be deployed in a separately controlled verifier environment.
+    Identity labels in a software process are not proof of institutional separation.
+    """
+    validate_domain_candidate(candidate)
+    policy.validate()
+    if policy.domain != candidate.domain:
+        raise ValueError("discovery policy domain must match the candidate domain")
+    if not callable(authorization_check) or not authorization_check(policy.authorization_ref, candidate.domain):
+        raise PermissionError("external authorization did not approve domain candidate review")
+    if not callable(review_check) or not review_check(
+        policy.human_review_ref, policy.safety_review_ref, candidate.domain
+    ):
+        raise PermissionError("human and domain-safety review did not approve candidate review")
+    if not all(isinstance(value, str) and value.strip() for value in
+               (proposer_id, proposer_method, verifier_id, verifier_method)):
+        raise ValueError("proposer and verifier identities/methods are required")
+    if proposer_id.strip() == verifier_id.strip() or proposer_method.strip() == verifier_method.strip():
+        raise ValueError("proposer and verifier identities and methods must be distinct")
+    if not callable(verifier):
+        raise TypeError("an independent domain verifier callback is required")
+    result = verifier(candidate)
+    if not isinstance(result, IndependentVerification):
+        raise TypeError("verifier must return IndependentVerification")
+    if result.verifier_id != verifier_id or result.method != verifier_method:
+        raise ValueError("verifier result does not match declared independent verifier")
+    if not result.checks or not result.evidence_refs:
+        raise ValueError("domain verification requires named checks and evidence references")
+    disposition = "passed_independent_checks" if result.passed else "rejected_by_verifier"
+    body = {
+        "schema": "molecularis.domain-candidate-review.v1",
+        "candidate": candidate.to_dict(),
+        "verifier_id": result.verifier_id,
+        "verifier_method": result.method,
+        "verification_passed": result.passed,
+        "verification_checks": [asdict(item) for item in result.checks],
+        "verification_evidence_refs": list(result.evidence_refs),
+        "disposition": disposition,
+        "publication_state": "not_published",
+    }
+    report_digest = hashlib.sha256(_canonical(body)).hexdigest()
+    payload = _canonical({**body, "report_digest": report_digest})
+    artifact = store.ingest(
+        payload,
+        media_type="application/vnd.molecularis.domain-candidate-review+json",
+        schema_id="molecularis.domain-candidate-review.v1",
+        metadata={"candidate_id": candidate.candidate_id, "candidate_digest": candidate.digest,
+                  "domain": candidate.domain, "policy_id": policy.policy_id,
+                  "disposition": disposition, "publication_state": "not_published",
+                  "report_digest": report_digest},
+        parents=tuple(parent_artifact_ids),
+    )
+    return DomainCandidateReview(
+        candidate.candidate_id, candidate.digest, candidate.domain, result.verifier_id,
+        result.method, result.passed, tuple(item.check_id for item in result.checks),
+        tuple(result.evidence_refs), disposition, "not_published", report_digest, artifact.artifact_id,
+    )
