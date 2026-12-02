@@ -118,7 +118,7 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 - [x] Versioned discovery report schema, focused tests, P6 documentation and README/roadmap update.
 - [ ] Domain-by-domain A–N risk assessment, policy and independent scientific validators.
 - [ ] Institutional identity/PKI authorization, reviewer-role enforcement and real verifier process/credential isolation.
-- [ ] Domain-specific construction for molecular/chemical graphs, sequences, structures, mechanisms and simulation adapters.
+- [x] Add domain-specific digital construction adapters across A–N with evidence, assumptions, named checks, limitations, schemas and deterministic tests.
 - [ ] Adversarial/domain-shift screening, uncertainty/novelty evaluation and qualified chemical/biosecurity review.
 - [ ] University/institutional acceptance and explicit authorization for each deployment domain.
 
@@ -139,7 +139,7 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 - [ ] Benchmark curation, leakage-resistant split audit, calibration/uncertainty and distribution-shift robustness.
 - [ ] Scale, recovery and target-host testing; P0 institutional acceptance.
 
-**P7 engineering status:** implementation delivered; CI verification pending. **Scientific/institutional status:** BLOCKED. The engine is deterministic and explicit-mapping-based, not a trained general intelligence, general theorem prover or autonomous discovery system. Passing software benchmarks does not validate a scientific hypothesis.
+**P7 engineering status: PASSED.** The merged `CORE` commit `09c4499362e32779dda7bc8a191a5336d93beaf0` passed post-merge GitHub Actions [run #46852602586](https://github.com/AssayFlux/Molecularis/actions/runs/46852602586): all four jobs passed; core 969 passed / 12 skipped; 82 JSON Schemas validated; Ruff, compilation, dependency audit, benchmark smoke steps and Chemistry/Genomics/Sequence optional profiles passed. **Scientific/institutional status: BLOCKED.** The engine is deterministic and explicit-mapping-based, not a trained general intelligence, general theorem prover or autonomous discovery system. Passing software benchmarks does not validate a scientific hypothesis.
 
 ## Required phase report
 
