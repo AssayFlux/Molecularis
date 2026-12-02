@@ -32,7 +32,8 @@ def test_training_is_blocked_until_p0_acceptance():
     authorization = TrainingAuthorization(
         p0_accepted=False, dataset_training_approved=True, patient_data=False,
         reviewer="reviewer", reviewed_at="2026-12-02T00:00:00Z",
-        evidence_reference="https://example.org/review", approved_scope="synthetic only",\n        dataset_snapshot_sha256="a" * 64,
+        evidence_reference="https://example.org/review", approved_scope="synthetic only",
+        dataset_snapshot_sha256="a" * 64,
     )
     with pytest.raises(PermissionError, match="P0"):
         authorization.validate()
