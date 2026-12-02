@@ -323,6 +323,116 @@ def duplicate_fingerprints(fingerprints: Mapping[str, str]) -> dict[str, list[st
     return {fingerprint: sorted(ids) for fingerprint, ids in grouped.items() if len(ids) > 1}
 
 
+
+@dataclass(frozen=True)
+class LogisticBaselineResult:
+    """Deterministic, CPU-only binary logistic-regression baseline for tabular fixtures."""
+
+    coefficients: tuple[float, ...]
+    intercept: float
+    epochs: int
+    training_loss: float
+    validation_metrics: Mapping[str, float | int]
+    test_metrics: Mapping[str, float | int]
+    checkpoint_sha256: str
+
+
+def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
+                                 samples: Sequence[Sample],
+                                 features: Mapping[str, Sequence[float]], *,
+                                 learning_rate: float = 0.05, epochs: int = 500,
+                                 l2: float = 0.001) -> LogisticBaselineResult:
+    """Fit a small deterministic baseline after governance and split validation.
+
+    This deliberately narrow reference trainer is not a general deep-learning runtime.
+    The test partition is evaluated only after fitting and is never used for updates.
+    """
+    snapshot.manifest.validate()
+    if snapshot.manifest.permission.training_use is not True:
+        raise ValueError("training permission is not approved")
+    split.validate(samples)
+    if split.snapshot_sha256 != snapshot.snapshot_sha256:
+        raise ValueError("split belongs to a different dataset snapshot")
+    if set(features) != set(split.assignments):
+        raise ValueError("feature rows must match split sample IDs exactly")
+    if isinstance(epochs, bool) or not isinstance(epochs, int) or not 1 <= epochs <= 10000:
+        raise ValueError("epochs must be an integer in [1, 10000]")
+    if any(isinstance(value, bool) or not isinstance(value, (int, float))
+           or not math.isfinite(value) for value in (learning_rate, l2)):
+        raise ValueError("learning_rate and l2 must be finite numbers")
+    if not 0 < learning_rate <= 1 or not 0 <= l2 <= 10:
+        raise ValueError("learning_rate must be in (0, 1] and l2 in [0, 10]")
+    by_id = {sample.sample_id: sample for sample in samples}
+    dimension: int | None = None
+    clean: dict[str, tuple[float, ...]] = {}
+    for sample_id, row in features.items():
+        values = tuple(float(value) for value in row)
+        if not values or any(not math.isfinite(value) or abs(value) > 1e6 for value in values):
+            raise ValueError("feature rows must be non-empty, finite and bounded")
+        if dimension is None:
+            dimension = len(values)
+        if len(values) != dimension:
+            raise ValueError("feature rows must have a consistent dimension")
+        clean[sample_id] = values
+    if dimension is None:
+        raise ValueError("feature matrix is empty")
+    labels: dict[str, int] = {}
+    for sample in samples:
+        if type(sample.label) is not int or sample.label not in (0, 1):
+            raise ValueError("logistic baseline requires binary integer labels")
+        labels[sample.sample_id] = sample.label
+    train_ids = [key for key, part in split.assignments.items() if part == "train"]
+    validation_ids = [key for key, part in split.assignments.items() if part == "validation"]
+    test_ids = [key for key, part in split.assignments.items() if part == "test"]
+    if not train_ids or not validation_ids or not test_ids:
+        raise ValueError("train, validation and test partitions are all required")
+    if len({labels[key] for key in train_ids}) != 2:
+        raise ValueError("training partition must contain both binary classes")
+
+    weights = [0.0] * dimension
+    bias = 0.0
+
+    def probability(row: Sequence[float]) -> float:
+        score = bias + sum(weight * value for weight, value in zip(weights, row, strict=True))
+        if score >= 0:
+            return 1.0 / (1.0 + math.exp(-min(score, 700.0)))
+        exp_score = math.exp(max(score, -700.0))
+        return exp_score / (1.0 + exp_score)
+
+    loss = 0.0
+    for _ in range(epochs):
+        gradients = [0.0] * dimension
+        bias_gradient = 0.0
+        loss = 0.0
+        for sample_id in train_ids:
+            target = labels[sample_id]
+            predicted = probability(clean[sample_id])
+            clipped = min(max(predicted, 1e-12), 1 - 1e-12)
+            loss -= target * math.log(clipped) + (1 - target) * math.log(1 - clipped)
+            error = predicted - target
+            bias_gradient += error
+            for index, value in enumerate(clean[sample_id]):
+                gradients[index] += error * value
+        count = len(train_ids)
+        for index in range(dimension):
+            gradients[index] = gradients[index] / count + l2 * weights[index]
+            weights[index] -= learning_rate * gradients[index]
+        bias -= learning_rate * bias_gradient / count
+        loss = loss / count + 0.5 * l2 * sum(weight * weight for weight in weights)
+    validation = binary_classification_metrics(
+        [labels[key] for key in validation_ids],
+        [probability(clean[key]) for key in validation_ids])
+    test = binary_classification_metrics(
+        [labels[key] for key in test_ids],
+        [probability(clean[key]) for key in test_ids])
+    checkpoint = {"algorithm": "molecularis_logistic_regression_baseline_v1",
+                  "coefficients": weights, "intercept": bias, "epochs": epochs,
+                  "learning_rate": learning_rate, "l2": l2,
+                  "snapshot_sha256": snapshot.snapshot_sha256, "split_sha256": split.split_sha256}
+    digest = hashlib.sha256(_canonical(checkpoint)).hexdigest()
+    return LogisticBaselineResult(tuple(weights), bias, epochs, loss, validation, test, digest)
+
+
 def model_card(*, model_id: str, version: str, task_type: str, intended_use: str,
                limitations: Sequence[str], dataset_snapshot_sha256: str,
                experiment_id: str, evaluation_ids: Sequence[str],
