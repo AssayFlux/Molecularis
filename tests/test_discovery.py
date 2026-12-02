@@ -58,7 +58,7 @@ def test_bounded_exploration_is_deterministic_and_never_publishes() -> None:
     assert report.evaluations[0].objective_values["energy_proxy"] == 0
     assert report.evaluations[0].representation == {"x": 0.0}
     assert report.evaluations[0].source_evidence_refs == ("fixture:source",)
-    assert all(item.disposition == "verified_candidate" for item in report.evaluations)
+    assert all(item.disposition == "passed_independent_checks" for item in report.evaluations)
     assert report.publication_state == "not_published"
 
 
@@ -123,10 +123,12 @@ def test_verification_failure_is_recorded_as_rejected_not_publishable() -> None:
         task, policy, variables, objectives, evidence_refs=("fixture:source",),
         proposer_id="grid-proposer", proposer_method="bounded-grid-v1",
         verifier_id="independent-test-verifier", verifier_method="separate fixture rule",
-        verifier=fails, authorization_check=lambda *_: True,
+        verifier=fails, authorization_check=lambda *_: True, review_check=lambda *_: True,
     )
     assert all(item.disposition == "rejected_by_verifier" for item in report.evaluations)
     assert report.publication_state == "not_published"
+    assert report.human_review_ref == "human-review-1"
+    assert report.safety_review_ref == "safety-review-1"
 
 
 def test_persist_report_uses_core_artifact_store_and_preserves_parents(tmp_path) -> None:
