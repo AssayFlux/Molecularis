@@ -1,0 +1,40 @@
+name: Agentics Molecularis T0 Hardware Probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - agentics/t0-github-runner
+
+permissions:
+  contents: read
+
+concurrency:
+  group: molecularis-t0-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hardware-discovery:
+    name: Discover GitHub runner hardware
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out Molecularis
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run bounded T0 hardware probe
+        run: |
+          PYTHONPATH=python python -m molecularis.hardware_probe --output t0-hardware-report.json
+
+      - name: Upload T0 hardware report
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentics-molecularis-t0-hardware-report
+          path: t0-hardware-report.json
+          if-no-files-found: error
+          retention-days: 14
