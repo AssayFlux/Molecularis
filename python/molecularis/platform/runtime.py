@@ -176,7 +176,9 @@ class RulebookExecutor:
                 evidence={"rulebook_id": rulebook.id, "rulebook_version": rulebook.version,
                           "failed_operation": active_operation,
                           "error_code": getattr(exc, "code", "UNHANDLED_EXCEPTION"),
-                          "error_type": type(exc).__name__, "error_message": str(exc),
+                          # Exception text may contain input values, credentials or local paths.
+                          # Persist stable classification only; do not persist raw exception text.
+                          "error_type": type(exc).__name__,
                           "completed_output_count": len(output_ids),
                           "elapsed_seconds": time.monotonic() - started_clock}, started_at=started_at)
             raise
