@@ -571,3 +571,8 @@ P6 now adds bounded digital candidate builders across the A–N service map: mol
 
 
 Domain candidates can be passed through the existing P6 DiscoveryPolicy using the governed review/persistence API; independent verification evidence and parent artifact lineage are retained, and publication remains disabled.
+
+
+## P7 — Generalization and scientific reasoning
+
+P7 adds deterministic cross-domain hypothesis proposals from explicit structural mappings, permission-aware SKE evidence checks, dimensionally checked derivations from approved equations, contradiction inventories and held-out out-of-domain evaluation with artifact lineage. Hypotheses remain explicitly unvalidated. See [P7 Generalization](services/ai/P7_GENERALIZATION.md). This is a reasoning/evaluation substrate, not a trained general intelligence or proof of autonomous scientific discovery.

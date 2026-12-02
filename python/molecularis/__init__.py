@@ -223,3 +223,17 @@ __all__ += [
     "construct_sequence_record", "construct_smiles_candidate", "construct_synthetic_cohort",
     "construct_workflow_dag", "review_verify_persist_domain_candidate", "validate_domain_candidate",
 ]
+
+
+# P7 cross-domain scientific reasoning and held-out generalization evaluation.
+from .generalization import (
+    Contradiction, CrossDomainMapping, EquationDerivation, EvaluationCase,
+    EvaluationReport, P7ScientificReasoningEngine, ScientificHypothesis,
+    evaluate_generalization, persist_generalization_report,
+)
+
+__all__ += [
+    "Contradiction", "CrossDomainMapping", "EquationDerivation", "EvaluationCase",
+    "EvaluationReport", "P7ScientificReasoningEngine", "ScientificHypothesis",
+    "evaluate_generalization", "persist_generalization_report",
+]

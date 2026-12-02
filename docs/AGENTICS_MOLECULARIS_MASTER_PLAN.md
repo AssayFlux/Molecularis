@@ -454,3 +454,8 @@ Supporting documents may add detail but may not contradict this plan. Material c
 ## P6 implementation note — domain-specific construction
 
 The P6 implementation adds bounded digital constructors across A–N while preserving the shared Agentics architecture. See [P6 domain construction](../services/ai/P6_DOMAIN_CONSTRUCTION.md). Candidate builders must retain assumptions, source/evidence references, named checks, limitations and content integrity. Construction, syntactic validity, mathematical consistency, physical plausibility, chemical stability, biological function, experimental realizability and novelty remain distinct claim levels. No P6 builder authorizes external execution, synthesis, clinical decisions or wet-lab activity. Scientific acceptance remains dependent on domain expert reference evaluation and P0 institutional controls.
+
+
+## P7 implementation note — generalization and scientific reasoning
+
+P7 now includes an explicit cross-domain mapping and falsifiable-hypothesis substrate, permission-aware evidence admission, dimension-checked derivation from approved SKE equations, contradiction inventory, held-out out-of-domain evaluation and digest-protected evaluation artifact persistence. See [P7 Generalization](../services/ai/P7_GENERALIZATION.md). Hypotheses remain hypothesized/not validated; contradiction analysis does not adjudicate truth. Independent university replication, leakage-resistant benchmark curation, calibration, distribution-shift robustness, scaling/recovery and P0 institutional acceptance remain open.
