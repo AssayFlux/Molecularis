@@ -103,6 +103,9 @@ class DiscoveryReport:
     task_id: str
     policy_id: str
     domain: str
+    authorization_ref: str
+    human_review_ref: str
+    safety_review_ref: str
     generated_count: int
     rejected_count: int
     evaluations: tuple[CandidateEvaluation, ...]
@@ -112,7 +115,9 @@ class DiscoveryReport:
     def to_dict(self) -> dict[str, object]:
         return {
             "schema": self.schema, "task_id": self.task_id, "policy_id": self.policy_id,
-            "domain": self.domain, "generated_count": self.generated_count,
+            "domain": self.domain, "authorization_ref": self.authorization_ref,
+            "human_review_ref": self.human_review_ref, "safety_review_ref": self.safety_review_ref,
+            "generated_count": self.generated_count,
             "rejected_count": self.rejected_count,
             "evaluations": [asdict(item) for item in self.evaluations],
             "report_sha256": self.report_sha256, "publication_state": self.publication_state,
@@ -219,12 +224,15 @@ def explore_numeric_candidates(
     body = {
         "schema": "molecularis.discovery-report.v1", "task_id": task.task_id,
         "policy_id": policy.policy_id, "domain": task.domain,
+        "authorization_ref": policy.authorization_ref,
+        "human_review_ref": policy.human_review_ref, "safety_review_ref": policy.safety_review_ref,
         "generated_count": len(evaluations) + rejected, "rejected_count": rejected,
         "evaluations": [asdict(item) for item in evaluations],
         "publication_state": "not_published",
     }
     digest = hashlib.sha256(_canonical(body)).hexdigest()
     return DiscoveryReport(body["schema"], task.task_id, policy.policy_id, task.domain,
+                           policy.authorization_ref, policy.human_review_ref, policy.safety_review_ref,
                            len(evaluations) + rejected, rejected, tuple(evaluations), digest)
 
 
@@ -237,7 +245,9 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
         raise ValueError("discovery report counts are inconsistent")
     body = {
         "schema": report.schema, "task_id": report.task_id, "policy_id": report.policy_id,
-        "domain": report.domain, "generated_count": report.generated_count,
+        "domain": report.domain, "authorization_ref": report.authorization_ref,
+        "human_review_ref": report.human_review_ref, "safety_review_ref": report.safety_review_ref,
+        "generated_count": report.generated_count,
         "rejected_count": report.rejected_count,
         "evaluations": [asdict(item) for item in report.evaluations],
         "publication_state": report.publication_state,
@@ -259,7 +269,10 @@ def persist_discovery_report(store, report: DiscoveryReport, *, parent_artifact_
         payload, media_type="application/vnd.molecularis.discovery-report+json",
         schema_id="molecularis.discovery-report.v1",
         metadata={"task_id": report.task_id, "policy_id": report.policy_id,
-                  "domain": report.domain, "report_sha256": report.report_sha256,
+                  "domain": report.domain, "authorization_ref": report.authorization_ref,
+                  "human_review_ref": report.human_review_ref,
+                  "safety_review_ref": report.safety_review_ref,
+                  "report_sha256": report.report_sha256,
                   "publication_state": report.publication_state},
         parents=tuple(parent_artifact_ids),
     )
