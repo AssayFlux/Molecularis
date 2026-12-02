@@ -56,6 +56,8 @@ def test_bounded_exploration_is_deterministic_and_never_publishes() -> None:
     assert report.rejected_count == 2
     assert len(report.evaluations) == 3
     assert report.evaluations[0].objective_values["energy_proxy"] == 0
+    assert report.evaluations[0].representation == {"x": 0.0}
+    assert report.evaluations[0].source_evidence_refs == ("fixture:source",)
     assert all(item.disposition == "verified_candidate" for item in report.evaluations)
     assert report.publication_state == "not_published"
 
