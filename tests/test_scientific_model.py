@@ -75,3 +75,22 @@ def test_training_requires_trusted_institutional_verifier(tmp_path):
             model=object(), batches=[], authorization=authorization,
             authorization_verifier=lambda _: False, output_dir=tmp_path,
         )
+
+
+
+def test_torch_backend_forward_shapes():
+    torch = pytest.importorskip("torch")
+    config = ScientificModelConfig(
+        vocab_size=16, modality_count=3, hidden_size=16, layer_count=1,
+        attention_heads=4, feedforward_size=32, max_sequence_length=8,
+    )
+    model = create_scientific_model(config)
+    model.eval()
+    tokens = torch.tensor([[3, 5, 6, 4], [3, 7, 8, 4]], dtype=torch.long)
+    modalities = torch.zeros_like(tokens)
+    attention = torch.ones_like(tokens, dtype=torch.bool)
+    with torch.no_grad():
+        output = model(tokens, modalities, attention)
+    assert output["hidden_states"].shape == (2, 4, 16)
+    assert output["masked_token_logits"].shape == (2, 4, 16)
+    assert output["regression"].shape == (2, 1)
