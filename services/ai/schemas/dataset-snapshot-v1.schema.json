@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/dataset-snapshot-v1.schema.json",
+  "title": "Molecularis governed dataset snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "manifest",
+    "content_sha256",
+    "snapshot_sha256",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": "molecularis.dataset-snapshot.v1"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "title",
+        "source_url",
+        "accession_or_version",
+        "license_id",
+        "content_sha256",
+        "sample_count",
+        "schema_id",
+        "permission"
+      ],
+      "properties": {
+        "dataset_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accession_or_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "permission": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "research_use",
+            "training_use",
+            "redistribution",
+            "patient_data",
+            "reviewer",
+            "reviewed_at",
+            "evidence_url",
+            "approved_scope"
+          ],
+          "properties": {
+            "research_use": {
+              "const": true
+            },
+            "training_use": {
+              "const": true
+            },
+            "redistribution": {
+              "type": "boolean"
+            },
+            "patient_data": {
+              "const": false
+            },
+            "reviewer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reviewed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "evidence_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "approved_scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
