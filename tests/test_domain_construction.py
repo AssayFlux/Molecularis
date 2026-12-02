@@ -81,3 +81,44 @@ def test_optional_rdkit_builder_fails_explicitly_when_backend_missing():
     if rdkit_backend_info()["available"] == "false":
         with pytest.raises(RuntimeError, match="RDKit backend is unavailable"):
             construct_smiles_candidate("ethanol", "CCO", evidence_refs=REFS)
+
+def test_domain_candidate_policy_independent_verification_and_artifact_lineage(tmp_path):
+    from molecularis.discovery import DiscoveryPolicy
+    from molecularis.domain_construction import review_verify_persist_domain_candidate
+    from molecularis.platform.store import ArtifactStore
+    from molecularis.reasoning import IndependentVerification, VerificationCheck
+    candidate = construct_harmonic_oscillator("osc", mass_kg=1, spring_constant_n_m=4,
+        displacement_m=0.5, evidence_refs=REFS)
+    policy = DiscoveryPolicy("physics-review", "classical_harmonic_oscillator", "low",
+        enabled=True, authorization_ref="auth", human_review_ref="human", safety_review_ref="safety")
+    store = ArtifactStore(tmp_path / "store")
+    parent = store.ingest(b"approved input", schema_id="fixture.input.v1")
+    def verifier(value):
+        return IndependentVerification("independent-physics", "closed-form-recalculation",
+            (VerificationCheck("frequency-finite", True, "Analytical frequency is finite"),),
+            ("fixture:independent-reference",))
+    review = review_verify_persist_domain_candidate(candidate, policy, store,
+        proposer_id="candidate-builder", proposer_method="analytic-constructor",
+        verifier_id="independent-physics", verifier_method="closed-form-recalculation",
+        verifier=verifier, authorization_check=lambda ref, domain: ref == "auth",
+        review_check=lambda human, safety, domain: human == "human" and safety == "safety",
+        parent_artifact_ids=(parent.artifact_id,))
+    artifact = store.get(review.artifact_id)
+    assert review.disposition == "passed_independent_checks"
+    assert review.publication_state == "not_published"
+    assert artifact.parents == (parent.artifact_id,)
+    assert artifact.schema_id == "molecularis.domain-candidate-review.v1"
+
+def test_domain_candidate_review_rejects_missing_authorization(tmp_path):
+    from molecularis.discovery import DiscoveryPolicy
+    from molecularis.domain_construction import review_verify_persist_domain_candidate
+    from molecularis.platform.store import ArtifactStore
+    candidate = construct_harmonic_oscillator("osc", mass_kg=1, spring_constant_n_m=4,
+        displacement_m=0.5, evidence_refs=REFS)
+    policy = DiscoveryPolicy("physics-review", "classical_harmonic_oscillator", "low",
+        enabled=True, authorization_ref="auth", human_review_ref="human", safety_review_ref="safety")
+    with pytest.raises(PermissionError, match="authorization"):
+        review_verify_persist_domain_candidate(candidate, policy, ArtifactStore(tmp_path / "store"),
+            proposer_id="builder", proposer_method="constructor", verifier_id="reviewer",
+            verifier_method="independent-method", verifier=lambda _: None,
+            authorization_check=lambda *_: False, review_check=lambda *_: True)
