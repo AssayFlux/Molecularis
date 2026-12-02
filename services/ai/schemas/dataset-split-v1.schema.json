@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://molecularis.assayflux/schemas/dataset-split-v1.schema.json",
+  "title": "Molecularis leakage-aware dataset split v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "snapshot_sha256",
+    "seed",
+    "strategy",
+    "assignments",
+    "split_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "molecularis.dataset-split.v1"
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "strategy": {
+      "enum": [
+        "grouped_random_v1",
+        "scaffold_group_v1",
+        "sequence_identity_cluster_v1",
+        "temporal_v1",
+        "subject_group_v1"
+      ]
+    },
+    "assignments": {
+      "type": "object",
+      "minProperties": 3,
+      "additionalProperties": {
+        "enum": [
+          "train",
+          "validation",
+          "test"
+        ]
+      }
+    },
+    "split_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
