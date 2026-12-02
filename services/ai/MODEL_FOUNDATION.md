@@ -49,3 +49,8 @@ No complete modality-specific tokenizer suite, graph neural network, equivariant
 5. Establish independent baselines, calibration, uncertainty and domain-held-out benchmarks.
 6. Obtain institutional P0 acceptance before real training.
 7. Scale training only when hardware and measured results justify it.
+
+
+## T0 hardware discovery
+
+The local, standard-library-first probe at `python/molecularis/hardware_probe.py` inventories runtime, CPU, RAM, storage, optional NVIDIA tooling and an already-installed PyTorch/CUDA runtime. Its bounded CPU/storage checks and optional small CUDA smoke benchmark do not train a model, install dependencies or access the network. See `services/ai/T0_HARDWARE_DISCOVERY.md`. Hardware is still considered unknown until the probe is run on the intended machine and its report is reviewed. Model and batch sizing must remain undecided until then.
