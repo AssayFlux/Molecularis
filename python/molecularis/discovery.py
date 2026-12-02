@@ -248,6 +248,10 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
         raise ValueError("P6 discovery reports cannot publish scientific candidates")
     if report.generated_count != report.rejected_count + len(report.evaluations):
         raise ValueError("discovery report counts are inconsistent")
+    if not all(isinstance(value, str) and value.strip() for value in
+               (report.task_id, report.policy_id, report.domain, report.authorization_ref,
+                report.human_review_ref, report.safety_review_ref)):
+        raise ValueError("discovery report is missing policy or review provenance")
     body = {
         "schema": report.schema, "task_id": report.task_id, "policy_id": report.policy_id,
         "domain": report.domain, "authorization_ref": report.authorization_ref,
@@ -260,10 +264,21 @@ def validate_discovery_report(report: DiscoveryReport) -> None:
     if hashlib.sha256(_canonical(body)).hexdigest() != report.report_sha256:
         raise ValueError("discovery report digest is invalid")
     for item in report.evaluations:
-        if not _SHA256.fullmatch(item.candidate_sha256):
+        candidate = ConstructionCandidate(
+            candidate_id=item.candidate_id, domain=report.domain,
+            representation=item.representation, assumptions=item.assumptions,
+            evidence_refs=item.source_evidence_refs,
+        )
+        if not _SHA256.fullmatch(item.candidate_sha256) or candidate.digest != item.candidate_sha256:
             raise ValueError("candidate digest is invalid")
-        if item.disposition == "passed_independent_checks" and not item.verification_passed:
-            raise ValueError("verified disposition requires passed independent verification")
+        if not item.verifier_id.strip() or not item.verifier_method.strip() or not item.verification_evidence_refs:
+            raise ValueError("independent verifier identity and evidence are required")
+        if item.disposition not in {"passed_independent_checks", "rejected_by_verifier"}:
+            raise ValueError("unknown candidate disposition")
+        if (item.disposition == "passed_independent_checks") != item.verification_passed:
+            raise ValueError("candidate disposition must match independent verification outcome")
+        if any(not math.isfinite(value) for value in item.objective_values.values()):
+            raise ValueError("objective values must be finite")
 
 
 def persist_discovery_report(store, report: DiscoveryReport, *, parent_artifact_ids: Sequence[str] = ()):
