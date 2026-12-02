@@ -313,7 +313,7 @@ Implemented on `agentics/p6-scientific-construction`:
 9. Add a versioned report schema, regression tests and P6/README/acceptance documentation.
 
 **P6 engineering scope:** merged into `CORE` in PR #21; CI validation run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906) passed all four profiles; core 951 passed/12 skipped; 78 schemas validated.  
-**P6 scientific/institutional gate:** blocked. The generic numeric proposer is not a molecular, chemical, sequence, structure or simulation generator. Domain-specific constructors/validators, real institutional authorization and verifier isolation, risk assessment, adversarial/domain-shift evaluation and university acceptance remain required. No experimental, clinical or autonomous external action is enabled.
+**P6 scientific/institutional gate:** blocked. Domain-specific digital constructors now exist across A–N, but they are not independently validated scientific generators. Real institutional authorization and verifier isolation, risk assessment, adversarial/domain-shift evaluation and university acceptance remain required. No experimental, clinical or autonomous external action is enabled.
 
 
 ### P6 — Controlled discovery and domain construction
@@ -330,4 +330,4 @@ Implemented on `agentics/p6-scientific-construction`:
 
 Implemented as `python/molecularis/generalization.py` and documented in [P7 Generalization](P7_GENERALIZATION.md): explicit cross-domain structural mapping; evidence- and permission-gated hypothesis proposals; dimensional derivation from approved SKE equations; contradiction inventory without automatic adjudication; held-out in-domain/out-of-domain predictor evaluation; and digest-protected Core ArtifactStore report persistence. Versioned hypothesis and evaluation schemas plus deterministic tests are included.
 
-**Engineering gate:** pending exact-commit CI. **Scientific gate:** blocked pending independently curated cross-domain benchmarks, leakage audits, calibration/uncertainty, domain expert replication, scale/recovery testing and P0 institutional acceptance. This does not constitute a trained general intelligence or autonomous scientific discovery.
+**Engineering gate: PASSED.** Post-merge `CORE` commit `09c4499362e32779dda7bc8a191a5336d93beaf0` passed GitHub Actions [run #46852602586](https://github.com/AssayFlux/Molecularis/actions/runs/46852602586): 4/4 jobs passed; core 969 passed / 12 skipped; 82 schemas validated; Ruff, compilation, dependency audit, benchmark smoke and all three optional scientific profiles passed. **Scientific gate:** blocked pending independently curated cross-domain benchmarks, leakage audits, calibration/uncertainty, domain expert replication, scale/recovery testing and P0 institutional acceptance. This does not constitute a trained general intelligence or autonomous scientific discovery.
