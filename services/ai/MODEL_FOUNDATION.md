@@ -31,7 +31,7 @@ Hardware is unknown. PyTorch is optional; the backend auto-selects CUDA when ava
 - ScientificModelConfig validates architecture dimensions.
 - ScientificVocabulary provides deterministic train-only vocabulary construction, encoding, decoding and digest.
 - create_scientific_model lazily creates a PyTorch Transformer encoder with masked-token and regression heads.
-- TrainingAuthorization is a fail-closed institutional/data permission envelope.
+- TrainingAuthorization binds P0 acceptance, dataset training permission, reviewer evidence and the exact P5 dataset snapshot digest; train_masked_model additionally requires a trusted institutional authorization-verifier callback.
 - train_masked_model provides bounded epochs, deterministic seeds, gradient clipping, CPU/CUDA selection, finite-loss checks, atomic checkpoint replacement and SHA-256 manifest.
 
 Install the optional backend with pip install -e ".[model]". Core Molecularis has no mandatory deep-learning dependency.
