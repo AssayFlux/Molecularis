@@ -88,16 +88,23 @@ This evidence does not prove the new knowledge-to-construction architecture is i
 **Acceptance boundary remains open:** the current deterministic intent interpreter is lexical, and the provider is an injected interface rather than a deployed LLM. The answer composer deliberately emits artifact values rather than asserting semantic entailment. Independent scientific claim verification, curated reference-based domain evaluations, measured provider performance and institutional approval remain required before describing Agentics as scientifically validated or production-ready.
 
 **P4 gate:** engineering implementation is present; scientific acceptance is **NOT YET ACCEPTED** until the curated domain evaluation and independent verification criteria are completed.
-## P5 — Optional scientific models and training
+## P5 — Governed scientific learning foundation
 
-- [ ] Baseline demonstrates a measured need.
-- [ ] Exact data/code/checkpoint license and privacy audit.
-- [ ] Model provenance, dataset snapshot and leakage-resistant split.
-- [ ] Reproducible benchmark and calibration.
-- [ ] Optional predictor adapters remain one method among many.
-- [ ] Predictions/simulations/constructed candidates remain distinct from observations.
+- [x] Explicit per-dataset research/training/redistribution permissions; unknown permissions and patient data fail closed.
+- [x] Immutable content-addressed dataset snapshot bound to exact bytes, manifest, license, source, version and review evidence.
+- [x] Deterministic grouped train/validation/test splitting with group leakage checks and exact duplicate fingerprint reporting.
+- [x] Reproducible experiment contract bound to dataset/split digests, seed, code revision, environment and hyperparameters.
+- [x] Auditable training-run state contract; completed runs require checkpoint digest and timestamps.
+- [x] Deterministic CPU binary logistic-regression baseline; train-only fitting and separate validation/test metrics.
+- [x] Classification metrics with Brier score/ECE, regression metrics and model-card contract with explicit non-claims.
+- [x] Versioned snapshot, split, experiment and model-card schemas plus focused regression tests.
+- [ ] Domain-specific sequence/homology, structural-family, scaffold and subject/time split pipelines with validated clustering.
+- [ ] Independent task datasets, reference baselines, confidence intervals, calibration studies and contamination audits.
+- [ ] Persistent model registry/checkpoint storage, approved training orchestration, rollback and resource isolation.
+- [ ] Data-owner/legal/privacy review and P0 institutional acceptance for every real dataset and training environment.
 
-**Gate:** reproducible benchmark demonstrates justified improvement; no unsupported accuracy claims.
+**Engineering scope:** implemented on `agentics/p5-scientific-learning`; CI pending.  
+**Scientific/model gate:** BLOCKED. The tabular baseline is an engineering reference, not evidence of scientific predictive performance. No dataset payloads have been acquired, no production model has been trained and no restricted/clinical data is authorized.
 
 ## P6 — Controlled discovery and design
 
