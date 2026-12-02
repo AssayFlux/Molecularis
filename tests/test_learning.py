@@ -7,7 +7,7 @@ import pytest
 from molecularis.learning import (
     DatasetManifest, DatasetSnapshot, ExperimentSpec, PermissionReview, Sample,
     binary_classification_metrics, duplicate_fingerprints, model_card, regression_metrics,
-    TrainingRunRecord,
+    TrainingRunRecord, fit_binary_logistic_baseline,
 )
 
 
@@ -123,3 +123,17 @@ def test_duplicate_detection_and_training_run_completion_require_checkpoint() ->
     completed = TrainingRunRecord(spec, "completed", "2026-12-02T00:00:00Z",
                                   "2026-12-02T00:01:00Z", "b" * 64, {"loss": 0.1})
     completed.validate()
+
+def test_governed_logistic_baseline_trains_and_keeps_test_partition_separate() -> None:
+    snapshot = _snapshot()
+    samples = [Sample(f"s{i}", f"group-{i // 2}", i % 2) for i in range(12)]
+    from molecularis.learning import DatasetSplit
+    split = DatasetSplit.grouped(snapshot, samples, seed=42)
+    features = {sample.sample_id: (float(sample.label) * 2 - 1,) for sample in samples}
+    result = fit_binary_logistic_baseline(snapshot, split, samples, features,
+                                          epochs=300, learning_rate=0.1)
+    assert len(result.coefficients) == 1
+    assert len(result.checkpoint_sha256) == 64
+    assert result.validation_metrics["n"] > 0
+    assert result.test_metrics["n"] > 0
+    assert result.test_metrics["accuracy"] >= 0.5
