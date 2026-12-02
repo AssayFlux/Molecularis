@@ -380,6 +380,10 @@ def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
         raise ValueError("feature rows must match split sample IDs exactly")
     if isinstance(epochs, bool) or not isinstance(epochs, int) or not 1 <= epochs <= 10000:
         raise ValueError("epochs must be an integer in [1, 10000]")
+    max_samples, max_features = 100_000, 4_096
+    max_training_operations = 50_000_000
+    if len(samples) > max_samples:
+        raise ValueError(f"sample count exceeds the reference trainer limit ({max_samples})")
     if any(isinstance(value, bool) or not isinstance(value, (int, float))
            or not math.isfinite(value) for value in (learning_rate, l2)):
         raise ValueError("learning_rate and l2 must be finite numbers")
@@ -388,6 +392,10 @@ def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
     dimension: int | None = None
     clean: dict[str, tuple[float, ...]] = {}
     for sample_id, row in features.items():
+        if not isinstance(row, Sequence) or isinstance(row, (str, bytes, bytearray)):
+            raise ValueError("feature rows must be numeric sequences")
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in row):
+            raise ValueError("feature values must be numeric scalars, not booleans")
         values = tuple(float(value) for value in row)
         if not values or any(not math.isfinite(value) or abs(value) > 1e6 for value in values):
             raise ValueError("feature rows must be non-empty, finite and bounded")
@@ -398,6 +406,15 @@ def fit_binary_logistic_baseline(snapshot: DatasetSnapshot, split: DatasetSplit,
         clean[sample_id] = values
     if dimension is None:
         raise ValueError("feature matrix is empty")
+    if dimension > max_features:
+        raise ValueError(f"feature dimension exceeds the reference trainer limit ({max_features})")
+    train_count = sum(part == "train" for part in split.assignments.values())
+    estimated_operations = epochs * train_count * dimension
+    if estimated_operations > max_training_operations:
+        raise ValueError(
+            "reference trainer compute budget exceeded "
+            f"({estimated_operations} > {max_training_operations} operations)"
+        )
     labels: dict[str, int] = {}
     for sample in samples:
         if type(sample.label) is not int or sample.label not in (0, 1):
