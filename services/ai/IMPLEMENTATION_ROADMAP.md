@@ -314,3 +314,13 @@ Implemented on `agentics/p6-scientific-construction`:
 
 **P6 engineering scope:** merged into `CORE` in PR #21; CI validation run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906) passed all four profiles; core 951 passed/12 skipped; 78 schemas validated.  
 **P6 scientific/institutional gate:** blocked. The generic numeric proposer is not a molecular, chemical, sequence, structure or simulation generator. Domain-specific constructors/validators, real institutional authorization and verifier isolation, risk assessment, adversarial/domain-shift evaluation and university acceptance remain required. No experimental, clinical or autonomous external action is enabled.
+
+
+### P6 — Controlled discovery and domain construction
+
+- Generic bounded numeric candidate exploration with explicit objectives, constraints, authorization, human/safety review and independent verifier contracts.
+- Domain-owned candidate constructors across A–N; shared candidate envelope preserves source evidence, assumptions, checks, limitations and content digest.
+- Domain adapters reuse existing service engines; optional scientific backends fail explicitly when unavailable.
+- Candidate construction is digital-only and never implies publication, synthesis, clinical use or scientific validation.
+
+**Engineering gate:** implementation and deterministic CI tests. **Scientific gate:** domain-by-domain reference benchmarks, expert review, calibration/uncertainty, and independently operated verifier; still open.
