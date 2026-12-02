@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from threading import Event
+
 import pytest
 
 from molecularis.platform import (
@@ -97,3 +99,82 @@ def test_missing_artifact_reference_is_rejected_before_handler_execution(tmp_pat
     with pytest.raises(ValidationError, match="artifact"):
         executor.execute(book, {"source": "art_missing-reference"})
     assert called == []
+
+
+def test_pre_cancelled_rulebook_does_not_invoke_handler_or_publish_output(tmp_path):
+    from molecularis.platform import ExecutionContext
+    from molecularis.platform.contracts import ExecutionCancelled
+
+    registry = ServiceRegistry()
+    registry.register(Capability("test.cancel", "1", "test", "cancel", "in:v1", "out:v1"))
+    store = ArtifactStore(tmp_path)
+    executor = RulebookExecutor(registry, store)
+    called = []
+    executor.bind("test.cancel", lambda inputs, params, ctx: called.append(True))
+    event = Event()
+    event.set()
+    context = ExecutionContext(run_id="cancel-before-handler", cancellation_event=event)
+    book = Rulebook("cancel-book", "1", (Operation("cancel-step", "test.cancel", (), "out", {}),))
+
+    with pytest.raises(ExecutionCancelled):
+        executor.execute(book, {}, context=context)
+
+    assert called == []
+    evidence = store.get_run(context.run_id)
+    assert evidence["status"] == "failed"
+    assert evidence["evidence"]["error_code"] == "EXECUTION_CANCELLED"
+    assert evidence["outputs"] == []
+
+
+def test_cancellation_after_handler_prevents_output_publication(tmp_path):
+    from molecularis.platform import ExecutionContext
+    from molecularis.platform.contracts import ExecutionCancelled
+
+    registry = ServiceRegistry()
+    registry.register(Capability("test.cancel", "1", "test", "cancel", "in:v1", "out:v1"))
+    store = ArtifactStore(tmp_path)
+    executor = RulebookExecutor(registry, store)
+    event = Event()
+
+    def cancel_after_work(inputs, params, context):
+        event.set()
+        return {"computed": True}
+
+    executor.bind("test.cancel", cancel_after_work)
+    context = ExecutionContext(run_id="cancel-after-handler", cancellation_event=event)
+    book = Rulebook("cancel-book", "1", (Operation("cancel-step", "test.cancel", (), "out", {}),))
+
+    with pytest.raises(ExecutionCancelled):
+        executor.execute(book, {}, context=context)
+
+    evidence = store.get_run(context.run_id)
+    assert evidence["status"] == "failed"
+    assert evidence["evidence"]["error_code"] == "EXECUTION_CANCELLED"
+    assert evidence["outputs"] == []
+
+
+def test_wall_time_budget_is_checked_after_handler_returns(tmp_path):
+    import time
+    from molecularis.platform import Budget, ExecutionContext
+    from molecularis.platform.contracts import ResourceLimitError
+
+    registry = ServiceRegistry()
+    registry.register(Capability("test.slow", "1", "test", "slow", "in:v1", "out:v1"))
+    store = ArtifactStore(tmp_path)
+    executor = RulebookExecutor(registry, store)
+
+    def slow_handler(inputs, params, context):
+        time.sleep(0.02)
+        return {"computed": True}
+
+    executor.bind("test.slow", slow_handler)
+    context = ExecutionContext(run_id="wall-time-after-handler", budget=Budget(max_wall_seconds=0.005))
+    book = Rulebook("slow-book", "1", (Operation("slow-step", "test.slow", (), "out", {}),))
+
+    with pytest.raises(ResourceLimitError):
+        executor.execute(book, {}, context=context)
+
+    evidence = store.get_run(context.run_id)
+    assert evidence["status"] == "failed"
+    assert evidence["evidence"]["error_code"] == "RESOURCE_LIMIT"
+    assert evidence["outputs"] == []
