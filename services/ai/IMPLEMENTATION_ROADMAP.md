@@ -294,7 +294,7 @@ Implemented on `agentics/p5-scientific-learning`:
 6. Include a bounded deterministic binary logistic-regression baseline, validation/test metric separation, classification calibration metrics, regression metrics and model-card contracts.
 7. Add versioned schemas, focused tests, README and P5 foundation documentation.
 
-**P5 engineering scope:** implementation present; CI pending.  
+**P5 engineering scope:** merged into CORE in PR #20; CI validation run [#46837644041](https://github.com/AssayFlux/Molecularis/actions/runs/46837644041) passed all four profiles; core 943 passed/12 skipped; 77 schemas validated.  
 **P5 scientific gate:** blocked pending real source permissions, curated benchmark datasets, domain-specific leakage controls, external reference evaluation, uncertainty studies and institutional acceptance. No production training is authorized by this milestone.
 
 
