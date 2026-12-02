@@ -7,7 +7,7 @@ import math
 import random
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Callable, Iterable, Mapping, Sequence
 
 
 def _canonical(value: Any) -> bytes:
@@ -179,10 +179,14 @@ def create_scientific_model(config: ScientificModelConfig) -> Any:
 
 
 def train_masked_model(model: Any, batches: Iterable[Mapping[str, Any]], *,
-                       authorization: TrainingAuthorization, output_dir: str | Path,
+                       authorization: TrainingAuthorization,
+                       authorization_verifier: Callable[[TrainingAuthorization], bool],
+                       output_dir: str | Path,
                        epochs: int = 1, learning_rate: float = 3e-4, seed: int = 42,
                        device: str = "auto") -> dict[str, Any]:
     """Train masked-token objective only after explicit institutional/data authorization."""
+    if not callable(authorization_verifier) or authorization_verifier(authorization) is not True:
+        raise PermissionError("training blocked: trusted institutional authorization verifier rejected request")
     authorization.validate()
     if isinstance(epochs, bool) or not isinstance(epochs, int) or not 1 <= epochs <= 100:
         raise ValueError("epochs must be an integer from 1 through 100")
