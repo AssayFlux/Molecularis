@@ -70,5 +70,5 @@ Tests cover deterministic enumeration, hard-constraint rejection, disabled-by-de
 - A passed software verifier fixture is not independent scientific validation.
 - P0 institutional acceptance remains open and is not waived by P6.
 
-**P6 engineering foundation:** implemented; CI pending.  
+**P6 engineering foundation:** merged into `CORE` in PR #21; CI run [#46844084906](https://github.com/AssayFlux/Molecularis/actions/runs/46844084906) passed all four profiles (core 951 passed / 12 skipped; 78 schemas validated).  
 **P6 scientific/institutional gate:** BLOCKED. No domain is approved for autonomous discovery, publication, experimental action or clinical use.
