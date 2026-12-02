@@ -449,3 +449,8 @@ Engineering acceptance does not equal scientific acceptance. University and qual
 - [WORK BACKLOG](WORK_BACKLOG.md) tracks tasks; [SERVICE STATUS](SERVICE_STATUS.md) records verified state.
 
 Supporting documents may add detail but may not contradict this plan. Material changes require an explicit decision-log entry. Never report planned capabilities as implemented or scientific claims as validated without evidence.
+
+
+## P6 implementation note — domain-specific construction
+
+The P6 implementation adds bounded digital constructors across A–N while preserving the shared Agentics architecture. See [P6 domain construction](../services/ai/P6_DOMAIN_CONSTRUCTION.md). Candidate builders must retain assumptions, source/evidence references, named checks, limitations and content integrity. Construction, syntactic validity, mathematical consistency, physical plausibility, chemical stability, biological function, experimental realizability and novelty remain distinct claim levels. No P6 builder authorizes external execution, synthesis, clinical decisions or wet-lab activity. Scientific acceptance remains dependent on domain expert reference evaluation and P0 institutional controls.
