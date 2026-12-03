@@ -1,9 +1,9 @@
 name: Molecularis Engine CI
 on:
   push:
-    branches: [CORE, publication/software-paper-prep]
+    branches: [CORE, "Publication/Software/001"]
   pull_request:
-    branches: [CORE, publication/software-paper-prep]
+    branches: [CORE, "Publication/Software/001"]
   workflow_dispatch:
 permissions:
   contents: read
