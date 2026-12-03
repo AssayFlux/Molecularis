@@ -51,7 +51,7 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 ## 5. Remaining release blockers
 
-1. **Current-head CI:** PASS on both active branch heads (runs 47106095385 and 47106107763).
+1. **Latest fully audited CI:** PASS on CORE run #894 and Publication/Software/001 run #908, with 6/6 jobs passing on each.
 2. **Release approval:** select and approve the version/tag and exact release-candidate commit after current-head CI passes. Do not guess a version or tag.
 3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions expose repository reads and source commits but not tag creation, release creation or workflow dispatch; these operations cannot be performed through the current connection.
 4. **Persistent archive and DOI:** no DOI archive has been created. Plugin discovery did not surface an available Zenodo/archive integration or upload action.
