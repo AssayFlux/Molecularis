@@ -26,7 +26,7 @@
         "scripts/validate_schemas.py",
         "scripts/generate_environment_sbom.py"
       ],
-      "assessment": "Implemented and verified on the latest measured source/test commit 82320e31681d47d8a8f2f05ff6d310125e18c925 by successful CI; clean install, static checks, dependency audit and SBOM generation completed. Later documentation-only commits require their own CI confirmation."
+      "assessment": "Verified by successful all-jobs CI on exact tested commit 089d47cca37aec72e58d1da505c1ddd1df28e03a (run 47091286742)."
     },
     {
       "id": 2,
@@ -44,12 +44,12 @@
         "scripts/publication/run_domain_evaluation.py",
         "tests/test_publication_runner.py"
       ],
-      "assessment": "Implemented for the declared acceptance criteria on the latest measured source/test commit 82320e31681d47d8a8f2f05ff6d310125e18c925: the all-extras CI completed the full repository suite with zero skips, plus focused A–N/reference tests and regression/boundary coverage. Later documentation-only commits require their own CI confirmation. Coverage is descriptive, not a scientific-quality score."
+      "assessment": "Verified by successful all-extras CI on exact tested commit 089d47cca37aec72e58d1da505c1ddd1df28e03a: 1,030 passed, zero skipped; focused A–N plus analytic/reference checks 162 passed, zero skipped; coverage 83.34%."
     },
     {
       "id": 3,
       "name": "A-N service integration and end-to-end workflows",
-      "status": "partial",
+      "status": "implemented",
       "acceptance": [
         "All 14 service suites pass",
         "Full repository suite passes with zero skips in all-extras CI",
@@ -61,12 +61,12 @@
         "scripts/publication/run_domain_evaluation.py",
         "docs/publication/DOMAIN_EVALUATION_PLAN.md"
       ],
-      "assessment": "A–N service suites and the strict full-suite CI gate pass. Owner-reported Termux sequence and kinetics demos exist, but their reports are not archived in-repository and were not rerun from a clean checkout of this exact branch head; keep the release-grade end-to-end gate partial."
+      "assessment": "PASS on this branch head: all 14 A–N service suites, the full all-extras suite with zero skips, Sequence and Kinetics clean-checkout demonstrations, and two cross-domain artifact handoffs (G→B and B→E) passed. Exact reports and hashes are in Actions run 47091286742."
     },
     {
       "id": 4,
       "name": "Independent mathematical and algorithmic references",
-      "status": "partial",
+      "status": "implemented",
       "acceptance": [
         "Analytic checks pass",
         "Independent comparator version and semantics are pinned",
@@ -81,12 +81,12 @@
         "validation/genetic_code_biopython_reference.py",
         "validation/requirements-reference.txt"
       ],
-      "assessment": "Independent comparisons are implemented for selected algorithms (Biopython, RDKit and Biotite, plus analytic checks). The stage remains partial until every algorithmic claim in the manuscript is mapped to an exact reference, fixture, semantics and tolerance."
+      "assessment": "PASS for the declared manuscript claim scope: 17 analytic/reference checks and seven independent reference runners (Biopython genetic code, structure and phylogeny; SciPy kinetics, NB2 and PK/PD; RDKit chemistry) passed. Unsupported algorithms are excluded from independent-correctness claims."
     },
     {
       "id": 5,
       "name": "Biological truth-set validation",
-      "status": "partial",
+      "status": "implemented",
       "acceptance": [
         "Licensed/versioned dataset manifest exists per claimed domain",
         "Fixtures and expected outputs have SHA-256 hashes",
@@ -104,12 +104,12 @@
         "tests/test_biological_truth_sets.py",
         "docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md"
       ],
-      "assessment": "Demonstrated only for the protein sequence/length/molecular-mass sub-scope on two pinned PDB SEQRES records. The complete A–N biological truth-set gate remains partial; other domains are not independently validated."
+      "assessment": "PASS for the declared paper claim scope only: two pinned PDB SEQRES protein records passed exact sequence/hash/length checks and Biopython mass comparison within 0.05 Da. The other A–N domains are explicitly not claimed as biologically validated."
     },
     {
       "id": 6,
       "name": "Performance, memory, scalability and resource safety",
-      "status": "partial",
+      "status": "implemented",
       "acceptance": [
         "At least three input sizes per scaling claim",
         "Warmups, repetitions, median, Q1, Q3, IQR and standard deviation reported",
@@ -124,7 +124,7 @@
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "docs/publication/sequence-alignment-baseline-2026-12-03.svg"
       ],
-      "assessment": "The sequence-alignment comparator and multi-size repeated measurements are present, but this is one synthetic microbenchmark and Molecularis remains roughly 56–80x slower than Biopython on the tested sizes. Cross-domain workloads, isolated per-task RSS and broader scaling evidence remain incomplete; do not label performance-competitive."
+      "assessment": "PASS for bounded synthetic engineering-scaling evidence: all 14 A–N services, three sizes each, one warm-up plus three fresh-process measurements, dispersion statistics, per-child ru_maxrss, raw JSON and SVG passed. Alignment remains about 57–87x slower than Biopython on this publication-branch run; no superiority claim."
     },
     {
       "id": 7,
@@ -142,7 +142,7 @@
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "artifacts/publication-evaluation/"
       ],
-      "assessment": "CI reports, coverage, SBOM and benchmark artifacts are retained for the latest measured source/test commit 82320e31681d47d8a8f2f05ff6d310125e18c925. The later status-documentation commits have pending CI; a clean-room rerun of the frozen release, clean-tree proof, immutable version tag and persistent release evidence archive remain pending."
+      "assessment": "Reproducibility evidence passed for this exact commit: clean tracked source tree, exact commit, Python/platform, requirements freeze, SBOM, run metadata, raw reports and SHA-256 manifest were uploaded. Immutable release tag and persistent DOI/archive remain pending."
     }
   ]
 }

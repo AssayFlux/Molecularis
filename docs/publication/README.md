@@ -30,3 +30,15 @@ Latest verified branch-head CI: [47083456503](https://github.com/AssayFlux/Molec
 ## Evaluation runner update (2026-12-03)
 
 The runner supports two profiles: the default focused A–N service matrix and `--profile repository` for the full `tests/` suite. It records Git commit/branch/dirty state, environment, pytest preflight, commands, exit codes, per-suite output and durations, and prints the generated JSON report SHA-256. Use `--expected-commit SHA` to pin a run. These are engineering tests only; extended domain mapping, category-labelled shared-platform reporting, benchmarks, cross-domain semantic validation and independent scientific validation remain separate work. No new test results are claimed by this documentation update.
+
+
+## Latest Stage 3–7 verification (2026-12-03)
+
+- **[CORE CI run 47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027):** 1,033 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; all six jobs successful.
+- **[Publication CI run 47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742):** 1,030 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; all six jobs successful.
+- Both runs include clean-checkout demonstrations, two cross-domain artifact handoffs, seven independent reference runners and a repeated 14-domain synthetic scaling profile (three sizes and three timed repetitions per domain).
+- The all-optional evidence artifacts contain raw JSON, demos, reference reports, benchmark SVG/JSON, environment freeze, run metadata and SHA-256 manifest. GitHub retains them until 2027-03-03.
+- Stage 5 is limited to two PDB protein SEQRES records; the other A–N domains are not claimed as biologically validated. Stage 6 does not support a speed-superiority claim.
+- Stage 7's reproducibility evidence is complete for these commits; immutable release tag and persistent DOI/archive remain pending.
+
+Detailed scope and evidence map: [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
