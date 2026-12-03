@@ -15,7 +15,7 @@ See [deep repository and publication audit](DEEP_AUDIT_2026-12-03.md) for the br
 
 These are historical tested commits, not the current branch heads after the subsequent citation, CI workflow and documentation updates. The active branches are `CORE` and `Publication/Software/001`; the old lowercase branch name is obsolete. The CI filters have been corrected on both branches, but fresh current-head CI runs remain required.
 
-A comparison of historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` with the then-current `Publication/Software/001` commit `6be72c8ac760a35f1203a9369268b3122a50e362` reported divergent histories (130 ahead / 153 behind). No merge has been performed.
+A direct comparison of historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` with the active `Publication/Software/001` branch reports the branch 10 commits ahead and 0 behind; the tested commit is an ancestor of the current branch. CORE is 9 commits ahead of its historical tested commit `40342a3e58444b168650945cfba3b46d75b0c1d4`. These post-test commits still require CI; no merge has been performed.
 
 ## Historical evidence artifact identity
 
