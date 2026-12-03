@@ -1,8 +1,8 @@
 # Engineering evaluation evidence — 2026-12-03
 
-## Latest verified branch-head CI (2026-12-03)
+## Latest verified source/test commit CI (2026-12-03)
 
-This section supersedes the older CI commit/run references below for the current branch-head engineering gate. The two branches were checked independently; no merge was performed.
+This section records the latest measured source/test commits before the subsequent status-documentation-only commits. The two branches were checked independently; no merge was performed. The documentation-only commits require their own CI confirmation and are not represented as already green.
 
 | Branch | Tested commit | CI run | Full all-extras suite | Focused A–N + analytic references | Coverage | Jobs |
 |---|---|---|---:|---:|---:|---:|
@@ -13,7 +13,7 @@ The successful run includes clean Python 3.11 setup, all declared scientific ada
 - All-optional evidence artifact ID: `15707432511` (retained until 2027-03-03)
 - Environment SBOM artifact ID: `15707582045` (retained until 2027-03-03)
 
-These are engineering results for the listed commit and Linux/Python 3.11 environment. They do not establish general biological validity, clinical utility, or product-wide performance. Subsequent documentation-only commits must be checked by their own CI runs before being described as verified branch heads.
+These are engineering results for the listed source/test commit and Linux/Python 3.11 environment. They do not establish general biological validity, clinical utility, or product-wide performance. The later documentation-only commits must pass their own CI before those newer heads are called verified.
 
 ## User-reported Termux run
 
