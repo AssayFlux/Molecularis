@@ -12,6 +12,7 @@ import hashlib
 import json
 import platform
 import random
+import resource
 import statistics
 import sys
 import time
@@ -210,6 +211,11 @@ def main() -> int:
         })
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    # Linux reports ru_maxrss in KiB; macOS reports bytes.
+    process_peak_rss_bytes = int(
+        usage.ru_maxrss if sys.platform == "darwin" else usage.ru_maxrss * 1024
+    )
     report = {
         "schema": "molecularis.sequence-alignment-benchmark.v1",
         "benchmark_type": "task_specific_runtime_comparison",
@@ -233,6 +239,12 @@ def main() -> int:
             "record_ids": [rows[0]["record_a"], rows[0]["record_b"]],
         },
         "max_alignment_cells": args.max_cells,
+        "process_memory": {
+            "peak_rss_bytes": process_peak_rss_bytes,
+            "measurement": "resource.getrusage(RUSAGE_SELF).ru_maxrss",
+            "scope": "whole benchmark process including interpreter baseline and all benchmark cases",
+            "limitation": "process high-water mark is not per-algorithm incremental memory; compare isolated runs on the same OS for task-level RSS",
+        },
         "rows": rows,
         "interpretation": [
             "Synthetic deterministic workload." if input_payload is None else "External FASTA input; dataset provenance and redistribution rights must be independently verified by the caller.",
