@@ -17,10 +17,10 @@ The active branches currently listed in GitHub are `CORE` and `Publication/Softw
 
 The latest current-head all-extras runs both passed:
 
-- [CORE run 47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385), commit `b2a28d993154241782827ee5f75ef47e42fc989e`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
-- [Publication/Software/001 run 47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763), commit `a192455a18e76d993bc11a5c6daba944ad5430ce`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
+- [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585), commit `6a0a295fc524d077ece4eb86125e0852ac9cf22e`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
+- [Publication/Software/001 run 47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928), commit `bd14e784fc31600ad01ed1f91a57bd48ef0074cf`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
 
-**Current status:** both active branch heads are now covered by successful CI runs 47106095385 and 47106107763. Each run passed 6/6 jobs, 162 focused checks and the strict all-extras suite with zero skips. No merge has been performed.
+**Latest fully audited status:** both active branches have successful CI runs #894/#895, 6/6 jobs, 162 focused checks and strict all-extras suites with zero skips. A publication evaluation-runner correction and regression tests have since been committed; their CI verification is pending. No merge has been performed.
 
 ## Scientific claim boundaries
 
@@ -28,7 +28,7 @@ The latest current-head all-extras runs both passed:
 - Stage 4: 17 analytic/reference checks and seven independent runners support only their declared algorithms, fixtures, semantics and tolerances.
 - Stage 5: biological truth-set evidence is limited to two PDB SEQRES protein records (1CRN chain A, 46 aa; 1UBQ chain A, 76 aa) and sequence/length/mass checks.
 - Stage 6: bounded synthetic scaling measurements exist; sequence alignment is substantially slower than Biopython in the tested workloads. No performance-superiority claim is supported.
-- Stage 7: **PARTIAL**. Current-head CI and temporary evidence verification passed; immutable tag/release, persistent archive/DOI, independent second-environment rerun and post-tag CI remain outstanding.
+- Stage 7: **PARTIAL**. Current-head CI and temporary evidence verification passed; immutable tag/release, persistent archive/DOI, license clearance, independent second-environment rerun and post-tag CI remain outstanding.
 
 The CI evidence metadata explicitly sets `scientific_validation: false`. Engineering success is not general biological validation, clinical validation, security certification or journal acceptance.
 
@@ -45,4 +45,4 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 
 ## Release gate
 
-Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; method-specific algorithm/dataset references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete; an initial workflow/provenance bibliography is now included in the manuscript.
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; method-specific algorithm/dataset references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete; an initial workflow/provenance bibliography is now included in the manuscript.
