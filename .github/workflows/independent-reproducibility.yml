@@ -1,0 +1,108 @@
+name: Molecularis Independent Reproducibility
+
+on:
+  push:
+    branches: ["Publication/Software/001"]
+  pull_request:
+    branches: ["Publication/Software/001"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: molecularis-independent-repro-\${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  independent-clean-runner:
+    name: Ubuntu 24.04 / Python 3.12 clean-runner reproduction
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install development dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Install all optional scientific adapters
+        run: python -m pip install -e ".[dev,model,sequence,genomics,chemistry]"
+      - name: Install pinned independent reference implementations
+        run: python -m pip install -r validation/requirements-reference.txt
+      - name: Audit resolved dependencies
+        run: |
+          python -m pip freeze --exclude-editable > requirements-independent.txt
+          pip-audit --strict -r requirements-independent.txt
+      - name: Confirm independent environment and clean tracked checkout
+        run: |
+          python --version
+          python -m pip freeze --exclude-editable
+          test -z "$(git status --porcelain --untracked-files=no)"
+          mkdir -p artifacts/independent-repro
+          git rev-parse HEAD > artifacts/independent-repro/source-commit.txt
+      - name: Run all focused A-N and analytic/reference checks
+        run: |
+          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py \
+            --profile focused --include-reference-checks --require-no-skips \
+            --expected-commit "$(git rev-parse HEAD)" \
+            --output artifacts/independent-repro/focused-evaluation.json
+      - name: Run full repository suite with strict no-skip policy
+        run: |
+          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py \
+            --profile repository --require-no-skips \
+            --expected-commit "$(git rev-parse HEAD)" \
+            --output artifacts/independent-repro/repository-evaluation.json
+      - name: Run independent scientific reference scripts
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/independent-repro/references
+          PYTHONPATH=python python validation/genetic_code_biopython_reference.py > artifacts/independent-repro/references/genetic-code.json
+          PYTHONPATH=python python validation/structure_biopython_reference.py > artifacts/independent-repro/references/structure.json
+          PYTHONPATH=python python validation/phylo_biopython_reference.py > artifacts/independent-repro/references/phylogeny.json
+          PYTHONPATH=python python validation/kinetics_scipy_reference.py > artifacts/independent-repro/references/kinetics.json
+          PYTHONPATH=python python validation/omics_nb2_scipy_reference.py > artifacts/independent-repro/references/omics.json
+          PYTHONPATH=python python validation/pkpd_scipy_reference.py > artifacts/independent-repro/references/pkpd.json
+          PYTHONPATH=python python validation/chemistry_reference.py > artifacts/independent-repro/references/chemistry.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for report_path in sorted(Path("artifacts/independent-repro/references").glob("*.json")):
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+              if report.get("overall_pass") is not True:
+                  raise SystemExit(f"Reference check failed: {report_path}")
+          PY
+      - name: Run clean-checkout demonstrations
+        run: |
+          COMMIT="$(git rev-parse HEAD)"
+          PYTHONPATH=python python scripts/publication/demo_sequence.py --commit "$COMMIT" --output artifacts/independent-repro/sequence-demo.json
+          PYTHONPATH=python python scripts/publication/demo_kinetics.py --commit "$COMMIT" --output artifacts/independent-repro/kinetics-demo.json
+          PYTHONPATH=python python scripts/publication/demo_domain_handoffs.py --commit "$COMMIT" --output artifacts/independent-repro/domain-handoffs.json
+      - name: Record environment and checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, platform, subprocess, sys
+          base = pathlib.Path("artifacts/independent-repro")
+          files = sorted(p for p in base.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          metadata = {
+              "schema": "molecularis.independent-reproducibility.v1",
+              "repository": "AssayFlux/Molecularis",
+              "branch": "\${{ github.ref_name }}",
+              "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "python": sys.version,
+              "platform": platform.platform(),
+              "machine": platform.machine(),
+              "scientific_validation": False,
+              "checksums": hashes,
+          }
+          (base / "run-metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          hashes["artifacts/independent-repro/run-metadata.json"] = hashlib.sha256((base / "run-metadata.json").read_bytes()).hexdigest()
+          (base / "SHA256SUMS").write_text("\n".join(f"{digest}  {name}" for name, digest in sorted(hashes.items())) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-independent-reproducibility-python312
+          path: artifacts/independent-repro/
+          if-no-files-found: error
+          retention-days: 90
