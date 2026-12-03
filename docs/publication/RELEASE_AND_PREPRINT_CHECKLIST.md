@@ -34,7 +34,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
 - [x] Contribution instructions and a changelog are present.
 - [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
-- [x] Add Zenodo deposit metadata (`.zenodo.json`) and a DOI deposit guide. [ ] Enable the Zenodo GitHub integration, publish the approved release and verify the minted DOI.
+- [x] Add Zenodo deposit metadata (`.zenodo.json`) and a step-by-step DOI deposit procedure ([ZENODO_DOI_DEPOSIT_GUIDE.md](ZENODO_DOI_DEPOSIT_GUIDE.md)). [ ] Enable the Zenodo GitHub integration, publish the approved release and verify the minted DOI.
 - [ ] Add a software paper citation once the manuscript is public.
 
 ## D. Manuscript
@@ -64,3 +64,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
 - Immutable version tag/release, persistent DOI archive, post-tag CI, third-party license/data/model rights review, final citation-to-code audit, journal-specific eligibility checks remain pending. The code-evidence candidate's independent second-environment rerun and artifact internal checksums pass; the later documentation/metadata branch head also passed CI and independent reproduction with freshly downloaded and checksum-verified artifacts. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+
+
+## Verification after documentation refresh
+
+The manuscript and checklist were updated after CI #948 / independent reproduction #39 to record those results and their verified artifacts. A Zenodo deposit procedure was added afterward. These subsequent documentation commits have not yet been confirmed by a new CI run; do not label the current branch head as freshly tested until that run is available.
