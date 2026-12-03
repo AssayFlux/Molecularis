@@ -239,3 +239,8 @@ SF0 establishes what is in the repository and what the repository itself claims.
 6. Only after P0 acceptance, proceed to Agentics orchestration maturity and the controlled training plan.
 
 **Audit authority:** this document is the SF0 repository snapshot for HEAD `e36e32705045ab6311d20713d8f2a47b8c5af715`. Re-run the inventory whenever CORE advances materially; do not silently reuse these counts for a later commit.
+
+
+## Repository snapshot reconciliation — 2026-12-03
+
+This document contains historical design/audit evidence and should not be used as the current exact-HEAD file-count inventory. The current branch-by-branch tracked-tree counts, implementation map, CI scope and remaining acceptance gates are maintained in [REPOSITORY_IMPLEMENTATION_AUDIT.md](REPOSITORY_IMPLEMENTATION_AUDIT.md). Preserve the historical measurements and CI references above as evidence tied to their original commits; do not silently reinterpret them as current results.
