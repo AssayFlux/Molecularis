@@ -2,33 +2,29 @@
 
 ## Result
 
-**PARTIAL — historical reproducibility evidence exists; current-head release freeze is not complete.**
+**PARTIAL — current-head CI and reproducibility evidence PASS; immutable release/archive freeze remains open.**
 
 See [deep repository and publication audit](DEEP_AUDIT_2026-12-03.md) for the branch-lineage and metadata findings.
 
-## Historical successful CI evidence
+## Current branch-head successful CI evidence
 
-| Snapshot | Tested commit | Workflow run | Result |
-|---|---|---|---|
-| CORE | `40342a3e58444b168650945cfba3b46d75b0c1d4` | [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) | 1,033 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
-| Publication-preparation snapshot | `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` | [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) | 1,030 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
+| Active branch | Tested head commit | Workflow run | Result |
+|---|---|---:|---|
+| CORE | `b2a28d993154241782827ee5f75ef47e42fc989e` | [47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385) | 1,033 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
+| Publication/Software/001 | `a192455a18e76d993bc11a5c6daba944ad5430ce` | [47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763) | 1,030 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
 
-These are historical tested commits, not the current branch heads after the subsequent citation, CI workflow and documentation updates. The active branches are `CORE` and `Publication/Software/001`; the old lowercase branch name is obsolete. The CI filters have been corrected on both branches, but fresh current-head CI runs remain required.
+The active branch names are `CORE` and `Publication/Software/001`; the old lowercase branch name is obsolete. The CI filters now target both active branches. Both current branch heads passed the strict all-extras evaluation and all six workflow jobs.
 
-A direct comparison of historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` with the active `Publication/Software/001` branch reports the branch 10 commits ahead and 0 behind; the tested commit is an ancestor of the current branch. CORE is 9 commits ahead of its historical tested commit `40342a3e58444b168650945cfba3b46d75b0c1d4`. These post-test commits still require CI; no merge has been performed.
+## Current evidence artifact identity
 
-## Historical evidence artifact identity
-
-| Snapshot | Artifact | ID | ZIP SHA-256 | Expiry |
+| Branch | Artifact | ID | ZIP SHA-256 | Expiry |
 |---|---|---:|---|---|
-| CORE | all-optional evidence | 15713146068 | `b68c221ff37ebe26164fc0a00db97f7ed2399e503dfca0c9dbd7b3b9d8342461` | 2027-03-03 |
-| CORE | Python environment SBOM | 15711228783 | `113952f9e40186fd2a00782d482844c28cdb28a4dd0b25a4eee1bf1f509b25a5` | 2027-03-03 |
-| Publication-preparation snapshot | all-optional evidence | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 2027-03-03 |
-| Publication-preparation snapshot | Python environment SBOM | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` | 2027-03-03 |
+| CORE | all-optional evidence | 15721200616 | `26decd9c7b8f9a783c0b3de7edb6debd829dc41b304396c516ca89db88d8bef5` | 2027-03-03 |
+| CORE | Python environment SBOM | 15720730669 | `c654ccf0f61dda2c65fd0aa09d912db20f4655d459c6dadc694a25c1f4ff5df7` | 2027-03-03 |
+| Publication/Software/001 | all-optional evidence | 15718852360 | `210597df63122bcb9c8f0a969e94c4c202c150e91f841a48625672a32d58191f` | 2027-03-03 |
+| Publication/Software/001 | Python environment SBOM | 15721090464 | `5b78e8095b6495f7e0e7db448914caa65104d2128664e622c66e3834cc6d985f` | 2027-03-03 |
 
-The four ZIPs were previously downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal `SHA256SUMS` entries, seven of seven reference reports passed in each archive, and the 14-domain benchmark JSON reported zero failures. Both SBOM archives parsed as SPDX-2.3 with 1,310 package records. The evidence metadata explicitly sets `scientific_validation: false`.
-
-These artifacts are temporary and expire 2027-03-03. They are not a persistent research archive.
+Both evidence ZIPs were downloaded and checked: their calculated SHA-256 values matched GitHub metadata, all 19 internal `SHA256SUMS` entries passed, seven of seven reference reports passed, and each 14-domain benchmark contained 42 workload points with zero failures. Both SBOMs parsed as SPDX-2.3 (1,311 packages on CORE; 1,310 on Publication/Software/001). The evidence metadata sets `scientific_validation: false`. Artifacts expire 2027-03-03 and are not permanent archives.
 
 ## Acceptance matrix
 
@@ -41,7 +37,7 @@ These artifacts are temporary and expire 2027-03-03. They are not a persistent r
 | Historical tests, demos and reference reports | PASS | Full/focused reports, three demos and seven reference runners |
 | Historical raw benchmark and workload hash | PASS | 14-domain JSON/SVG; 42 workload points and 126 timed runs per branch |
 | Historical SHA-256 manifest | PASS | Internal manifest verification recorded above |
-| Current active-branch-head CI | PENDING | New citation/workflow/documentation commits postdate the historical runs |
+| Current active-branch-head CI | PASS | Both active branch heads passed all six jobs; run IDs and artifact identities are recorded above |
 | Immutable version tag and GitHub release | BLOCKED | No tag or release exists; available connected actions do not expose creation |
 | Persistent archive / DOI | BLOCKED | No archive or DOI exists; no connected Zenodo/archive upload action is available |
 | Archive download and hash verification | BLOCKED | Depends on persistent archive creation |
