@@ -1,6 +1,6 @@
 # Molecularis software paper — contribution and evidence matrix
 
-**Historical measured evidence snapshots:** publication-preparation CI commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` and CORE CI commit `40342a3e58444b168650945cfba3b46d75b0c1d4`. The active publication branch is `Publication/Software/001`; current heads require fresh CI before being treated as verified.  
+**Current measured evidence snapshots:** publication branch `Publication/Software/001` commit `a192455a18e76d993bc11a5c6daba944ad5430ce` (run 47106107763) and CORE commit `b2a28d993154241782827ee5f75ef47e42fc989e` (run 47106095385). Both passed their all-extras suites with zero skips and 162 focused checks.  
 **Purpose:** distinguish implemented software from tested engineering behaviour and independently validated scientific claims. This is a publication-planning record, not a certification.
 
 ## Proposed central contribution
