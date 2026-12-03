@@ -11,7 +11,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Current-head full all-extras CI passed: publication branch [47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763), CORE [47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385); both 6/6 jobs, zero skipped in strict all-extras suite.
+- [x] Latest fully audited all-extras CI passed: publication branch [47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928), CORE [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585); both 6/6 jobs, zero skipped in strict all-extras suite. A later runner-report correction is being re-tested.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -25,19 +25,19 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## C. Improve repository metadata
 
-- [ ] Confirm Apache-2.0 rights and third-party license compatibility.
+- [ ] Complete third-party license and data/model rights review. The current SPDX SBOM lists 1,310/1,311 packages but records `NOASSERTION` for all package license fields; this does not establish compatibility.
 - [ ] Review all bundled data, model weights, examples and external adapters.
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
 - [ ] Add contribution instructions and a changelog.
 - [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
-- [ ] Add a versioned release and archive it in a DOI repository such as Zenodo.
+- [ ] Add a versioned GitHub release and archive the exact tag in a DOI repository such as Zenodo.
 - [ ] Add a software paper citation once the manuscript is public.
 
 ## D. Manuscript
 
-- [ ] Complete related-work review with primary references. An initial workflow/provenance baseline is now cited in the manuscript; method-specific algorithm, dataset and reference-software citations remain to be added.
+- [ ] Complete related-work and method-specific reference review. Workflow/provenance, Needleman–Wunsch, PDB, Biopython, SciPy, Biotite and RDKit citations have been added; review the remaining algorithms, datasets, reference implementations and exact versions.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
-- [ ] Replace every placeholder with measured, reproducible results.
+- [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
 - [ ] Check all figures, tables, references and claims against the tagged release.
 - [ ] Include P0/P4/P5 limitations and responsible-use boundaries.
 - [ ] Check target journal's current scope, review process, author eligibility, fees and preprint policy.
@@ -57,4 +57,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, method-specific references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, full method/dataset references, third-party license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
