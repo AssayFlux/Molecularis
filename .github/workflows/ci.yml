@@ -138,6 +138,10 @@ jobs:
           COMMIT="$(git rev-parse HEAD)"
           PYTHONPATH=python python scripts/publication/demo_sequence.py --commit "$COMMIT" --output artifacts/publication-evaluation/demos/sequence-demo.json
           PYTHONPATH=python python scripts/publication/demo_kinetics.py --commit "$COMMIT" --output artifacts/publication-evaluation/demos/kinetics-demo.json
+      - name: Run cross-domain artifact handoff demonstrations
+        run: |
+          COMMIT="$(git rev-parse HEAD)"
+          PYTHONPATH=python python scripts/publication/demo_domain_handoffs.py --commit "$COMMIT" --output artifacts/publication-evaluation/demos/cross-domain-handoffs.json
       - name: Run extended independent reference implementations
         run: |
           set -euo pipefail
