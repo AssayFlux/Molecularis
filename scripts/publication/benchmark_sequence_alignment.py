@@ -70,7 +70,7 @@ def render_memory_svg(rows: list[dict[str, object]], destination: Path) -> None:
         y = 82 + index * row_height
         value = int(row["molecularis_peak_python_bytes"])
         parts.extend([
-            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row.get("sequence_length_a", row["sequence_length"]))} × {int(row.get("sequence_length_b", row["sequence_length"]))} bp</text>',
+            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row.get("sequence_length_a", row["sequence_length"]))} × {int(row.get("sequence_length_b", row["sequence_length"]))} symbols</text>',
             f'<rect x="220" y="{y}" width="{max(1, value * scale):.2f}" height="22" fill="#3267a8"/>',
             f'<text x="{230 + value * scale:.2f}" y="{y + 16}" font-size="11" font-family="sans-serif">{value:,} bytes</text>',
         ])
@@ -103,7 +103,7 @@ def render_svg(rows: list[dict[str, object]], destination: Path) -> None:
         native = float(row["molecularis_median_seconds"])
         bio = float(row["biopython_median_seconds"])
         parts.extend([
-            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row["sequence_length"])} bp × {int(row["sequence_length"])} bp</text>',
+            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row["sequence_length"])} symbols × {int(row["sequence_length"])} symbols</text>',
             f'<rect x="220" y="{y}" width="{max(1, native * scale):.2f}" height="20" fill="#3267a8"/>',
             f'<text x="{230 + native * scale:.2f}" y="{y + 15}" font-size="11" font-family="sans-serif">{native * 1000:.3f} ms</text>',
             f'<rect x="220" y="{y + 25}" width="{max(1, bio * scale):.2f}" height="20" fill="#29956b"/>',
