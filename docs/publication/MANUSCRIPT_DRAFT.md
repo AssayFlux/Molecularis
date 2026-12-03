@@ -113,9 +113,9 @@ Evidence file SHA-256: `602b0982adfd1bb3e6dd0f178f5e8cd7bc5f7ea7765f3522f742118e
 
 ### 7.1 Engineering integration and reproducibility
 
-The publication branch run [47112418283](https://github.com/AssayFlux/Molecularis/actions/runs/47112418283) at commit `3b9f24255a8728d937454406e8c7d5f82806a06b` passed 1,032 full-suite tests with zero skipped, 162 focused checks, 83.34% coverage and all six jobs. CORE run [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` passed 1,033 tests with zero skipped, 162 focused checks, 83.35% coverage and all six jobs. These are engineering results on separate branches; the branches remain separate and were not merged.
+The publication branch run [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342) at commit `a7dd40168f489d705ab54294d9bd570228791eeb` passed 1,032 full-suite tests with zero skipped, 162 focused checks, 83.34% coverage and all six jobs. CORE run [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` passed 1,033 tests with zero skipped, 162 focused checks, 83.35% coverage and all six jobs. These are engineering results on separate branches; the branches remain separate and were not merged.
 
-A separate clean-runner workflow [47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226) on Ubuntu 24.04 / Python 3.12.16, at commit `a7dd40168f489d705ab54294d9bd570228791eeb`, independently passed 1,032 full-suite tests, 15/15 focused suites, all seven reference scripts and the Sequence, Kinetics and cross-domain demonstrations. Its evidence artifact passed all 14 internal SHA-256 entries and matched the GitHub artifact digest.
+A separate clean-runner workflow [47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226) on Ubuntu 24.04 / Python 3.12.16, at commit `a7dd40168f489d705ab54294d9bd570228791eeb`, independently passed 1,032 full-suite tests, 15/15 focused suites, all seven reference scripts and the Sequence, Kinetics and cross-domain demonstrations. Its evidence artifact passed all 14 internal SHA-256 entries and matched the GitHub artifact digest. The primary all-extras evidence artifact for the same commit passed all 19 internal manifest entries.
 
 ### 7.2 Independent algorithmic references
 
@@ -156,7 +156,7 @@ Accordingly, Molecularis should not be described as a production clinical platfo
 
 ## 9. Availability
 
-Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The latest fully audited all-extras publication-branch evidence commit is `3b9f24255a8728d937454406e8c7d5f82806a06b`; the separate Python 3.12 reproducibility run used `a7dd40168f489d705ab54294d9bd570228791eeb`. Neither is a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
+Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The latest fully audited all-extras publication-branch evidence commit is `a7dd40168f489d705ab54294d9bd570228791eeb`; the separate Python 3.12 reproducibility run used the same commit. Neither is a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
 ## 10. Conclusion
 
