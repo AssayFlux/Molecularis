@@ -4,7 +4,7 @@
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Affiliation:** Independent Researcher (confirm final affiliation and journal wording before submission)  
 **Software:** https://github.com/AssayFlux/Molecularis  
-**Latest branch-head CI evidence:** publication branch [run 47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), commit `145900fb49d894b0bdea89630349546fb3e347e1`; CORE [run 47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657), commit `5853bb322f1cc5f0087e0799e8d932afc790a3c8`. Both passed all 6 CI jobs. The strict all-extras evaluators passed 1,032 tests on the publication branch and 1,035 on CORE, with 162 focused A–N/reference checks on each; coverage was 83.34% and 83.35%, respectively. Independent Ubuntu 24.04 / Python 3.12 reproduction run [47115718768](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) completed successfully on the publication commit. No immutable release tag, GitHub Release or DOI archive exists.  
+**Latest completed code/evidence CI:** publication branch [run 47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), commit `145900fb49d894b0bdea89630349546fb3e347e1`; CORE [run 47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657), commit `5853bb322f1cc5f0087e0799e8d932afc790a3c8`. Both passed all 6 CI jobs. The strict all-extras evaluators passed 1,032 tests on the publication branch and 1,035 on CORE, with 162 focused A–N/reference checks on each; coverage was 83.34% and 83.35%, respectively. Independent Ubuntu 24.04 / Python 3.12 reproduction run [47115718768](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) completed successfully on the publication commit. The current documentation-only branch head is `cf5846e3f727dc0af7740dd71cad0b4d4a9daa87`; its CI and independent reproduction are pending. No immutable release tag, GitHub Release or DOI archive exists.  
 **Manuscript status:** Working draft; not ready for submission
 
 ## Abstract
@@ -156,7 +156,7 @@ Accordingly, Molecularis should not be described as a production clinical platfo
 
 ## 9. Availability
 
-Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The latest publication-branch evidence commit is `145900fb49d894b0bdea89630349546fb3e347e1`; the separate Python 3.12 reproducibility run used the same commit. CORE is independently tested at `5853bb322f1cc5f0087e0799e8d932afc790a3c8`. Neither is a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
+Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The latest completed publication-branch code/evidence commit is `145900fb49d894b0bdea89630349546fb3e347e1`; the separate Python 3.12 reproducibility run used the same commit. A later documentation-only head `cf5846e3f727dc0af7740dd71cad0b4d4a9daa87` is awaiting CI and independent reproduction. CORE is independently tested at `5853bb322f1cc5f0087e0799e8d932afc790a3c8`. Neither is a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
 ## 10. Conclusion
 
