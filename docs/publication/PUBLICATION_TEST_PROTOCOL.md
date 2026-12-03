@@ -1,5 +1,8 @@
 # Molecularis publication test protocol
 
+> The complete seven-stage verification plan, acceptance criteria and evidence layout are defined in [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md). This runbook provides the executable commands; a command list is not proof of a passing gate.
+
+
 ## Supported full gate (Linux x86_64, Python 3.11)
 
 Run from a clean checkout of either `CORE` or `publication/software-paper-prep`:
