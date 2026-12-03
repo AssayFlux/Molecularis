@@ -106,10 +106,12 @@ jobs:
           print("PyTorch", torch.__version__)
           print("RDKit", Chem.rdBase.rdkitVersion)
           PY
-      - name: Run full repository evaluation with optional adapters
+      - name: Run focused A-N and analytic reference evaluation
         run: |
-          mkdir -p artifacts/publication-evaluation
-          PYTHONPATH=python pytest -q tests/ --junitxml=artifacts/publication-evaluation/repository-tests-all-extras.xml
+          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py --profile focused --include-reference-checks --require-no-skips --output artifacts/publication-evaluation/domain-evaluation-all-extras.json
+      - name: Run complete repository evaluation with strict no-skip policy
+        run: |
+          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py --profile repository --require-no-skips --output artifacts/publication-evaluation/repository-tests-all-extras.json
       - name: Run comparative sequence alignment benchmark
         run: |
           PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
@@ -119,6 +121,7 @@ jobs:
         with:
           name: molecularis-all-optional-evidence
           path: |
+            artifacts/publication-evaluation/domain-evaluation-all-extras.json
             artifacts/publication-evaluation/repository-tests-all-extras.json
             artifacts/publication-benchmarks/
           if-no-files-found: error
