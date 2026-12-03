@@ -15,7 +15,7 @@ The architecture organizes fourteen scientific service areas (A–N) around shar
 
 The evaluation is engineering evidence, not general scientific validation. Biological truth-set evidence is restricted to two public PDB protein sequences and their length/molecular-mass sub-scope. In the tested global-alignment microbenchmark, Molecularis remained approximately 57–87 times slower than Biopython. The contribution is therefore the software architecture and its demonstrated computational contracts, not a claim of validated autonomous scientific discovery, clinical utility or performance superiority. The exact tested commit and evidence bundle are recorded in the repository; an immutable release tag and DOI archive remain pending.
 
-> **Author note:** This is a measured working draft, not a submission-ready manuscript. Complete related-work references, journal-specific requirements, final release tag/DOI, and final author/affiliation checks before submission.
+> **Author note:** This remains a working draft, not a submission-ready manuscript. The initial software and method references are included, but each algorithm, dataset, PDB entry and exact dependency version still needs a final citation audit. Add the approved release tag/DOI, final affiliation, target-journal formatting and submission-policy checks before submission.
 
 ## 1. Introduction
 
@@ -115,7 +115,7 @@ Evidence file SHA-256: `602b0982adfd1bb3e6dd0f178f5e8cd7bc5f7ea7765f3522f742118e
 
 The publication branch run [47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928) at commit `bd14e784fc31600ad01ed1f91a57bd48ef0074cf` passed 1,030 full-suite tests with zero skipped, 162 focused checks, 83.34% coverage and all six jobs. CORE run [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` passed 1,033 tests with zero skipped, 162 focused checks, 83.35% coverage and all six jobs.
 
-For comparison, CORE's latest recorded all-extras run [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) at commit `40342a3e58444b168650945cfba3b46d75b0c1d4` passed 1,033 full-suite tests with zero skips, the same 162 focused checks and 83.35% coverage. The current CORE head has since received citation and workflow metadata commits and also requires a fresh run. Branches remain separate and were not merged.
+The CORE run [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` independently passed 1,033 tests with zero skips, 162 focused checks and 83.35% coverage. The publication run passed 1,030 tests with zero skips, 162 focused checks and 83.34% coverage. These are engineering results on separate branches; the branches remain separate and were not merged.
 
 ### 7.2 Independent algorithmic references
 
@@ -156,11 +156,11 @@ Accordingly, Molecularis should not be described as a production clinical platfo
 
 ## 9. Availability
 
-Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The current publication evidence snapshot is commit `a192455a18e76d993bc11a5c6daba944ad5430ce`; it is not yet a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
+Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The latest fully audited publication-branch evidence commit is `bd14e784fc31600ad01ed1f91a57bd48ef0074cf`; it is not a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
 ## 10. Conclusion
 
-Molecularis provides a modular software foundation for connecting molecular and life-science computational services through shared contracts, artifact provenance and governed workflow execution. The first paper will evaluate a bounded set of reproducible workflows and engineering properties while clearly distinguishing those results from independent scientific validation. Future work includes stronger domain benchmarks, broader independent review and closure of the documented platform-acceptance gates.
+Molecularis provides a modular software foundation for connecting molecular and life-science computational services through shared contracts, artifact provenance and governed workflow execution. This draft reports a bounded set of reproducible workflows and engineering properties while distinguishing those results from independent scientific validation. Future work includes stronger domain benchmarks, broader independent review and closure of the documented platform-acceptance gates.
 
 ## References
 
