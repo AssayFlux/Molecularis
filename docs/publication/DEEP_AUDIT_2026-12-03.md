@@ -26,7 +26,7 @@ This audit is based on the live GitHub repository state inspected on 2026-12-03.
 | Active branch | Tested head commit | Workflow run | Full all-extras tests | Focused A–N + references | Coverage | Jobs |
 |---|---|---:|---:|---:|---:|---:|
 | CORE | `6a0a295fc524d077ece4eb86125e0852ac9cf22e` | [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) | 1,033 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
-| Publication/Software/001 | `bd14e784fc31600ad01ed1f91a57bd48ef0074cf` | [47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928) | 1,030 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
+| Publication/Software/001 | `a7dd40168f489d705ab54294d9bd570228791eeb` | [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342) | 1,032 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
 
 Both runs passed all six jobs, including strict no-skip full-suite evaluation, the model/sequence/genomics/chemistry profiles, seven independent reference runners, three demonstrations, sequence benchmark, 14-domain scaling and evidence upload. Four Biotite parser warnings were retained in each run; no test failed or skipped in the all-extras evaluation.
 
@@ -37,7 +37,7 @@ The run metadata records the exact branch and commit, Python 3.11.18/Linux envir
 | Branch | Evidence artifact ID | Evidence ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 | SBOM packages |
 |---|---:|---|---:|---|---:|
 | CORE | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` | 1,311 |
-| Publication/Software/001 | 15720894552 | `87dd34739ce173a69738519e157e7a684b44275421c8cc3732033d0817dd6fbc` | 15721083876 | `a916bf7e1d2ee03e69e0ab729c35b5e2a1556bb2992ef910d0cb3bd808f4caa2` | 1,310 |
+| Publication/Software/001 | 15723911143 | `eaed6770363206138ada567ad94da5a71dc211720232637da828704f3e8903d9` | 15721912706 | `a8f7ce4e27d9fc6e893046bde69d7ce30954b746057d2b146d7916b9da95b5ae` | 1,310 |
 
 Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal manifest entries with zero mismatches. Each contained seven of seven passing independent-reference reports and a 14-domain benchmark with 42 workload points and zero failures. Both SBOMs parsed as SPDX-2.3. Actions artifacts expire 2027-03-03; they are not permanent archives.
 
@@ -76,7 +76,7 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 - Added a scoped primary-source related-work baseline for Snakemake, Nextflow, Galaxy, CWL, W3C PROV-DM and RO-Crate; added method/software citations for Needleman–Wunsch, PDB, Biopython, SciPy, Biotite and RDKit. Algorithm- and dataset-specific citation review remains open.
 - Corrected the CI branch filters on both branches to the actual active branch name.
 - Updated the publication-package README to distinguish historical test evidence from current branch-head verification.
-- Corrected the publication evaluation runner to distinguish tracked source edits from untracked CI evidence output, and added regression tests for both states. CI verification of this correction is in progress.
+- Corrected the publication evaluation runner to distinguish tracked source edits from untracked CI evidence output, and added regression tests for both states. The correction passed the publication all-extras CI run #905; the latest all-extras run #908 also passed 6/6 jobs.
 - Preserved branch separation; no merge, tag, release or DOI was fabricated.
 
 ## Final status
