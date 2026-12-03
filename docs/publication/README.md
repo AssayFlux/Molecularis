@@ -25,3 +25,8 @@ PYTHONPATH=python python scripts/publication/run_domain_evaluation.py
 ```
 
 The runner has been added to the publication branch; no new A–N results are claimed until it is executed on the frozen commit. Its report is engineering evidence only and explicitly records `scientific_validation: false`.
+
+
+## Evaluation runner update (2026-12-03)
+
+The runner supports two profiles: the default focused A–N service matrix and `--profile repository` for the full `tests/` suite. It records Git commit/branch/dirty state, environment, pytest preflight, commands, exit codes, per-suite output and durations, and prints the generated JSON report SHA-256. Use `--expected-commit SHA` to pin a run. These are engineering tests only; extended domain mapping, category-labelled shared-platform reporting, benchmarks, cross-domain semantic validation and independent scientific validation remain separate work. No new test results are claimed by this documentation update.
