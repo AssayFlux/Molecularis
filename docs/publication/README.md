@@ -43,7 +43,13 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 6. [Contribution-to-evidence matrix](CONTRIBUTION_MATRIX.md)
 7. [Manuscript working draft](MANUSCRIPT_DRAFT.md)
 8. [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md)
+9. [Zenodo DOI deposit procedure](ZENODO_DOI_DEPOSIT_GUIDE.md)
 
 ## Release gate
 
-Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review and post-tag CI evidence are all recorded. The independent Python 3.12 reproduction is complete. The manuscript remains a working draft; the method/data citations have been expanded, but final citation-to-implementation review, license/data review, final affiliation wording and target-journal eligibility checks remain.
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review and post-tag CI evidence are all recorded. The independent Python 3.12 reproduction is complete. The manuscript remains a working draft; the method/data citations have been expanded, but final citation-to-implementation review, license/data review and target-journal eligibility checks remain. The author-approved affiliation is Independent Researcher.
+
+
+## Documentation refresh verification note
+
+The publication manuscript, checklist and Zenodo deposit procedure were refreshed after CI #948 and independent reproduction #39. The CI #948 / #39 results apply to commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a`, not to subsequent documentation commits. Re-run the publication CI and independent reproduction on the current branch head before freezing a release candidate.
