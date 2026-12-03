@@ -91,6 +91,8 @@ All listed Actions artifacts are currently unexpired and have an expiry date of 
 
 ## Canonical links
 
+- [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md)
+
 - [CORE CI run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288)
 - [Publication CI run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146)
 - [Seven-stage strategy](SEVEN_STAGE_TEST_STRATEGY.md)
