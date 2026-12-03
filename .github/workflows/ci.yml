@@ -89,6 +89,8 @@ jobs:
           cache: pip
       - name: Install all optional scientific adapters
         run: python -m pip install -e ".[dev,model,sequence,genomics,chemistry]"
+      - name: Install pinned independent scientific reference implementations
+        run: python -m pip install -r validation/requirements-reference.txt
       - name: Assert optional scientific packages are available
         run: |
           python - <<'PY'
