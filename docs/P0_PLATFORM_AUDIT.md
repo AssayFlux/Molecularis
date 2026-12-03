@@ -238,3 +238,8 @@ The default `GalaxyClient` opener now resolves the authorized host for each requ
 The OCI runner now mounts bounded tmpfs filesystems for `/tmp`, `/work` and `/output`; `/output` has a separately configured `SandboxPolicy.output_mb` ceiling and is owned by the configured non-root UID/GID. The container is retained after exit long enough for the runner to copy `/output` to an initially empty host directory, then the container is removed. This replaces an unbounded writable host output bind mount with a container-side hard tmpfs ceiling; aggregate accepted output is checked again after extraction. Host storage may still be exhausted by the bounded copy if the destination volume lacks sufficient free space. Runtime behavior and quota enforcement still require real rootless Docker/Podman validation on the target host.
 
 Exact code CI: [run #45868818928](https://github.com/AssayFlux/Molecularis/actions/runs/45868818928), tested commit `d7e43682c1190e6b4adf534db367b6c0fd5f0308` — core 845 passed/12 skipped; Chemistry 853/4; Genomics 846/11; Sequence 848/9 (4 warnings); all jobs passed. This is mocked/unit regression evidence, not real network or container-daemon integration.
+
+
+## Repository snapshot reconciliation — 2026-12-03
+
+This document contains historical design/audit evidence and should not be used as the current exact-HEAD file-count inventory. The current branch-by-branch tracked-tree counts, implementation map, CI scope and remaining acceptance gates are maintained in [REPOSITORY_IMPLEMENTATION_AUDIT.md](REPOSITORY_IMPLEMENTATION_AUDIT.md). Preserve the historical measurements and CI references above as evidence tied to their original commits; do not silently reinterpret them as current results.
