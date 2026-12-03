@@ -6,7 +6,7 @@ import json
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from kinetics.pkpd import one_compartment_oral_pk
+from molecularis.pkpd import one_compartment_oral_pk
 
 
 def compare_case(*, ka: float, ke: float) -> dict[str, object]:

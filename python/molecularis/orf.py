@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from hashlib import sha256
 
-from kinetics.genetic_code import GENETIC_CODES, translate_coding_sequence
+from .genetic_code import GENETIC_CODES, translate_coding_sequence
 
 # Hard ceiling on start-to-stop combinations examined across all six frames.
 MAX_CANDIDATE_ORF_PAIRS = 1_000_000
