@@ -2,20 +2,107 @@
   "schema": "molecularis.scientific-validation-matrix.v1",
   "claim_boundary": "Engineering tests and analytic reference checks do not establish general biological or clinical validity.",
   "domains": [
-    {"id":"A","name":"Molecular","engineering_suite":"tests/test_molecular_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"B","name":"Sequence","engineering_suite":"tests/test_sequence_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"C","name":"Structure","engineering_suite":"tests/test_structure_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"D","name":"Chemistry","engineering_suite":"tests/test_chemistry_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"E","name":"Protein","engineering_suite":"tests/test_protein_service.py","external_truth_set":"pending"},
-    {"id":"F","name":"Genomics","engineering_suite":"tests/test_genomics_service.py","external_truth_set":"pending"},
-    {"id":"G","name":"DNA/RNA","engineering_suite":"tests/test_dna_rna_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"H","name":"Simulation","engineering_suite":"tests/test_simulation_service.py","external_truth_set":"pending"},
-    {"id":"I","name":"Kinetics","engineering_suite":"tests/test_kinetics_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"J","name":"Omics","engineering_suite":"tests/test_omics_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"K","name":"Phylogeny","engineering_suite":"tests/test_phylogeny_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
-    {"id":"L","name":"Pharmacogenomics","engineering_suite":"tests/test_pharmacogenomics_service.py","external_truth_set":"pending"},
-    {"id":"M","name":"Cohorts","engineering_suite":"tests/test_cohorts_service.py","external_truth_set":"synthetic_only"},
-    {"id":"N","name":"Workflows","engineering_suite":"tests/test_workflows_service.py","external_truth_set":"pending"}
+    {
+      "id": "A",
+      "name": "Molecular",
+      "engineering_suite": "tests/test_molecular_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "B",
+      "name": "Sequence",
+      "engineering_suite": "tests/test_sequence_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "C",
+      "name": "Structure",
+      "engineering_suite": "tests/test_structure_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "D",
+      "name": "Chemistry",
+      "engineering_suite": "tests/test_chemistry_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "E",
+      "name": "Protein",
+      "engineering_suite": "tests/test_protein_service.py",
+      "external_truth_set": "partial_two_pdb_seqres_records"
+    },
+    {
+      "id": "F",
+      "name": "Genomics",
+      "engineering_suite": "tests/test_genomics_service.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "G",
+      "name": "DNA/RNA",
+      "engineering_suite": "tests/test_dna_rna_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "H",
+      "name": "Simulation",
+      "engineering_suite": "tests/test_simulation_service.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "I",
+      "name": "Kinetics",
+      "engineering_suite": "tests/test_kinetics_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "J",
+      "name": "Omics",
+      "engineering_suite": "tests/test_omics_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "K",
+      "name": "Phylogeny",
+      "engineering_suite": "tests/test_phylogeny_service.py",
+      "reference_checks": "tests/test_scientific_reference_validation.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "L",
+      "name": "Pharmacogenomics",
+      "engineering_suite": "tests/test_pharmacogenomics_service.py",
+      "external_truth_set": "pending"
+    },
+    {
+      "id": "M",
+      "name": "Cohorts",
+      "engineering_suite": "tests/test_cohorts_service.py",
+      "external_truth_set": "synthetic_only"
+    },
+    {
+      "id": "N",
+      "name": "Workflows",
+      "engineering_suite": "tests/test_workflows_service.py",
+      "external_truth_set": "pending"
+    }
   ],
-  "layers": ["build_static","unit_invariants","service_integration","independent_reference","biological_truth_sets","performance_resources","reproducibility"]
+  "layers": [
+    "build_static",
+    "unit_invariants",
+    "service_integration",
+    "independent_reference",
+    "biological_truth_sets",
+    "performance_resources",
+    "reproducibility"
+  ],
+  "truth_set_scope_note": "The protein sub-scope covers exact sequence/hash, sequence length and molecular mass for two pinned PDB SEQRES records; this does not validate the complete Protein domain or any other A–N domain."
 }
