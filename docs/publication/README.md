@@ -17,11 +17,11 @@ The active branches currently listed in GitHub are `CORE` and `Publication/Softw
 
 The latest current-head all-extras runs both passed:
 
-- [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585), commit `6a0a295fc524d077ece4eb86125e0852ac9cf22e`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
-- [Publication/Software/001 run 47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342), commit `a7dd40168f489d705ab54294d9bd570228791eeb`: 1,032 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
-- [Independent Ubuntu 24.04 / Python 3.12.16 reproduction run 47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226): 1,032 tests, 15/15 focused suites, seven references and three demonstrations passed.
+- [CORE run 47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039), commit `fa0862a2cf7d0597cc3ed271308a718df4092e73`: 1,035 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
+- [Publication/Software/001 run 47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036), commit `4d89e35f10a7490029e89c6d8c23dc1a8d622877`: 1,032 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
+- [Independent Ubuntu 24.04 / Python 3.12.16 reproduction run 47114147044](https://github.com/AssayFlux/Molecularis/actions/runs/47114147044): 1,032 tests, 15/15 focused suites, seven references and three demonstrations passed.
 
-**Latest verified status:** CORE run #894 and publication run #908 both passed 6/6 jobs; publication passed 1,032 tests, zero skips, 162 focused checks and 83.34% coverage. Independent Ubuntu 24.04 / Python 3.12.16 run #2 also passed. No merge has been performed.
+**Latest verified status:** CORE run #924 and publication run #922 both passed 6/6 jobs; CORE passed 1,035 tests, publication passed 1,032 tests, both with zero skips and 162 focused checks. Independent Ubuntu 24.04 / Python 3.12.16 run #16 also passed. No merge has been performed.
 
 ## Scientific claim boundaries
 
