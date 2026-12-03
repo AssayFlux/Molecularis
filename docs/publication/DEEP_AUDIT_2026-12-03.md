@@ -25,8 +25,8 @@ This audit is based on the live GitHub repository state inspected on 2026-12-03.
 
 | Active branch | Tested head commit | Workflow run | Full all-extras tests | Focused A–N + references | Coverage | Jobs |
 |---|---|---:|---:|---:|---:|---:|
-| CORE | `b2a28d993154241782827ee5f75ef47e42fc989e` | [47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385) | 1,033 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
-| Publication/Software/001 | `a192455a18e76d993bc11a5c6daba944ad5430ce` | [47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763) | 1,030 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
+| CORE | `6a0a295fc524d077ece4eb86125e0852ac9cf22e` | [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) | 1,033 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
+| Publication/Software/001 | `bd14e784fc31600ad01ed1f91a57bd48ef0074cf` | [47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928) | 1,030 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
 
 Both runs passed all six jobs, including strict no-skip full-suite evaluation, the model/sequence/genomics/chemistry profiles, seven independent reference runners, three demonstrations, sequence benchmark, 14-domain scaling and evidence upload. Four Biotite parser warnings were retained in each run; no test failed or skipped in the all-extras evaluation.
 
@@ -36,8 +36,8 @@ The run metadata records the exact branch and commit, Python 3.11.18/Linux envir
 
 | Branch | Evidence artifact ID | Evidence ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 | SBOM packages |
 |---|---:|---|---:|---|---:|
-| CORE | 15721200616 | `26decd9c7b8f9a783c0b3de7edb6debd829dc41b304396c516ca89db88d8bef5` | 15720730669 | `c654ccf0f61dda2c65fd0aa09d912db20f4655d459c6dadc694a25c1f4ff5df7` | 1,311 |
-| Publication/Software/001 | 15718852360 | `210597df63122bcb9c8f0a969e94c4c202c150e91f841a48625672a32d58191f` | 15721090464 | `5b78e8095b6495f7e0e7db448914caa65104d2128664e622c66e3834cc6d985f` | 1,310 |
+| CORE | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` | 1,311 |
+| Publication/Software/001 | 15720894552 | `87dd34739ce173a69738519e157e7a684b44275421c8cc3732033d0817dd6fbc` | 15721083876 | `a916bf7e1d2ee03e69e0ab729c35b5e2a1556bb2992ef910d0cb3bd808f4caa2` | 1,310 |
 
 Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal manifest entries with zero mismatches. Each contained seven of seven passing independent-reference reports and a 14-domain benchmark with 42 workload points and zero failures. Both SBOMs parsed as SPDX-2.3. Actions artifacts expire 2027-03-03; they are not permanent archives.
 
@@ -53,13 +53,13 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 1. **Current-head CI:** PASS on both active branch heads (runs 47106095385 and 47106107763).
 2. **Release approval:** select and approve the version/tag and exact release-candidate commit after current-head CI passes. Do not guess a version or tag.
-3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions in this session do not expose tag creation, release creation or workflow dispatch.
-4. **Persistent archive and DOI:** no DOI archive has been created. No connected Zenodo/archive integration or upload action was available during this audit.
+3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions expose repository reads and source commits but not tag creation, release creation or workflow dispatch; these operations cannot be performed through the current connection.
+4. **Persistent archive and DOI:** no DOI archive has been created. Plugin discovery did not surface an available Zenodo/archive integration or upload action.
 5. **Archive integrity:** after depositing the source and evidence bundle, download it and verify all internal SHA-256 manifest entries; record the DOI and archive checksum.
 6. **Independent second environment:** no separately provisioned second-environment run is evidenced. GitHub-hosted Linux/Python 3.11.18 CI alone does not establish cross-environment reproducibility.
 7. **Post-tag verification:** run CI against the immutable tag and confirm the archived source matches the tag commit.
 8. **Manuscript completion:** related-work references are still a placeholder; complete primary-source citations, final affiliation wording, figures/tables and claim-to-release checks.
-9. **Rights and submission review:** complete Apache-2.0 and third-party license/data/model review, then check the chosen journal/preprint server's current scope, author requirements, fees and prior-publication policy.
+9. **Rights and submission review:** complete Apache-2.0 and third-party license/data/model review, then check the chosen journal/preprint server's current scope, author requirements, fees and prior-publication policy. The current SPDX SBOM records `NOASSERTION` for all 1,310/1,311 packages, so it is an inventory, not a license-compatibility clearance.
 
 ## 6. Other project acceptance boundaries
 
@@ -73,9 +73,10 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 - Added the confirmed ORCID to `CITATION.cff` on both active branches.
 - Added the ORCID to the manuscript author metadata and removed the unsupported AssayFlux-as-affiliation wording, leaving affiliation confirmation open.
-- Added a scoped primary-source related-work baseline for Snakemake, Nextflow, Galaxy, CWL, W3C PROV-DM and RO-Crate; method-specific references remain outstanding.
+- Added a scoped primary-source related-work baseline for Snakemake, Nextflow, Galaxy, CWL, W3C PROV-DM and RO-Crate; added method/software citations for Needleman–Wunsch, PDB, Biopython, SciPy, Biotite and RDKit. Algorithm- and dataset-specific citation review remains open.
 - Corrected the CI branch filters on both branches to the actual active branch name.
 - Updated the publication-package README to distinguish historical test evidence from current branch-head verification.
+- Corrected the publication evaluation runner to distinguish tracked source edits from untracked CI evidence output, and added regression tests for both states. CI verification of this correction is in progress.
 - Preserved branch separation; no merge, tag, release or DOI was fabricated.
 
 ## Final status
