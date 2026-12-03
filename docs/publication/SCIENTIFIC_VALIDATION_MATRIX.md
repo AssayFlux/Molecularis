@@ -57,6 +57,25 @@ The current deterministic suite contains 17 analytic/invariant checks across mol
 These are deterministic analytic/invariant checks, not a substitute for L4
 biological truth sets.
 
+## Stage 4–5 executable additions (2026-12-03)
+
+The all-extras suite now includes `tests/test_biological_truth_sets.py`:
+- exhaustive parity of configured genetic-code tables against Biopython (64 codons per table);
+- global alignment score parity against Biopython PairwiseAligner with matched linear-gap scoring;
+- protein molecular-mass parity against Biopython ProteinAnalysis.
+
+A Stage 5 public protein truth-set fixture is pinned from PDB SEQRES records:
+crambin 1CRN chain A (46 residues) and human ubiquitin 1UBQ chain A (76 residues).
+Its manifest records CC0 1.0 licensing, source accession, expected sequence hashes,
+independent descriptor method, tolerance and exclusions. The test checks exact
+sequence, length, SHA-256 and molecular mass (absolute tolerance 0.05 Da).
+
+**Scope:** Stage 5 is partial and demonstrated only for these two protein sequence
+records and the molecular-mass descriptor. It is not a truth set for structure
+coordinates, folding, function, binding, genomics, RNA, chemistry, simulation,
+omics, phylogeny, pharmacogenomics or clinical outcomes. All other domains remain
+not independently biologically validated.
+
 ## Truth-set intake contract
 
 Every L4 dataset added to the repository must have a manifest containing:
