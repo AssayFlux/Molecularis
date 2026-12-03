@@ -1,3 +1,7 @@
+# Historical evaluation note
+
+This report preserves an earlier evaluation snapshot. For current branch identity, latest historical all-extras CI results, and release status, see [Deep Audit](DEEP_AUDIT_2026-12-03.md) and [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
+
 # Engineering evaluation evidence — 2026-12-03
 
 ## Latest verified source/test commit CI (2026-12-03)
@@ -17,8 +21,8 @@ These are engineering results for the listed source/test commit and Linux/Python
 
 ## User-reported Termux run
 
-**Branch:** `publication/software-paper-prep`  
-**Evaluated commit:** `eaa695aee892af1419c19266d6b3dc09bddb7079`  
+**Branch at time of this historical evaluation:** `publication/software-paper-prep` (now named `Publication/Software/001`)  
+**Evaluated commit:** `eaa695aee892af1419c19266d6b3dc09bddb7079` (historical; superseded by the later evidence summarized in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`)  
 **Evaluation type:** engineering tests only  
 **Scientific validation:** not performed
 
