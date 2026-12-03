@@ -75,7 +75,8 @@
         "docs/publication/SCIENTIFIC_VALIDATION_MATRIX.md",
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "tests/test_biological_truth_sets.py",
-        "validation/genetic_code_biopython_reference.py"
+        "validation/genetic_code_biopython_reference.py",
+        "validation/requirements-reference.txt"
       ]
     },
     {
