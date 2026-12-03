@@ -11,7 +11,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Latest fully audited all-extras CI passed: publication branch [47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928), CORE [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585); both 6/6 jobs, zero skipped in strict all-extras suite. A later runner-report correction is being re-tested.
+- [x] Latest all-extras CI passed: publication branch [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342), CORE [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585); both 6/6 jobs, zero skipped in strict all-extras suite.
+- [x] Independent clean-runner reproduction passed on Ubuntu 24.04 / Python 3.12.16: [run 47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226), 1,032 tests, 15 focused suites, seven reference reports and three demos.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -35,7 +36,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## D. Manuscript
 
-- [ ] Complete related-work and method-specific reference review. Workflow/provenance, Needleman–Wunsch, PDB, Biopython, SciPy, Biotite and RDKit citations have been added; review the remaining algorithms, datasets, reference implementations and exact versions.
+- [ ] Final citation audit. Workflow/provenance, Needleman–Wunsch, PDB entries 1CRN/1UBQ, Kabsch, neighbor-joining, NB2 count modelling, Michaelis–Menten, Biopython, SciPy, Biotite and RDKit citations are now included; cross-check implementation variants and any additional methods against the final manuscript.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
 - [ ] Check all figures, tables, references and claims against the tagged release.
@@ -57,4 +58,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, full method/dataset references, third-party license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, third-party license review, final citation audit and journal-specific eligibility checks remain pending. The independent second-environment rerun is complete. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
