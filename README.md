@@ -613,3 +613,13 @@ Median runtimes (milliseconds):
 - [CORE CI run #47082702106](https://github.com/AssayFlux/Molecularis/actions/runs/47082702106)
 - [Publication branch CI run #47082718742](https://github.com/AssayFlux/Molecularis/actions/runs/47082718742)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
+
+
+### Verification results for the measured commits
+
+| Branch | Full repository tests (all extras) | A–N + analytic references | Package coverage | CI jobs |
+|---|---:|---:|---:|---:|
+| CORE | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
+| publication/software-paper-prep | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
+
+The strict all-extras run installed the declared scientific adapters and independent reference packages. These are engineering-test results for the exact commits linked above, not evidence that every scientific function is biologically validated. The evaluation JSON also reports a dirty working tree during CI artifact generation; a separate clean-tree release freeze remains required.
