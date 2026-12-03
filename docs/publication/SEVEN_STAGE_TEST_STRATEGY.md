@@ -8,7 +8,7 @@ The machine-readable gate/status companion is [seven-stage-test-strategy.json](s
 
 This strategy defines verification of Molecularis as a multi-domain scientific software workbench. It separates engineering correctness from scientific agreement, biological validity, clinical utility and performance. A green engineering suite means only that tested contracts passed for the recorded commit and environment. It does not establish that every model, biological inference or clinical interpretation is correct.
 
-Apply the same seven stages independently to `CORE` and `publication/software-paper-prep`. Run and report each branch separately. Do not merge branches as part of verification.
+Apply the same seven stages independently to `CORE` and `Publication/Software/001`. Run and report each branch separately. Do not merge branches as part of verification.
 
 ## Seven stages at a glance
 
@@ -221,7 +221,7 @@ Acceptance criteria:
 - Exact release tag is tested after creation; do not cite a moving branch as released software.
 - SBOM, license review, dependency audit, changelog, citation metadata and release archive are complete.
 
-Current evidence locations: exact-head Actions run metadata, `requirements-freeze.txt`, `SHA256SUMS`, test reports, seven reference reports, demo outputs, benchmark JSON/SVG and SBOM artifacts; see `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md` and `STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md`. See [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md) for the artifact identities, acceptance matrix and remaining operator actions. Latest verified runs: CORE `47094867288` at `cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3`; publication `47094888146` at `dc19ee124035751c0a5e59fa2fb7965b44912f9d`. Stage 7 remains **partial**: no immutable tag/release or DOI archive exists; post-tag verification and an independent second-environment rerun remain outstanding. Actions artifacts expire 2027-03-03 and are not a persistent archive.
+Historical evidence locations: exact-commit Actions run metadata, `requirements-freeze.txt`, `SHA256SUMS`, test reports, seven reference reports, demo outputs, benchmark JSON/SVG and SBOM artifacts; see `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`, `STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md` and `DEEP_AUDIT_2026-12-03.md`. Latest recorded historical runs: CORE `47101409106` at `40342a3e58444b168650945cfba3b46d75b0c1d4`; publication-preparation snapshot `47101546985` at `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`. These do not certify current branch heads after subsequent metadata/workflow/documentation changes; fresh CI is required. Stage 7 remains **partial**: no immutable tag/release or DOI archive exists; post-tag verification and an independent second-environment rerun remain outstanding. Actions artifacts expire 2027-03-03 and are not a persistent archive.
 
 ## Canonical run commands
 
