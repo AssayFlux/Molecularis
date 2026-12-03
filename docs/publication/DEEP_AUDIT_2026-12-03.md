@@ -12,7 +12,7 @@ This audit is based on the live GitHub repository state inspected on 2026-12-03.
 - Default branch: `CORE`
 - Active branches returned by GitHub: `CORE` and `Publication/Software/001`.
 - The older documentation branch name `publication/software-paper-prep` is not in the current branch listing.
-- A comparison between historical evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` and the then-current publication branch commit `6be72c8ac760a35f1203a9369268b3122a50e362` reported divergent histories: 130 commits ahead and 153 behind, with merge base `c2d830b32e21603dc372d8c25aad1b91d0a4977e`. This is a branch-lineage discrepancy, not a merge request. No merge was performed.
+- A direct comparison of historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` with the active `Publication/Software/001` branch reports the current branch **10 commits ahead and 0 behind**; the tested commit is an ancestor of the current branch. A direct comparison of CORE evidence commit `40342a3e58444b168650945cfba3b46d75b0c1d4` with `CORE` reports **9 commits ahead and 0 behind**. These are normal post-test commits, not divergent histories. No merge was performed.
 - The CI workflow previously targeted the obsolete lowercase branch name. Its push and pull-request filters have now been corrected on both branches to target `CORE` and `Publication/Software/001`.
 
 ## 2. Author and citation metadata
