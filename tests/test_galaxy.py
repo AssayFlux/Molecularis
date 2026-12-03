@@ -149,6 +149,68 @@ def test_galaxy_downloads_output_dataset_with_digest(tmp_path) -> None:
     assert result["retrieval_status"] == "downloaded"
 
 
+def test_galaxy_download_fallback_without_hardlink_support(tmp_path, monkeypatch) -> None:
+    import molecularis.galaxy as galaxy_module
+
+    monkeypatch.delattr(galaxy_module.os, "link", raising=False)
+
+    class RawResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, size=-1):
+            if not hasattr(self, "sent"):
+                self.sent = True
+                return b"fallback-result"
+            return b""
+
+    class RawOpener:
+        def open(self, request, timeout):
+            return RawResponse()
+
+    destination = tmp_path / "fallback.tsv"
+    client = GalaxyClient("https://galaxy.example.org", "key",
+                          opener=RawOpener(), egress_policy=policy())
+    result = client.download_dataset("dataset-1", destination)
+    assert destination.read_bytes() == b"fallback-result"
+    assert result["size_bytes"] == len(b"fallback-result")
+
+
+def test_galaxy_download_fallback_never_overwrites_racing_destination(tmp_path, monkeypatch) -> None:
+    import molecularis.galaxy as galaxy_module
+
+    monkeypatch.delattr(galaxy_module.os, "link", raising=False)
+    destination = tmp_path / "raced.tsv"
+
+    class RawResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, size=-1):
+            if not hasattr(self, "sent"):
+                self.sent = True
+                destination.write_bytes(b"created-by-another-process")
+                return b"download-payload"
+            return b""
+
+    class RawOpener:
+        def open(self, request, timeout):
+            return RawResponse()
+
+    client = GalaxyClient("https://galaxy.example.org", "key",
+                          opener=RawOpener(), egress_policy=policy())
+    with pytest.raises(ValueError, match="must not already exist"):
+        client.download_dataset("dataset-1", destination)
+    assert destination.read_bytes() == b"created-by-another-process"
+    assert not list(tmp_path.glob(".molecularis-galaxy-*"))
+
+
 def test_galaxy_download_refuses_overwrite_and_bounds_bytes(tmp_path) -> None:
     destination = tmp_path / "existing.bin"
     destination.write_bytes(b"keep")
