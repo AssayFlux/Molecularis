@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import gc
+import hashlib
 import json
 import platform
 import random
@@ -18,7 +19,7 @@ import tracemalloc
 from pathlib import Path
 from typing import Callable
 
-from molecularis.sequence import needleman_wunsch
+from molecularis.sequence import needleman_wunsch, parse_fasta
 
 
 def make_pair(length: int, seed: int) -> tuple[str, str]:
@@ -69,7 +70,7 @@ def render_memory_svg(rows: list[dict[str, object]], destination: Path) -> None:
         y = 82 + index * row_height
         value = int(row["molecularis_peak_python_bytes"])
         parts.extend([
-            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row["sequence_length"])} bp × {int(row["sequence_length"])} bp</text>',
+            f'<text x="24" y="{y + 17}" font-size="13" font-family="sans-serif">{int(row.get("sequence_length_a", row["sequence_length"]))} × {int(row.get("sequence_length_b", row["sequence_length"]))} bp</text>',
             f'<rect x="220" y="{y}" width="{max(1, value * scale):.2f}" height="22" fill="#3267a8"/>',
             f'<text x="{230 + value * scale:.2f}" y="{y + 16}" font-size="11" font-family="sans-serif">{value:,} bytes</text>',
         ])
@@ -118,6 +119,10 @@ def main() -> int:
     parser.add_argument("--lengths", default="64,128,256,512")
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--seed", type=int, default=20261203)
+    parser.add_argument("--fasta", type=Path, help="Optional FASTA file; benchmark its first two records.")
+    parser.add_argument("--dataset-label", default=None, help="Caller-supplied dataset label.")
+    parser.add_argument("--dataset-citation", default=None, help="Caller-supplied DOI, accession or URL.")
+    parser.add_argument("--max-cells", type=int, default=4_000_000)
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/publication-benchmarks"))
     args = parser.parse_args()
     try:
@@ -128,6 +133,8 @@ def main() -> int:
         parser.error("each sequence length must be in 1..1000")
     if args.repetitions < 3 or args.repetitions > 100:
         parser.error("--repetitions must be in 3..100")
+    if args.max_cells < 1:
+        parser.error("--max-cells must be positive")
 
     try:
         import Bio
@@ -142,10 +149,25 @@ def main() -> int:
     aligner.open_gap_score = -2
     aligner.extend_gap_score = -2
 
+    input_payload = None
+    if args.fasta is not None:
+        if not args.fasta.is_file():
+            parser.error(f"FASTA file does not exist: {args.fasta}")
+        input_payload = args.fasta.read_bytes()
+        try:
+            records = parse_fasta(input_payload.decode("utf-8"))
+        except (UnicodeDecodeError, ValueError) as error:
+            parser.error(f"Unable to parse FASTA input: {error}")
+        if len(records) < 2:
+            parser.error("--fasta must contain at least two records")
+        pairs = [(records[0].identifier, records[1].identifier, records[0].sequence, records[1].sequence)]
+    else:
+        pairs = [(f"synthetic-{length}-A", f"synthetic-{length}-B", *make_pair(length, args.seed)) for length in lengths]
+
     rows = []
-    for length in lengths:
-        left, right = make_pair(length, args.seed)
-        native_call = lambda: needleman_wunsch(left, right, match=2, mismatch=-1, gap=-2)
+    for record_a, record_b, left, right in pairs:
+        length = max(len(left), len(right))
+        native_call = lambda: needleman_wunsch(left, right, match=2, mismatch=-1, gap=-2, max_cells=args.max_cells)
         reference_call = lambda: next(iter(aligner.align(left, right)))
         native_result = native_call()
         reference_result = reference_call()
@@ -171,6 +193,10 @@ def main() -> int:
         native_peak_python_bytes = peak_python_bytes(native_call)
         rows.append({
             "sequence_length": length,
+            "sequence_length_a": len(left),
+            "sequence_length_b": len(right),
+            "record_a": record_a,
+            "record_b": record_b,
             "score": native_score,
             "score_parity": True,
             "molecularis_median_seconds": native_seconds,
@@ -198,10 +224,18 @@ def main() -> int:
         "platform": platform.platform(),
         "machine": platform.machine(),
         "processor": platform.processor(),
-        "seed": args.seed,
+        "seed": args.seed if input_payload is None else None,
+        "dataset": {
+            "kind": "deterministic_synthetic" if input_payload is None else "external_fasta_caller_supplied",
+            "label": args.dataset_label or ("synthetic seeded DNA" if input_payload is None else args.fasta.name),
+            "citation": args.dataset_citation,
+            "input_sha256": None if input_payload is None else hashlib.sha256(input_payload).hexdigest(),
+            "record_ids": [rows[0]["record_a"], rows[0]["record_b"]],
+        },
+        "max_alignment_cells": args.max_cells,
         "rows": rows,
         "interpretation": [
-            "Synthetic deterministic workloads; not a representative biological benchmark corpus.",
+            "Synthetic deterministic workload." if input_payload is None else "External FASTA input; dataset provenance and redistribution rights must be independently verified by the caller.",
             "Runtime, score parity, traceback reconstruction and Molecularis Python-managed peak allocations are measured.",
             "tracemalloc excludes native C/C++ allocations and process baseline; it is not total RSS or a fair native-library memory comparison.",
             "No biological accuracy claim is made from synthetic sequences.",
