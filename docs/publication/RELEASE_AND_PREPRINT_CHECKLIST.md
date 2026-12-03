@@ -8,10 +8,10 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Biological claims are restricted to the two PDB protein sequence/length/molecular-mass records; all other A–N domains remain explicitly unvalidated.
 - [x] Bounded 14-domain synthetic scaling measurements, raw JSON, SVG, environment and dispersion statistics are archived in the CI evidence artifacts; no speed-superiority claim is made.
 
-- [x] Select the exact tested publication evidence commit `dc19ee124035751c0a5e59fa2fb7965b44912f9d`; keep CORE independently maintained.
+- [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Full all-extras CI passed on the exact evidence commit: [47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146). CORE was independently tested in [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288).
+- [x] Historical full all-extras CI passed: publication-preparation snapshot [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985); CORE [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106). Fresh CI on current branch heads remains pending.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -29,14 +29,14 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [ ] Review all bundled data, model weights, examples and external adapters.
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
 - [ ] Add contribution instructions and a changelog.
-- [ ] Verify CITATION.cff author, title, version and citation guidance.
+- [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
 - [ ] Add a versioned release and archive it in a DOI repository such as Zenodo.
 - [ ] Add a software paper citation once the manuscript is public.
 
 ## D. Manuscript
 
 - [ ] Complete related-work review with primary references.
-- [ ] Complete contribution-to-evidence matrix.
+- [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [ ] Replace every placeholder with measured, reproducible results.
 - [ ] Check all figures, tables, references and claims against the tagged release.
 - [ ] Include P0/P4/P5 limitations and responsible-use boundaries.
@@ -57,4 +57,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, post-tag CI, independent second-environment rerun, complete related-work references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Current-head CI reruns on `CORE` and `Publication/Software/001`, immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, complete related-work references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
