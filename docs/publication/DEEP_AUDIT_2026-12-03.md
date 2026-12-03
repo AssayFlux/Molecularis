@@ -56,9 +56,9 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions expose repository reads and source commits but not tag creation, release creation or workflow dispatch; these operations cannot be performed through the current connection.
 4. **Persistent archive and DOI:** no DOI archive has been created. Plugin discovery did not surface an available Zenodo/archive integration or upload action.
 5. **Archive integrity:** after depositing the source and evidence bundle, download it and verify all internal SHA-256 manifest entries; record the DOI and archive checksum.
-6. **Independent second environment:** no separately provisioned second-environment run is evidenced. GitHub-hosted Linux/Python 3.11.18 CI alone does not establish cross-environment reproducibility.
+6. **Independent second environment:** PASS. Separate Ubuntu 24.04 / Python 3.12.16 clean-runner workflow [#2](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226) reproduced 1,032 tests, 15 focused suites, seven reference scripts and three demos; all 14 evidence checksums passed.
 7. **Post-tag verification:** run CI against the immutable tag and confirm the archived source matches the tag commit.
-8. **Manuscript completion:** related-work references are still a placeholder; complete primary-source citations, final affiliation wording, figures/tables and claim-to-release checks.
+8. **Manuscript completion:** primary method/data/software citations have been added. Final citation audit, affiliation confirmation, journal-specific formatting, figures/tables and claim-to-release checks remain.
 9. **Rights and submission review:** complete Apache-2.0 and third-party license/data/model review, then check the chosen journal/preprint server's current scope, author requirements, fees and prior-publication policy. The current SPDX SBOM records `NOASSERTION` for all 1,310/1,311 packages, so it is an inventory, not a license-compatibility clearance.
 
 ## 6. Other project acceptance boundaries
@@ -73,7 +73,7 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 - Added the confirmed ORCID to `CITATION.cff` on both active branches.
 - Added the ORCID to the manuscript author metadata and removed the unsupported AssayFlux-as-affiliation wording, leaving affiliation confirmation open.
-- Added a scoped primary-source related-work baseline for Snakemake, Nextflow, Galaxy, CWL, W3C PROV-DM and RO-Crate; added method/software citations for Needleman–Wunsch, PDB, Biopython, SciPy, Biotite and RDKit. Algorithm- and dataset-specific citation review remains open.
+- Added primary citations for workflow/provenance systems, Needleman–Wunsch, PDB and the 1CRN/1UBQ entries, Kabsch RMSD, neighbor-joining, negative-binomial count modelling, Michaelis–Menten kinetics, Biopython, SciPy, Biotite and RDKit. Final citation-to-implementation audit remains open.
 - Corrected the CI branch filters on both branches to the actual active branch name.
 - Updated the publication-package README to distinguish historical test evidence from current branch-head verification.
 - Corrected the publication evaluation runner to distinguish tracked source edits from untracked CI evidence output, and added regression tests for both states. The correction passed the publication all-extras CI run #905; the latest all-extras run #908 also passed 6/6 jobs.
@@ -81,4 +81,4 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 ## Final status
 
-The repository now has successful current-head engineering verification on both active branches. It is **not yet publication-ready or release-frozen**. The remaining Stage 7 archive and release steps require an approved version, immutable tag/release, persistent DOI repository, independent second-environment verification and post-tag CI.
+The repository has successful all-extras verification on CORE and Publication/Software/001, plus a passing independent Python 3.12 clean-runner reproduction. It is **not yet publication-ready or release-frozen**. Project metadata already declares version `0.1.0`, but the exact tag/release commit still requires approval; the remaining blockers are immutable tag/GitHub release, persistent DOI archive, third-party license/data rights review and post-tag CI.
