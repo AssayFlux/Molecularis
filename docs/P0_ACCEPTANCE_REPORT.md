@@ -101,3 +101,10 @@ A project authority explicitly authorized the assistant in the project conversat
 **Not granted or established by this chat statement:** permission to use any particular dataset; consent/ethics approval for human-subject or clinical data; authority to issue or custody institutional signing/encryption keys; approval of a university host, firewall, identity provider, OCI runtime or backup destination; proof of target-host testing; or independent security/privacy review. These require source-specific records, configured infrastructure and/or evidence from the responsible systems.
 
 **Decision:** engineering closure is authorized to proceed. The P0 acceptance status remains **OPEN / NOT PASSED** until every mandatory technical and external evidence item is satisfied. No restricted/confidential data processing or real model training is enabled by this record.
+
+
+## 2026-12-02 exact-HEAD verification and cooperative cancellation
+
+PR #28 was merged to `CORE` as commit `c2d830b32e21603dc372d8c25aad1b91d0a4977e`. Its five checks passed: Python engine plus Chemistry, Genomics, Sequence and Model optional profiles. The Python job included `pip-audit --strict`, installed-environment SPDX generation, capability/schema validation, Ruff, compilation, benchmark smoke tests and the test suite. This is evidence for that exact PR head, not a target-host or institutional acceptance result.
+
+The follow-up P0 hardening adds a cooperative cancellation event to `ExecutionContext`, checks it before handler invocation and immediately after a handler returns, and checks wall-time budget after handler return before artifact publication. Regression tests cover pre-cancel, post-handler cancel, failure evidence and post-handler wall-time overrun. **Limit:** an in-process Python handler still cannot be forcibly preempted; hard termination requires the externally validated OCI/process boundary. The overall P0 gate remains OPEN / NOT PASSED pending remaining replay/invalidation, deployment, supply-chain, data-permission and institutional evidence.

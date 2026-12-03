@@ -1,6 +1,6 @@
 # Molecularis Work Backlog
 
-**Current position (2026-11-26):** Engineering implementation for services A–N and the P1–P3 reference implementations is recorded complete on their respective tested commits. SF0 repository/dependency inventory is complete for audited HEAD `e36e32705045ab6311d20713d8f2a47b8c5af715`; see [SF0 Repository Truth Audit](SF0_REPOSITORY_TRUTH_AUDIT.md). The shared Core/MSDE platform remains a local reference implementation, not a fully accepted production platform. P0 security, integration, exact-HEAD CI, dependency/license and recovery residuals remain open. P0 acceptance and university scientific/privacy review remain prerequisites for production use, restricted-data processing and model training.
+**Current position (2026-12-02):** Engineering implementation for services A–N and the P1–P3 reference implementations is recorded complete on their respective tested commits. SF0 repository/dependency inventory is complete for audited HEAD `e36e32705045ab6311d20713d8f2a47b8c5af715`; see [SF0 Repository Truth Audit](SF0_REPOSITORY_TRUTH_AUDIT.md). The shared Core/MSDE platform remains a local reference implementation, not a fully accepted production platform. P0 security, integration, exact-HEAD CI, dependency/license and recovery residuals remain open. P0 acceptance and university scientific/privacy review remain prerequisites for production use, restricted-data processing and model training.
 
 The [P0 Acceptance Report](P0_ACCEPTANCE_REPORT.md) consolidates current evidence and outstanding engineering/institutional gates; it is explicitly NOT ACCEPTED. The [Agentics Molecularis Master Plan](AGENTICS_MOLECULARIS_MASTER_PLAN.md) is the single authority for Agentics architecture and phases. This backlog records actionable work only. Mark an item complete only with a commit and the relevant verification evidence.
 
@@ -9,7 +9,7 @@ The [P0 Acceptance Report](P0_ACCEPTANCE_REPORT.md) consolidates current evidenc
 - [x] SF0 repository/dependency audit: tracked-tree inventory, canonical Python package and compatibility namespace, A–N service/capability declarations, package/version declarations, license/data/model governance, adapters, schemas, tests and CI configuration inventoried in [SF0 Repository Truth Audit](SF0_REPOSITORY_TRUTH_AUDIT.md). Remaining exact-HEAD CI, measured coverage, per-dependency legal/security review and source-specific data/model permission verification are explicitly retained as P0 follow-up gates.
 - [ ] Reconcile capability contracts and demonstrate real typed artifact handoff across representative services.
 - [ ] Verify provenance continuity from source artifacts through multi-service workflows and final reports.
-- [ ] Add deterministic replay, dependency invalidation, cancellation, timeout and failure-propagation evidence.
+- [ ] Add deterministic replay and dependency invalidation evidence. Cooperative cancellation and post-handler timeout enforcement are implemented in ExecutionContext/RulebookExecutor; in-process handlers remain non-preemptible and require the validated OCI boundary for hard termination.
 - [ ] Complete threat model, trust boundaries, privacy classification, secret handling and enforceable data-egress policy with institutional review. The 2026-11-26 deny-by-default policy primitive is implemented, but adapter and network-boundary enforcement remains open.
 - [x] Add an opt-in OCI runner for digest-pinned tools with network disabled, read-only root, dropped capabilities, no-new-privileges, non-root execution, bounded CPU/memory/PIDs/tmpfs/time and explicit mounts.
 - [ ] Complete OCI execution acceptance: the 2026-11-26 follow-up adds `OCIJSONHandler` and `MolecularisPlatform.bind_sandboxed()` so a capability can be bound to a digest-pinned, network-disabled OCI JSON-in/JSON-out tool and invoked by the ordinary Rulebook executor. Aggregate output is checked after execution, and symlinks are rejected. The runner also attempts process-group TERM→KILL and daemon container cleanup on timeout. Still open: real rootless Docker/Podman tests, runtime identity/signature verification, adversarial process-tree tests and deployment approval. The runner now uses a size-bounded container tmpfs for `/output` and copies the stopped container's bounded output to the host; accepted JSON output is checked again after extraction.
@@ -155,3 +155,12 @@ The Scientific Knowledge Engine, general construction system, independent propos
 ## Reporting rule
 
 Every completed task must record exact files, commit SHA, tests and CI run, pass/fail/skip counts, benchmark or scientific evidence, open risks and the next gate. Engineering CI, model evaluation and scientific/experimental validation must be reported separately.
+
+### 2026-12-02 follow-up — cooperative cancellation
+
+- [x] Add caller-owned cancellation event to ExecutionContext; executor checks cancellation before each handler and after each handler returns, before publishing its result.
+- [x] Enforce wall-time budget again after each handler returns so a final/last handler cannot overrun the budget and still be recorded as successful.
+- [x] Persist cancellation and timeout as failed run evidence; regression coverage asserts no output artifact is published for these interrupted steps.
+- [ ] Validate hard termination of in-process work is not available; use OCI isolation for untrusted/long-running tools and prove runtime behavior on approved rootless Docker/Podman hosts.
+
+The cancellation feature is cooperative, not preemptive: Python code already running in-process cannot be safely killed by this event. It does not close the platform cancellation gate by itself.

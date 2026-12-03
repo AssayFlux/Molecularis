@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+from threading import Event
 from typing import Any
 import uuid
 
@@ -22,6 +23,10 @@ class ValidationError(PlatformError):
 
 class ResourceLimitError(PlatformError):
     code = "RESOURCE_LIMIT"
+
+
+class ExecutionCancelled(PlatformError):
+    code = "EXECUTION_CANCELLED"
 
 
 class ArtifactNotFound(PlatformError):
@@ -77,6 +82,7 @@ class ExecutionContext:
     rulebook_version: str = "1"
     parameters: dict[str, Any] = field(default_factory=dict)
     budget: Budget = field(default_factory=Budget)
+    cancellation_event: Event | None = field(default=None, repr=False, compare=False)
 
 
 @dataclass(frozen=True)
