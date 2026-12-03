@@ -23,7 +23,7 @@ except ImportError as error:
         "Install validation/requirements-biopython.txt and validation/requirements-scipy.txt"
     ) from error
 
-from kinetics.structure import contact_pairs, parse_pdb, rmsd
+from molecularis.structure import contact_pairs, parse_pdb, rmsd
 
 
 def atom_line(

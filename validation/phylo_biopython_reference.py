@@ -21,7 +21,7 @@ except ImportError as error:
         "Install the pinned validation dependency from validation/requirements-biopython.txt"
     ) from error
 
-from kinetics.phylo import leaf_names, neighbor_joining, patristic_distance
+from molecularis.phylo import leaf_names, neighbor_joining, patristic_distance
 
 
 def run() -> dict[str, object]:

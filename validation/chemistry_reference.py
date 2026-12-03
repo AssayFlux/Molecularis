@@ -15,8 +15,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
 
-from kinetics.chemistry import graph_descriptors, parse_sdf_record
-from kinetics.chemistry_rdkit import analyze_molblock, analyze_smiles, rdkit_backend_info
+from molecularis.chemistry import graph_descriptors, parse_sdf_record
+from molecularis.chemistry_rdkit import analyze_molblock, analyze_smiles, rdkit_backend_info
 
 FIXTURE = ROOT / "validation" / "chemistry-reference-fixtures.json"
 
