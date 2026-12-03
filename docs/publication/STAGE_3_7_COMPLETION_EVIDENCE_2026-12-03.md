@@ -11,7 +11,7 @@ This document records the scope of the historical successful CI evidence. It is 
 
 Both runs completed all six jobs successfully. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks. The workflow logs retain four warning notices per full-suite run; they are not failures.
 
-The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters have been corrected on both active branches, but current-head reruns remain required. The historical publication evidence commit and the then-current `Publication/Software/001` commit were found to have divergent histories (130 ahead / 153 behind); no merge has been performed.
+The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters have been corrected on both active branches, but current-head reruns remain required. The historical publication evidence commit is an ancestor of the active `Publication/Software/001` branch (10 commits ahead, 0 behind). CORE is 9 commits ahead of its historical tested commit. These post-test commits still require CI; no merge has been performed.
 
 ## Stage 3 — A–N integration and workflows
 
