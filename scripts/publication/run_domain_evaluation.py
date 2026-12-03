@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Run the focused A–N service test suites and write a machine-readable report.
+"""Run reproducible engineering test profiles for Molecularis A–N.
 
-This is engineering verification only. It does not perform independent scientific,
-clinical, privacy, or regulatory validation.
+This runner records engineering test evidence only. It never claims scientific,
+clinical, privacy, regulatory, or production validation.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -16,6 +17,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 DOMAIN_SUITES: dict[str, tuple[str, str]] = {
     "A": ("Molecular", "tests/test_molecular_service.py"),
@@ -55,30 +57,52 @@ def git_value(root: Path, *args: str) -> str | None:
 def parse_summary(output: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for match in SUMMARY_PATTERN.finditer(output):
-        key = match.group("kind")
-        key = "errors" if key in {"error", "errors"} else key
+        kind = match.group("kind")
+        key = "errors" if kind in {"error", "errors"} else kind
         counts[key] = counts.get(key, 0) + int(match.group("count"))
     return counts
+
+
+def run_command(command: list[str], root: Path, env: dict[str, str]) -> dict[str, Any]:
+    started = time.monotonic()
+    try:
+        result = subprocess.run(
+            command, cwd=root, env=env, capture_output=True, text=True, check=False
+        )
+        stdout, stderr, exit_code = result.stdout, result.stderr, result.returncode
+    except OSError as exc:
+        stdout, stderr, exit_code = "", str(exc), 127
+    combined = (stdout + ("\n" if stdout and stderr else "") + stderr).strip()
+    return {
+        "command": command,
+        "exit_code": exit_code,
+        "status": "passed" if exit_code == 0 else "failed",
+        "counts": parse_summary(combined),
+        "duration_seconds": round(time.monotonic() - started, 3),
+        "stdout": stdout,
+        "stderr": stderr,
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--profile", choices=("focused", "repository"), default="focused",
+        help="focused runs A–N service modules; repository runs the full tests/ suite.",
+    )
+    parser.add_argument(
         "--domain", action="append", choices=tuple(DOMAIN_SUITES),
-        help="Run only this domain letter; repeat to select multiple. Default: A–N.",
+        help="Run selected domain letters (focused profile only); repeat as needed.",
     )
-    parser.add_argument(
-        "--output", type=Path,
-        default=Path("artifacts/publication-evaluation/domain-evaluation.json"),
-        help="JSON report path (default: %(default)s).",
-    )
-    parser.add_argument(
-        "--fail-fast", action="store_true",
-        help="Stop after the first domain suite that fails.",
-    )
+    parser.add_argument("--output", type=Path,
+                        default=Path("artifacts/publication-evaluation/domain-evaluation.json"))
+    parser.add_argument("--fail-fast", action="store_true")
+    parser.add_argument("--expected-commit", help="Fail preflight unless HEAD matches this SHA.")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[2]
+    if args.profile == "repository" and args.domain:
+        parser.error("--domain can only be used with --profile focused")
     selected = args.domain or list(DOMAIN_SUITES)
     pythonpath = [str(root / "python")]
     if os.environ.get("PYTHONPATH"):
@@ -86,106 +110,98 @@ def main() -> int:
     env = os.environ.copy()
     env["PYTHONPATH"] = os.pathsep.join(pythonpath)
 
-    started = utc_now()
-    report: dict[str, object] = {
-        "schema": "molecularis.publication-domain-evaluation.v1",
-        "evaluation_type": "focused_engineering_service_tests",
+    commit = git_value(root, "rev-parse", "HEAD")
+    branch = git_value(root, "branch", "--show-current")
+    dirty = git_value(root, "status", "--porcelain")
+    report: dict[str, Any] = {
+        "schema": "molecularis.publication-engineering-evaluation.v2",
+        "evaluation_type": "engineering_tests_only",
         "scientific_validation": False,
         "repository": "AssayFlux/Molecularis",
-        "git_commit": git_value(root, "rev-parse", "HEAD"),
-        "git_branch": git_value(root, "branch", "--show-current"),
-        "started_at_utc": started,
+        "profile": args.profile,
+        "git_commit": commit,
+        "git_branch": branch,
+        "working_tree_dirty": bool(dirty),
+        "started_at_utc": utc_now(),
         "environment": {
             "python": sys.version,
             "implementation": platform.python_implementation(),
             "platform": platform.platform(),
             "machine": platform.machine(),
         },
-        "selection": selected,
+        "selection": selected if args.profile == "focused" else ["repository:tests/"],
+        "preflight": {},
         "suites": [],
     }
 
-    version = subprocess.run(
-        [sys.executable, "-m", "pytest", "--version"],
-        cwd=root, env=env, capture_output=True, text=True,
-    )
-    if version.returncode != 0:
-        report["preflight_error"] = (
-            "pytest is unavailable. Install the project's dev dependencies first. "
-            + (version.stderr or version.stdout).strip()
+    if args.expected_commit and commit != args.expected_commit:
+        report["preflight"]["error"] = (
+            f"Expected commit {args.expected_commit}, found {commit or 'unknown'}."
         )
+    elif commit is None:
+        report["preflight"]["error"] = "Unable to determine Git HEAD; run inside a Git checkout."
+
+    version = run_command([sys.executable, "-m", "pytest", "--version"], root, env)
+    report["preflight"]["pytest"] = {
+        "status": version["status"], "output": version["stdout"] or version["stderr"]
+    }
+    if version["exit_code"] != 0:
+        report["preflight"]["error"] = "pytest is unavailable; install the development dependencies."
+
+    if report["preflight"].get("error"):
+        report["overall_status"] = "preflight_failed"
         report["finished_at_utc"] = utc_now()
-        output = root / args.output
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-        print(report["preflight_error"], file=sys.stderr)
-        print(f"Report: {output}")
-        return 2
+        return write_report(root, args.output, report, 2)
+
+    if args.profile == "repository":
+        commands = [("repository", "Full repository test suite", [sys.executable, "-m", "pytest", "-q", "tests/"])]
+    else:
+        commands = [
+            (letter, DOMAIN_SUITES[letter][0],
+             [sys.executable, "-m", "pytest", "-q", DOMAIN_SUITES[letter][1]])
+            for letter in selected
+        ]
 
     overall_failed = False
-    for letter in selected:
-        name, test_path = DOMAIN_SUITES[letter]
-        absolute_test = root / test_path
-        if not absolute_test.is_file():
-            suite = {
-                "domain": letter, "name": name, "test_path": test_path,
-                "status": "error", "error": "Mapped test file does not exist.",
-                "counts": {}, "duration_seconds": 0.0,
-            }
-            report["suites"].append(suite)  # type: ignore[union-attr]
-            overall_failed = True
-            if args.fail_fast:
-                break
-            continue
-
-        command = [sys.executable, "-m", "pytest", "-q", test_path]
-        suite_started = time.monotonic()
-        result = subprocess.run(
-            command, cwd=root, env=env, capture_output=True, text=True
-        )
-        duration = round(time.monotonic() - suite_started, 3)
-        output_text = (result.stdout + result.stderr).strip()
-        counts = parse_summary(output_text)
-        status = "passed" if result.returncode == 0 else "failed"
-        suite = {
-            "domain": letter,
-            "name": name,
-            "test_path": test_path,
-            "command": command,
-            "exit_code": result.returncode,
-            "status": status,
-            "counts": counts,
-            "duration_seconds": duration,
-            "output": output_text,
-        }
-        report["suites"].append(suite)  # type: ignore[union-attr]
-        print(
-            f"[{status.upper()}] {letter} — {name}: "
-            f"{counts or 'no pytest summary'} ({duration:.3f}s)"
-        )
-        if result.returncode != 0:
+    for identifier, name, command in commands:
+        if args.profile == "focused":
+            test_path = DOMAIN_SUITES[identifier][1]
+            if not (root / test_path).is_file():
+                result = {
+                    "command": command, "exit_code": 2, "status": "error",
+                    "counts": {}, "duration_seconds": 0.0, "stdout": "",
+                    "stderr": f"Mapped test file does not exist: {test_path}",
+                }
+            else:
+                result = run_command(command, root, env)
+        else:
+            result = run_command(command, root, env)
+        suite = {"id": identifier, "name": name, **result}
+        report["suites"].append(suite)
+        print(f"[{suite['status'].upper()}] {name}: {suite['counts'] or 'no pytest summary'}")
+        if suite["exit_code"] != 0:
             overall_failed = True
             if args.fail_fast:
                 break
 
-    suites = report["suites"]
     report["finished_at_utc"] = utc_now()
     report["overall_status"] = "failed" if overall_failed else "passed"
-    report["completed_domains"] = len(suites)  # type: ignore[arg-type]
-    report["passed_domains"] = sum(
-        1 for item in suites if item["status"] == "passed"  # type: ignore[index]
-    )
-    report["failed_or_error_domains"] = sum(
-        1 for item in suites if item["status"] != "passed"  # type: ignore[index]
-    )
-    output = root / args.output
+    report["completed_suites"] = len(report["suites"])
+    report["passed_suites"] = sum(item["status"] == "passed" for item in report["suites"])
+    report["failed_or_error_suites"] = sum(item["status"] != "passed" for item in report["suites"])
+    return write_report(root, args.output, report, 1 if overall_failed else 0)
+
+
+def write_report(root: Path, output_arg: Path, report: dict[str, Any], exit_code: int) -> int:
+    output = output_arg if output_arg.is_absolute() else root / output_arg
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(
-        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    print(f"Overall: {report['overall_status']}")
+    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    output.write_text(payload, encoding="utf-8")
+    digest = hashlib.sha256(output.read_bytes()).hexdigest()
+    print(f"Overall: {report.get('overall_status', 'preflight_failed')}")
     print(f"Report: {output}")
-    return 1 if overall_failed else 0
+    print(f"Report SHA-256: {digest}")
+    return exit_code
 
 
 if __name__ == "__main__":
