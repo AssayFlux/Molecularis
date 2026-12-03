@@ -64,6 +64,13 @@ def parse_summary(output: str) -> dict[str, int]:
     return counts
 
 
+def focused_test_path(identifier: str) -> str:
+    """Return the test module for a focused suite, including the reference suite."""
+    if identifier == "reference":
+        return "tests/test_scientific_reference_validation.py"
+    return DOMAIN_SUITES[identifier][1]
+
+
 def run_command(command: list[str], root: Path, env: dict[str, str]) -> dict[str, Any]:
     started = time.monotonic()
     try:
@@ -179,7 +186,7 @@ def main() -> int:
     overall_failed = False
     for identifier, name, command in commands:
         if args.profile == "focused":
-            test_path = DOMAIN_SUITES[identifier][1]
+            test_path = focused_test_path(identifier)
             if not (root / test_path).is_file():
                 result = {
                     "command": command, "exit_code": 2, "status": "error",
