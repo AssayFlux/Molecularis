@@ -25,11 +25,11 @@ Latest verified branch-head CI: [47083448032](https://github.com/AssayFlux/Molec
 
 ## Latest Stage 3–7 verification (2026-12-03)
 
-- **[CORE CI run 47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027):** 1,033 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; all six jobs successful.
-- **[Publication CI run 47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742):** 1,030 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; all six jobs successful.
+- **[CORE CI run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027):** 1,033 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; all six jobs successful.
+- **[Publication CI run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742):** 1,030 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; all six jobs successful.
 - Both runs include clean-checkout demonstrations, two cross-domain artifact handoffs, seven independent reference runners and a repeated 14-domain synthetic scaling profile (three sizes and three timed repetitions per domain).
 - The all-optional evidence artifacts contain raw JSON, demos, reference reports, benchmark SVG/JSON, environment freeze, run metadata and SHA-256 manifest. GitHub retains them until 2027-03-03.
 - Stage 5 is limited to two PDB protein SEQRES records; the other A–N domains are not claimed as biologically validated. Stage 6 does not support a speed-superiority claim.
-- Stage 7's reproducibility evidence is complete for these commits; immutable release tag and persistent DOI/archive remain pending.
+- Stage 7 reproducibility evidence is recorded for these commits, but Stage 7 remains partial: no immutable tag/release or DOI archive exists, post-tag verification is pending, and a separate second-environment rerun is not evidenced. Actions artifacts expire 2027-03-03.
 
 Detailed scope and evidence map: [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
