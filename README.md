@@ -590,13 +590,26 @@ The current branch-by-branch implementation inventory, evidence levels, service 
 
 ## Comparative performance benchmark
 
-The chart below records the **completed pre-optimization CI baseline** for deterministic synthetic DNA global pairwise alignment (Needleman–Wunsch, linear-gap scoring). It compares the Molecularis implementation with Biopython PairwiseAligner under matched inputs and scoring.
+The following chart shows the **post-optimization CI comparison** for deterministic synthetic DNA global pairwise alignment (Needleman–Wunsch, linear-gap scoring), compared with Biopython PairwiseAligner under matched inputs and scoring.
 
 ![Molecularis versus Biopython sequence-alignment benchmark](docs/publication/sequence-alignment-baseline-2026-12-03.svg)
 
-| Branch | 64 | 128 | 256 | 512 |
+| Branch | 64 × 64 | 128 × 128 | 256 × 256 | 512 × 512 |
 |---|---:|---:|---:|---:|
-| CORE slowdown | 68.89× | 97.99× | 91.96× | 85.91× |
-| publication/software-paper-prep slowdown | 68.88× | 94.94× | 86.96× | 94.88× |
+| CORE slowdown | 59.91× | 75.33× | 72.22× | 76.37× |
+| publication/software-paper-prep slowdown | 55.80× | 79.80× | 77.40× | 69.15× |
 
-A value above 1× means Molecularis took longer than Biopython for this task. These results show that the prior pure-Python implementation was **not performance-competitive** on this microbenchmark. They are not a product-wide ranking and do not establish scientific validity. On 2026-12-03, the alignment implementation was changed to rolling score rows and compact traceback storage; the post-change benchmark must complete before any speedup is claimed. The benchmark runner records median, quartiles/IQR, standard deviation, input metadata and memory-measurement limitations. See [the comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md).
+Median runtimes (milliseconds):
+
+| Branch / engine | 64 | 128 | 256 | 512 |
+|---|---:|---:|---:|---:|
+| CORE · Molecularis | 1.202 | 4.745 | 18.965 | 82.928 |
+| CORE · Biopython | 0.0201 | 0.0630 | 0.2626 | 1.0859 |
+| Publication · Molecularis | 0.962 | 2.657 | 10.746 | 47.980 |
+| Publication · Biopython | 0.0172 | 0.0333 | 0.1388 | 0.6939 |
+
+**Performance conclusion:** the compact rolling-row / bytearray change reduces score-matrix storage and passed the current CI gates, but Molecularis remains substantially slower than Biopython for this alignment microbenchmark. It is therefore not accurate to call the alignment engine performance-competitive yet. Further optimization and isolated-process memory benchmarking are required. This is one synthetic workload, not a product-wide comparison or scientific-validity test.
+
+- [CORE CI run #47082702106](https://github.com/AssayFlux/Molecularis/actions/runs/47082702106)
+- [Publication branch CI run #47082718742](https://github.com/AssayFlux/Molecularis/actions/runs/47082718742)
+- [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
