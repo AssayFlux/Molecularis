@@ -30,6 +30,7 @@ Outputs:
 
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.json`
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
+- `artifacts/publication-benchmarks/sequence-alignment-memory.svg`
 
 The SVG is a task-specific runtime chart, not a whole-product leaderboard.
 No benchmark values are pre-filled or fabricated; the graph is generated from
@@ -54,7 +55,7 @@ version, input fixture hash, command, environment and raw JSON.
 
 ## Interpretation
 
-This benchmark measures software runtime and score parity on synthetic inputs.
+This benchmark measures software runtime, score parity, traceback reconstruction, and Molecularis Python-managed peak allocation on synthetic inputs.
 It does not establish biological accuracy, clinical utility, scientific validity,
 or overall superiority. Independent datasets and expert review are required for
 those claims.
