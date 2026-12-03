@@ -103,7 +103,7 @@ def test_superposed_structure_rmsd_matches_biotite_reference():
     import numpy as np
     import biotite.structure as struc
 
-    from molecularis.structure import rmsd
+    from molecularis.structure import Atom, rmsd
 
     fixed_coords = np.array(
         [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
