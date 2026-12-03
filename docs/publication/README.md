@@ -45,4 +45,4 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 
 ## Release gate
 
-Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; related-work references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete.
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; method-specific algorithm/dataset references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete; an initial workflow/provenance bibliography is now included in the manuscript.
