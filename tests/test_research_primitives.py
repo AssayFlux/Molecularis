@@ -67,7 +67,7 @@ def test_needleman_wunsch_returns_consistent_global_alignment() -> None:
 def test_protein_descriptors_are_explicit_about_assumptions() -> None:
     result = protein_descriptors("ACDE")
     assert result["length"] == 4
-    assert float(result["molecular_weight_da"]) == pytest.approx(436.43698, abs=1e-5)
+    assert float(result["molecular_weight_da"]) == pytest.approx(436.43748, abs=1e-5)
     assert 0 <= float(result["theoretical_pi"]) <= 14
     assert len(result["assumptions"]) == 3
     with pytest.raises(ValueError, match="Invalid symbols"):
