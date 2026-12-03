@@ -15,12 +15,12 @@ This directory contains the working software-paper scope, contribution/evidence 
 
 The active branches currently listed in GitHub are `CORE` and `Publication/Software/001`. The former documentation name `publication/software-paper-prep` is not the active branch name. The CI workflow branch filters have been corrected on both branches to target `CORE` and `Publication/Software/001`.
 
-The latest recorded successful all-extras runs are historical snapshots:
+The latest current-head all-extras runs both passed:
 
-- [CORE run 47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106), commit `40342a3e58444b168650945cfba3b46d75b0c1d4`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
-- [Publication-preparation run 47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985), commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
+- [CORE run 47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385), commit `b2a28d993154241782827ee5f75ef47e42fc989e`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
+- [Publication/Software/001 run 47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763), commit `a192455a18e76d993bc11a5c6daba944ad5430ce`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
 
-**Important:** neither historical run certifies the current branch heads after the later citation/workflow/documentation commits. The current branch-head reruns are still required. A comparison between the historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` and the then-current `Publication/Software/001` head `6be72c8ac760a35f1203a9369268b3122a50e362` reported divergent histories (130 commits ahead and 153 behind). No merge has been performed or should be inferred.
+**Current status:** both active branch heads are now covered by successful CI runs 47106095385 and 47106107763. Each run passed 6/6 jobs, 162 focused checks and the strict all-extras suite with zero skips. No merge has been performed.
 
 ## Scientific claim boundaries
 
@@ -28,7 +28,7 @@ The latest recorded successful all-extras runs are historical snapshots:
 - Stage 4: 17 analytic/reference checks and seven independent runners support only their declared algorithms, fixtures, semantics and tolerances.
 - Stage 5: biological truth-set evidence is limited to two PDB SEQRES protein records (1CRN chain A, 46 aa; 1UBQ chain A, 76 aa) and sequence/length/mass checks.
 - Stage 6: bounded synthetic scaling measurements exist; sequence alignment is substantially slower than Biopython in the tested workloads. No performance-superiority claim is supported.
-- Stage 7: **PARTIAL**. Immutable tag/release, persistent archive/DOI, archive verification, independent second-environment rerun and post-tag CI remain outstanding.
+- Stage 7: **PARTIAL**. Current-head CI and temporary evidence verification passed; immutable tag/release, persistent archive/DOI, independent second-environment rerun and post-tag CI remain outstanding.
 
 The CI evidence metadata explicitly sets `scientific_validation: false`. Engineering success is not general biological validation, clinical validation, security certification or journal acceptance.
 
