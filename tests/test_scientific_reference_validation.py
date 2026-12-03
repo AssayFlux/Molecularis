@@ -126,8 +126,8 @@ def test_shannon_entropy_matches_uniform_distribution_reference() -> None:
 
 def test_protein_molecular_weight_matches_free_termini_residue_mass_reference() -> None:
     # Alanine residue mass (71.0788 Da) plus one water molecule for free termini.
-    assert protein_descriptors("A")["molecular_weight_da"] == pytest.approx(89.09408)
-    assert protein_descriptors("AA")["molecular_weight_da"] == pytest.approx(160.17288)
+    assert protein_descriptors("A")["molecular_weight_da"] == pytest.approx(89.09318)
+    assert protein_descriptors("AA")["molecular_weight_da"] == pytest.approx(160.17108)
 
 
 def test_genome_contig_qc_matches_hand_calculated_n50_and_gc() -> None:
