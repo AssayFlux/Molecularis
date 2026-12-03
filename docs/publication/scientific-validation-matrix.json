@@ -2,7 +2,7 @@
   "schema": "molecularis.scientific-validation-matrix.v1",
   "claim_boundary": "Engineering tests and analytic reference checks do not establish general biological or clinical validity.",
   "domains": [
-    {"id":"A","name":"Molecular","engineering_suite":"tests/test_molecular_service.py","external_truth_set":"pending"},
+    {"id":"A","name":"Molecular","engineering_suite":"tests/test_molecular_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
     {"id":"B","name":"Sequence","engineering_suite":"tests/test_sequence_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
     {"id":"C","name":"Structure","engineering_suite":"tests/test_structure_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
     {"id":"D","name":"Chemistry","engineering_suite":"tests/test_chemistry_service.py","reference_checks":"tests/test_scientific_reference_validation.py","external_truth_set":"pending"},
