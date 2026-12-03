@@ -33,14 +33,24 @@ def make_pair(length: int, seed: int) -> tuple[str, str]:
     return left, "".join(right)
 
 
-def median_runtime(function: Callable[[], object], repetitions: int) -> float:
+def runtime_statistics(function: Callable[[], object], repetitions: int) -> dict[str, float]:
+    """Return warm-up-adjusted repeated timing statistics in seconds."""
     function()  # warm-up
     samples = []
     for _ in range(repetitions):
         started = time.perf_counter()
         function()
         samples.append(time.perf_counter() - started)
-    return statistics.median(samples)
+    quartiles = statistics.quantiles(samples, n=4, method="inclusive")
+    return {
+        "median": statistics.median(samples),
+        "q1": quartiles[0],
+        "q3": quartiles[2],
+        "iqr": quartiles[2] - quartiles[0],
+        "minimum": min(samples),
+        "maximum": max(samples),
+        "stdev": statistics.stdev(samples) if len(samples) > 1 else 0.0,
+    }
 
 
 def peak_python_bytes(function: Callable[[], object]) -> int:
@@ -189,8 +199,10 @@ def main() -> int:
         )
         if recomputed_score != native_score:
             raise RuntimeError(f"traceback score mismatch at length {length}")
-        native_seconds = median_runtime(native_call, args.repetitions)
-        reference_seconds = median_runtime(reference_call, args.repetitions)
+        native_timing = runtime_statistics(native_call, args.repetitions)
+        reference_timing = runtime_statistics(reference_call, args.repetitions)
+        native_seconds = native_timing["median"]
+        reference_seconds = reference_timing["median"]
         native_peak_python_bytes = peak_python_bytes(native_call)
         rows.append({
             "sequence_length": length,
@@ -201,9 +213,11 @@ def main() -> int:
             "score": native_score,
             "score_parity": True,
             "molecularis_median_seconds": native_seconds,
+            "molecularis_timing": native_timing,
             "molecularis_peak_python_bytes": native_peak_python_bytes,
             "native_traceback_validated": True,
             "biopython_median_seconds": reference_seconds,
+            "biopython_timing": reference_timing,
             "molecularis_over_biopython": (
                 native_seconds / reference_seconds if reference_seconds else None
             ),
@@ -248,7 +262,7 @@ def main() -> int:
         "rows": rows,
         "interpretation": [
             "Synthetic deterministic workload." if input_payload is None else "External FASTA input; dataset provenance and redistribution rights must be independently verified by the caller.",
-            "Runtime, score parity, traceback reconstruction and Molecularis Python-managed peak allocations are measured.",
+            "Runtime medians, quartiles/IQR, standard deviation, score parity, traceback reconstruction and Molecularis Python-managed peak allocations are measured.",
             "tracemalloc excludes native C/C++ allocations and process baseline; it is not total RSS or a fair native-library memory comparison.",
             "No biological accuracy claim is made from synthetic sequences.",
             "This compares one alignment task, not the full Molecularis product against Biopython.",
