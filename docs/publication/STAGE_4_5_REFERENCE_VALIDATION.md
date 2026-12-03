@@ -22,6 +22,31 @@ The independent package is installed by the existing all-extras sequence profile
 These checks must run in that profile; core installations may skip them because
 Biopython is an optional adapter. No tolerances are widened after observing results.
 
+## Stage 4 reference inventory and pinned environment
+
+The all-extras CI installs the independent reference set from
+`validation/requirements-reference.txt` after installing Molecularis extras:
+
+| Reference | Pinned version | Molecularis comparison | Equivalence controls |
+|---|---:|---|---|
+| Biopython | 1.88 | genetic-code tables, global alignment, protein average molecular mass | NCBI table IDs; 64 codons; global mode and linear gap scores; free linear peptide convention |
+| Biotite | 1.6.0 | rigid-body superposition RMSD | same four coordinates, atom order, correspondence and Å units |
+| RDKit | 2026.9.3 | Tanimoto similarity | identical explicit bit positions and intersection/union definition |
+
+The test suite also contains analytic or hand-computed references for
+Michaelis–Menten values, DNA reverse-complement/transcription invariants,
+k-mer window conservation, alignment traceback reconstruction and score,
+structure rigid-transform invariance, contig N50/GC, Jukes–Cantor distance,
+Newick patristic distances, CPM normalization, Shannon entropy, simulation
+energy statistics and molecular graph formula/connectivity.
+
+A Stage 4 result is scoped to the algorithms and parameter domains actually
+covered by these comparisons. It does not validate every advertised algorithm,
+a molecular-dynamics force field, docking accuracy, RNA folding, clinical
+interpretation, or all A–N domains. The paper must map every scientific
+algorithmic claim to one of these tests or add a dedicated reference test before
+claiming Stage 4 complete for that claim set.
+
 ## Stage 5 — public biological sequence truth-set
 
 A small immutable protein-sequence fixture is derived from the PDB SEQRES records
