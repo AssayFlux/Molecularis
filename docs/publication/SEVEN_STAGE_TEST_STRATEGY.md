@@ -4,6 +4,8 @@
 
 ## Purpose and claim boundary
 
+The machine-readable gate/status companion is [seven-stage-test-strategy.json](seven-stage-test-strategy.json). Keep its stage IDs, status vocabulary and evidence paths synchronized with this document.
+
 This strategy defines verification of Molecularis as a multi-domain scientific software workbench. It separates engineering correctness from scientific agreement, biological validity, clinical utility and performance. A green engineering suite means only that tested contracts passed for the recorded commit and environment. It does not establish that every model, biological inference or clinical interpretation is correct.
 
 Apply the same seven stages independently to `CORE` and `publication/software-paper-prep`. Run and report each branch separately. Do not merge branches as part of verification.
