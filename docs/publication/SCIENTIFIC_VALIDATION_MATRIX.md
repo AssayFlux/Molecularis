@@ -62,7 +62,9 @@ biological truth sets.
 The all-extras suite now includes `tests/test_biological_truth_sets.py`:
 - exhaustive parity of configured genetic-code tables against Biopython (64 codons per table);
 - global alignment score parity against Biopython PairwiseAligner with matched linear-gap scoring;
-- protein molecular-mass parity against Biopython ProteinAnalysis.
+- protein molecular-mass parity against Biopython ProteinAnalysis;
+- RDKit bit-vector Tanimoto parity under identical set semantics;
+- Biotite rigid-body superposition RMSD parity on a pinned coordinate fixture.
 
 A Stage 5 public protein truth-set fixture is pinned from PDB SEQRES records:
 crambin 1CRN chain A (46 residues) and human ubiquitin 1UBQ chain A (76 residues).
