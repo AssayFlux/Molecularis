@@ -37,7 +37,10 @@ actually exercise.
 
 ## Newly added independent reference tests
 
+The current deterministic suite contains 17 analytic/invariant checks across molecular graphs, sequence, structure, chemistry, protein, genomics, DNA/RNA, simulation, kinetics, omics and phylogeny. These complement—not replace—the existing service integration suites for all 14 domains.
+
 `tests/test_scientific_reference_validation.py` includes:
+- molecular graph water formula/connectivity against the H₂O reference;
 - DNA reverse-complement involution and k-mer window conservation;
 - global-alignment traceback reconstruction and independently recomputed score;
 - analytic Michaelis–Menten values;
