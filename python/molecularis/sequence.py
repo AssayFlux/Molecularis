@@ -184,34 +184,54 @@ def kmer_counts(sequence: str, k: int, *, canonical_only: bool = True) -> dict[s
 
 def needleman_wunsch(a: str, b: str, *, match: int = 2, mismatch: int = -1,
                      gap: int = -2, max_cells: int = 4_000_000) -> dict[str, object]:
-    """Global linear-gap alignment. Returns one deterministic optimal traceback."""
+    """Global linear-gap alignment with rolling scores and compact traceback storage.
+
+    The score recurrence needs only the previous and current rows. Retaining a
+    one-byte direction per cell preserves deterministic traceback while avoiding
+    the former two full Python-object matrices.
+    """
     x, y = _normalise(a), _normalise(b)
     if not x or not y:
         raise ValueError("Both sequences must be non-empty")
     rows, cols = len(x) + 1, len(y) + 1
-    if max_cells < 1 or rows * cols > max_cells:
+    cells = rows * cols
+    if isinstance(max_cells, bool) or not isinstance(max_cells, int) or max_cells < 1 or cells > max_cells:
         raise ValueError("Alignment exceeds the configured memory-cell limit")
-    score = [[0] * cols for _ in range(rows)]
-    trace = [[""] * cols for _ in range(rows)]
-    for i in range(1, rows):
-        score[i][0], trace[i][0] = i * gap, "U"
+
+    # Direction codes: 1=diagonal, 2=up, 3=left. Zero is invalid.
+    trace = bytearray(cells)
+    previous = [j * gap for j in range(cols)]
     for j in range(1, cols):
-        score[0][j], trace[0][j] = j * gap, "L"
+        trace[j] = 3
+
+    current = [0] * cols
     for i in range(1, rows):
+        current[0] = i * gap
+        trace[i * cols] = 2
+        xi = x[i - 1]
+        row_offset = i * cols
         for j in range(1, cols):
-            choices = (score[i-1][j-1] + (match if x[i-1] == y[j-1] else mismatch),
-                       score[i-1][j] + gap, score[i][j-1] + gap)
-            best = max(choices)
-            score[i][j] = best
-            trace[i][j] = "D" if choices[0] == best else ("U" if choices[1] == best else "L")
+            diagonal = previous[j - 1] + (match if xi == y[j - 1] else mismatch)
+            up = previous[j] + gap
+            left = current[j - 1] + gap
+            best = max(diagonal, up, left)
+            current[j] = best
+            # Preserve the original tie policy: diagonal, then up, then left.
+            trace[row_offset + j] = 1 if diagonal == best else (2 if up == best else 3)
+        previous, current = current, previous
+
     ax, ay, i, j = [], [], len(x), len(y)
     while i or j:
-        direction = trace[i][j]
-        if direction == "D": ax.append(x[i-1]); ay.append(y[j-1]); i -= 1; j -= 1
-        elif direction == "U": ax.append(x[i-1]); ay.append("-"); i -= 1
-        elif direction == "L": ax.append("-"); ay.append(y[j-1]); j -= 1
-        else: raise RuntimeError("Invalid alignment traceback")
-    return {"score": score[-1][-1], "aligned_a": "".join(reversed(ax)),
+        direction = trace[i * cols + j]
+        if direction == 1:
+            ax.append(x[i - 1]); ay.append(y[j - 1]); i -= 1; j -= 1
+        elif direction == 2:
+            ax.append(x[i - 1]); ay.append("-"); i -= 1
+        elif direction == 3:
+            ax.append("-"); ay.append(y[j - 1]); j -= 1
+        else:
+            raise RuntimeError("Invalid alignment traceback")
+    return {"score": previous[-1], "aligned_a": "".join(reversed(ax)),
             "aligned_b": "".join(reversed(ay)), "algorithm": "Needleman-Wunsch-linear-gap",
             "scoring": {"match": match, "mismatch": mismatch, "gap": gap}}
 
