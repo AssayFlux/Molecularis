@@ -35,7 +35,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## D. Manuscript
 
-- [ ] Complete related-work review with primary references.
+- [ ] Complete related-work review with primary references. An initial workflow/provenance baseline is now cited in the manuscript; method-specific algorithm, dataset and reference-software citations remain to be added.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [ ] Replace every placeholder with measured, reproducible results.
 - [ ] Check all figures, tables, references and claims against the tagged release.
