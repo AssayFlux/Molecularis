@@ -5,6 +5,8 @@ This directory contains the working software-paper scope, manuscript, contributi
 **Current status:** preparation only; not submitted, peer-reviewed or released as an immutable software archive.
 
 Start here:
+0. [Seven-stage test strategy](SEVEN_STAGE_TEST_STRATEGY.md) and [machine-readable gate matrix](seven-stage-test-strategy.json) — verification stages, acceptance criteria, evidence retention and claim boundaries.
+0. [Publication test protocol](PUBLICATION_TEST_PROTOCOL.md) and [scientific validation matrix](SCIENTIFIC_VALIDATION_MATRIX.md) — reproducible commands and domain-level evidence status.
 1. [Repository implementation audit](../REPOSITORY_IMPLEMENTATION_AUDIT.md) — exact branch snapshot and implementation/validation boundaries.
 2. [Paper scope](PAPER_SCOPE.md) — defensible first-paper claims and exclusions.
 3. [Contribution matrix](CONTRIBUTION_MATRIX.md) — evidence required for each claim.
