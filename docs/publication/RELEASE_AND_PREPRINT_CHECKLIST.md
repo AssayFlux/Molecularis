@@ -4,24 +4,24 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## A. Freeze the evidence
 
-- [ ] Review all seven stages in [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md); record PASS / PARTIAL / PENDING with artifact links for the exact commit.
-- [ ] Do not claim biological accuracy unless the relevant Stage 5 truth-set manifests and metrics are complete.
-- [ ] Do not claim performance unless Stage 6 raw repeated measurements and environment metadata are archived.
+- [x] Review all seven stages in [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md); record implemented/partial scope and exact evidence links in [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
+- [x] Biological claims are restricted to the two PDB protein sequence/length/molecular-mass records; all other A–N domains remain explicitly unvalidated.
+- [x] Bounded 14-domain synthetic scaling measurements, raw JSON, SVG, environment and dispersion statistics are archived in the CI evidence artifacts; no speed-superiority claim is made.
 
-- [ ] Select the exact paper commit; do not freeze ongoing development on CORE.
+- [x] Select the exact tested publication evidence commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`; keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [ ] Re-run the full CI suite on that exact commit and retain the run URL.
+- [x] Full all-extras CI passed on the exact evidence commit: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). CORE was independently tested in [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027).
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
 
-- [ ] Choose two or three end-to-end workflows that run from a clean checkout.
+- [x] Three clean-checkout demonstrations run: Sequence, first-order Kinetics and two cross-domain artifact handoffs.
 - [ ] Use only synthetic or explicitly public, permission-cleared data.
-- [ ] Include inputs, commands, outputs, hashes, schemas and provenance.
-- [ ] Compare selected scientific calculations to independent references.
-- [ ] Add bounded benchmarks with environment, repetitions and raw results.
-- [ ] Clearly separate engineering tests from scientific validation.
+- [x] Inputs, commands, outputs, schemas, artifact lineage and SHA-256 checksums are included in CI evidence artifacts.
+- [x] Seventeen analytic checks and seven independent reference runners pass for the bounded paper claim set.
+- [x] Repeated 14-domain synthetic scaling suite and matched sequence comparator run with environment, dispersion and raw JSON/SVG.
+- [x] Manuscript and evidence reports explicitly separate engineering, algorithmic reference checks and the narrow biological truth-set scope.
 
 ## C. Improve repository metadata
 
@@ -55,6 +55,6 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - JOSS eligibility requires a sustained public development history and evidence of research use; check the current official criteria immediately before submission.
 - Current visible public commit history is too recent to assume that any minimum history requirement is met.
 - P0 remains NOT ACCEPTED / OPEN.
-- Independent scientific benchmarks and reproducible end-to-end demonstrations are not yet complete.
-- P5 documentation says no dataset bytes or real training run are present and its CI was pending at the time that document was written.
-- No journal acceptance or publication date can be guaranteed.
+- Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
+- P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
+- Immutable release tag, persistent DOI archive, final post-tag CI, complete related-work references, license review and journal-specific eligibility checks remain pending. No journal acceptance or publication date can be guaranteed.

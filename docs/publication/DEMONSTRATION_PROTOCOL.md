@@ -1,7 +1,8 @@
 # Paper 01 — reproducible demonstration protocol
 
-**Status (2026-12-03):** both standalone demonstrations were executed by the repository owner in Termux and returned `status: passed`. Sequence was run with commit argument `dbe7ad21768224993bc96c345d795ab4c16d4424`; its output JSON SHA-256 is `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba` and scientific-result SHA-256 is `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. Kinetics was run with commit argument `fecf79f109aba4b2be78334e68e4cb530e868207`; its output JSON SHA-256 is `2bc5d545bb6e8ac5c4428220dda960e1005018a5c87fff841598b781a3968379` and scientific-result SHA-256 is `5075248fff92e4797627b9cacab25c693904ef54e834175266ae03ac4098c4bb`. The reported numerical values are recorded below. These are owner-provided Termux run records, not independently reproduced runs. The JSON output files have not yet been copied into the repository's immutable evidence archive. The clean paper-release demonstration and full test/CI evidence remain pending.  
-**Rule:** every reported output must be regenerated from the exact immutable paper commit.
+**Status (2026-12-03):** three clean-checkout demonstrations passed on both maintained branches. Publication run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742) tested commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`; CORE run [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027) tested commit `4d7c33dc1fae14eea959804380161a40c8d75fa1`. The all-optional evidence artifacts contain the three JSON demonstration outputs and SHA-256 manifest. The two earlier owner-run Termux records remain historical evidence only. The immutable release tag and DOI archive are still pending.
+
+**Rule:** every final publication claim must be regenerated from the exact immutable release commit after the release tag is created.
 
 ## Demonstration A — sequence artifact and Rulebook operations
 
@@ -26,13 +27,15 @@
 - Invalid alphabet, duplicate JSON keys, wrong artifact type and byte-budget violations are rejected
 
 **Scientific boundary**
-These are deterministic sequence-format/translation fixtures. They do not establish gene function, biological activity, annotation accuracy or independent scientific acceptance. The sequence service acceptance record itself lists independent translation-table and edge-case review as pending.
+These are deterministic sequence-format/translation fixtures. They do not establish gene function, biological activity, annotation accuracy or independent scientific acceptance. Selected translation-table behaviour now passes the pinned Biopython genetic-code reference runner; broader ambiguous-input, organism-specific and biological-annotation claims remain outside the demonstrated scope.
 
-**Paper evidence still required**
-1. Run the documented clean installation and the focused tests on the frozen release.
-2. Save command output, environment versions, commit SHA and test summary.
-3. Capture artifact ID, SHA-256, schema, media type and lineage from a reproducible example script.
-4. Cross-check translation behaviour against a named authoritative genetic-code reference and document the table/version used.
+**Evidence completed in clean-checkout CI**
+1. The documented all-extras install and strict focused/full suites passed on both exact commits.
+2. Environment, commit, test counts and run metadata were recorded.
+3. Artifact ID, SHA-256, schema, media type and round-trip result are in the demo JSON and SHA-256 manifest.
+4. Standard genetic-code table parity passed against Biopython; the demo still uses an explicitly selected table and does not infer organism or gene context.
+
+**Still required after release tagging:** rerun the demonstration from the exact tagged commit and archive the final release bundle persistently.
 
 ## Demonstration B — first-order reaction kinetics
 
@@ -53,7 +56,7 @@ For the stated first-order model:
 The existing test checks the numerical A concentration against exp(-1.4) with relative tolerance 1e-10 and checks mass conservation to numerical tolerance. It also exercises canonical artifact round-trip and Rulebook simulation.
 
 **Scientific boundary**
-This is a synthetic, idealized first-order model. It does not validate a biochemical mechanism, experimental parameter, stiff system behaviour or broad solver accuracy. The kinetics acceptance record explicitly defers independent solver comparisons and kinetic benchmark/reference concordance.
+This is a synthetic, idealized first-order model. It does not validate a biochemical mechanism, experimental parameter, stiff system behaviour or broad solver accuracy. The fixed-step first-order RK4 example is checked against its closed-form analytic solution. General solver accuracy, stiff-system behaviour and experimental kinetic validation remain outside the demonstrated scope; the separate SciPy reference runners cover only the specific Michaelis–Menten and PK/PD calculations listed in the reference-validation report.
 
 **Observed owner-run Termux results (2026-12-03)**
 
@@ -65,16 +68,17 @@ This is a synthetic, idealized first-order model. It does not validate a biochem
 
 Maximum component-wise absolute error decreased by factors 16.003 and 651.833. Pairwise observed orders are approximately 4.000 and 4.026; the second estimate is influenced by floating-point round-off at the finest step. The invalid time-grid negative test was rejected with `ValueError` and the expected message. The script assertions all reported true, including mass balance within 1e-12 and error reduction at each refinement.
 
-**Paper evidence still required**
-1. Transfer the actual JSON reports into a versioned, immutable evidence archive and verify their checksums there.
-2. Re-run the focused tests and both scripts from a clean checkout of the frozen paper release.
-3. Record artifact digest, schema, provenance and exact environment from the JSON reports.
-4. Obtain an independent solver/reference comparison if making claims beyond this analytic first-order fixture.
-5. Keep the result labelled as a synthetic mathematical reference demonstration, not experimental or broad scientific validation.
+**Evidence completed in clean-checkout CI**
+1. Both scripts and the focused/full all-extras suites ran from clean GitHub checkouts on both branches.
+2. Demo JSON reports, artifact digests, schema, provenance, exact environment and SHA-256 manifests are retained in the Actions evidence artifacts.
+3. Three step sizes showed decreasing error and mass-balance residuals below 1.5 × 10⁻¹⁵ mol/L.
+4. The result remains a synthetic mathematical reference demonstration, not experimental or broad scientific validation.
+
+**Still required after release tagging:** rerun from the exact tagged commit and archive the final evidence bundle in a persistent DOI repository.
 
 ## Why these two workflows
 
-They exercise two different domain services and the shared artifact/Rulebook pattern. Both have existing deterministic tests and synthetic inputs, so they are better first demonstrations than a large cross-domain biological claim. A cross-service sequence-to-protein handoff is present in tests/test_domain_integration.py, but its conversion is explicitly caller-owned; it should be a secondary architecture test, not evidence that Molecularis independently translates or validates protein biology.
+They exercise two different domain services and the shared artifact/Rulebook pattern. A third clean-checkout script now demonstrates two cross-service handoffs: DNA/RNA (G) → Sequence (B), and Sequence (B) → Protein (E). Both handoffs preserve source/verification lineage and verify target artifact round-trip. The protein payload is explicitly caller-supplied; this is an architecture test, not evidence that Molecularis independently translates or validates protein biology.
 
 ## Reproduction record template
 
