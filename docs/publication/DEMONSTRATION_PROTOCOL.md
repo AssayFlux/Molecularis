@@ -1,6 +1,6 @@
 # Paper 01 — reproducible demonstration protocol
 
-**Status:** candidate workflows identified from source/tests; not yet executed as a clean paper-release demonstration.  
+**Status (2026-12-03):** the Sequence demo was executed by the repository owner in Termux on commit `dbe7ad21768224993bc96c345d795ab4c16d4424` and returned `status: passed`. Its JSON output SHA-256 was `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba`; scientific-result SHA-256 was `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. This is owner-provided Termux evidence and has not been independently reproduced here. The standalone Kinetics script was implemented on publication branch commit `1aab0b10e85158882843676510b045fe121b2e3b`; it has not yet been run. The clean paper-release demonstration and manuscript Results remain pending.  
 **Rule:** every reported output must be regenerated from the exact immutable paper commit.
 
 ## Demonstration A — sequence artifact and Rulebook operations
