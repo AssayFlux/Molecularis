@@ -4,6 +4,10 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## A. Freeze the evidence
 
+- [ ] Review all seven stages in [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md); record PASS / PARTIAL / PENDING with artifact links for the exact commit.
+- [ ] Do not claim biological accuracy unless the relevant Stage 5 truth-set manifests and metrics are complete.
+- [ ] Do not claim performance unless Stage 6 raw repeated measurements and environment metadata are archived.
+
 - [ ] Select the exact paper commit; do not freeze ongoing development on CORE.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
