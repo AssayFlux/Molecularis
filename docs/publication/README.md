@@ -16,3 +16,8 @@ Start here:
 1. [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) — release, archive and submission gates.
 
 Do not treat plans, service directories, CI success or synthetic mathematical examples as independent scientific validation.
+
+
+## Latest verified branch-head CI
+
+Latest verified branch-head CI: [47083448032](https://github.com/AssayFlux/Molecularis/actions/runs/47083448032) on tested commit `6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe`; the all-extras full repository suite reported 1,033 passed, 0 skipped, the focused A–N plus analytic reference gate reported 162 passed / 0 skipped, and package coverage was 83.35%. All 6 CI jobs passed. This is engineering evidence only; the runner explicitly records `scientific_validation: false`. The run is tied to the listed commit; rerun CI after any subsequent commit before treating that newer head as verified.
