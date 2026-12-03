@@ -610,13 +610,13 @@ Median runtimes (milliseconds):
 
 **Performance conclusion:** the rolling-row / compact-bytearray traceback implementation reduces storage, but Molecularis remains substantially slower than Biopython for this task. It is not performance-competitive on the tested alignment workload. This is one synthetic microbenchmark, not a product-wide comparison or scientific-validity test.
 
-- [CORE latest all-extras CI run #47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
-- [Publication latest all-extras CI run #47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
+- [CORE latest all-extras CI run #47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288)
+- [Publication latest all-extras CI run #47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
 
 ## A–N synthetic scaling profile
 
-The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027) and [Publication run 47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
+The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027) and [Publication run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
 
 Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
 
