@@ -616,7 +616,7 @@ Median runtimes (milliseconds):
 
 ## A–N synthetic scaling profile
 
-The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) and [Publication run 47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
+The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) and [Publication run 47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
 
 Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
 
