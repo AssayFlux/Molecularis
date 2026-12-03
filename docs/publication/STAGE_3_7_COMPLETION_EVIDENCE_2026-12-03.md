@@ -68,7 +68,7 @@ Verified on each exact branch-head CI run:
 | CORE | 15713146068 | `b68c221ff37ebe26164fc0a00db97f7ed2399e503dfca0c9dbd7b3b9d8342461` | 15711228783 | `113952f9e40186fd2a00782d482844c28cdb28a4dd0b25a4eee1bf1f509b25a5` |
 | publication/software-paper-prep | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` |
 
-All listed Actions artifacts are currently unexpired and have an expiry date of **2027-03-03**. Their retention is temporary; these artifacts are not a permanent archive or DOI.
+All listed Actions artifacts are currently unexpired and have an expiry date of **2027-03-03**. Their retention is temporary; these artifacts are not a permanent archive or DOI. The four downloaded ZIPs passed CRC checks and their SHA-256 digests matched GitHub metadata. Both evidence archives passed all 19 internal manifest entries with zero mismatches; all seven independent reference reports passed, and the 14-domain benchmark JSON recorded zero failures. Both SBOM archives parsed as SPDX-2.3 with 1,310 package records. The run metadata sets `scientific_validation: false`.
 
 ### Outstanding release-freeze acceptance items
 
