@@ -74,7 +74,7 @@ def render_memory_svg(rows: list[dict[str, object]], destination: Path) -> None:
             f'<text x="{230 + value * scale:.2f}" y="{y + 16}" font-size="11" font-family="sans-serif">{value:,} bytes</text>',
         ])
     parts.append("</svg>")
-    destination.write_text("\\n".join(parts) + "\\n", encoding="utf-8")
+    destination.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 def render_svg(rows: list[dict[str, object]], destination: Path) -> None:
