@@ -597,7 +597,7 @@ The chart below compares deterministic synthetic DNA global pairwise alignment (
 | Branch | 64 × 64 | 128 × 128 | 256 × 256 | 512 × 512 |
 |---|---:|---:|---:|---:|
 | CORE slowdown | 56.99× | 58.97× | 74.02× | 69.04× |
-| publication/software-paper-prep slowdown | 57.49× | 87.32× | 80.24× | 73.15× |
+| historical publication-preparation snapshot slowdown | 57.49× | 87.32× | 80.24× | 73.15× |
 
 Median runtimes (milliseconds):
 
@@ -605,18 +605,18 @@ Median runtimes (milliseconds):
 |---|---:|---:|---:|---:|
 | CORE · Molecularis | 1.910 | 5.120 | 20.403 | 87.190 |
 | CORE · Biopython | 0.0335 | 0.0868 | 0.2756 | 1.2628 |
-| Publication · Molecularis | 1.336 | 3.891 | 15.400 | 66.828 |
-| Publication · Biopython | 0.0232 | 0.0446 | 0.1919 | 0.9136 |
+| Historical publication snapshot · Molecularis | 1.336 | 3.891 | 15.400 | 66.828 |
+| Historical publication snapshot · Biopython | 0.0232 | 0.0446 | 0.1919 | 0.9136 |
 
 **Performance conclusion:** the rolling-row / compact-bytearray traceback implementation reduces storage, but Molecularis remains substantially slower than Biopython for this task. It is not performance-competitive on the tested alignment workload. This is one synthetic microbenchmark, not a product-wide comparison or scientific-validity test.
 
-- [CORE latest all-extras CI run #47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288)
-- [Publication latest all-extras CI run #47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146)
+- [CORE latest all-extras CI run #47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106)
+- [Publication latest all-extras CI run #47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
 
 ## A–N synthetic scaling profile
 
-The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288) and [Publication run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
+The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) and [Publication run 47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
 
 Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
 
@@ -627,6 +627,6 @@ Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](do
 | Branch | Full repository tests (all extras) | A–N + analytic references | Package coverage | CI jobs |
 |---|---:|---:|---:|---:|
 | CORE | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
-| publication/software-paper-prep | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
+| Historical publication-preparation snapshot (not current branch head) | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
 
-The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. These are engineering results, not evidence that every scientific function is biologically validated. Stage 7 remains partial: the immutable release tag and persistent DOI/archive are not yet created; post-tag verification and a separate second-environment rerun are pending.
+The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. These are historical engineering results, not evidence that every scientific function is biologically validated. The active publication branch is `Publication/Software/001`; the current branch heads have received later citation/workflow/documentation commits and still require fresh CI. Stage 7 remains partial: the immutable release tag and persistent DOI/archive are not yet created; post-tag verification and a separate second-environment rerun are pending.
