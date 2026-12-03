@@ -55,6 +55,19 @@ def git_value(root: Path, *args: str) -> str | None:
     return result.stdout.strip()
 
 
+def git_worktree_state(root: Path) -> dict[str, bool] | None:
+    """Separate tracked source edits from expected untracked CI evidence files."""
+    tracked = git_value(root, "status", "--porcelain", "--untracked-files=no")
+    all_status = git_value(root, "status", "--porcelain", "--untracked-files=all")
+    if tracked is None or all_status is None:
+        return None
+    untracked = any(line.startswith("??") for line in all_status.splitlines())
+    return {
+        "tracked_source_tree_dirty": bool(tracked),
+        "untracked_files_present": untracked,
+    }
+
+
 def parse_summary(output: str) -> dict[str, int]:
     counts: dict[str, int] = {}
     for match in SUMMARY_PATTERN.finditer(output):
@@ -122,16 +135,19 @@ def main() -> int:
 
     commit = git_value(root, "rev-parse", "HEAD")
     branch = git_value(root, "branch", "--show-current")
-    dirty = git_value(root, "status", "--porcelain")
+    worktree_state = git_worktree_state(root)
     report: dict[str, Any] = {
-        "schema": "molecularis.publication-engineering-evaluation.v2",
+        "schema": "molecularis.publication-engineering-evaluation.v3",
         "evaluation_type": "engineering_tests_only",
         "scientific_validation": False,
         "repository": "AssayFlux/Molecularis",
         "profile": args.profile,
         "git_commit": commit,
         "git_branch": branch,
-        "working_tree_dirty": bool(dirty),
+        "worktree": worktree_state or {
+            "tracked_source_tree_dirty": True,
+            "untracked_files_present": False,
+        },
         "started_at_utc": utc_now(),
         "environment": {
             "python": sys.version,
