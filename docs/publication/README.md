@@ -24,7 +24,7 @@ Run from the repository root on a clean checkout of `publication/software-paper-
 PYTHONPATH=python python scripts/publication/run_domain_evaluation.py
 ```
 
-The runner has been added to the publication branch; no new A–N results are claimed until it is executed on the frozen commit. Its report is engineering evidence only and explicitly records `scientific_validation: false`.
+Latest verified branch-head CI: [47083456503](https://github.com/AssayFlux/Molecularis/actions/runs/47083456503) on tested commit `82320e31681d47d8a8f2f05ff6d310125e18c925`; the all-extras full repository suite reported 1,030 passed, 0 skipped, the focused A–N plus analytic reference gate reported 162 passed / 0 skipped, and package coverage was 83.34%. All 6 CI jobs passed. This is engineering evidence only; the runner explicitly records `scientific_validation: false`. The run is tied to the listed commit; rerun CI after any subsequent commit before treating that newer head as verified.
 
 
 ## Evaluation runner update (2026-12-03)
