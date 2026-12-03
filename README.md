@@ -581,3 +581,8 @@ P7 adds deterministic cross-domain hypothesis proposals from explicit structural
 ## Agentics Molecularis model preparation — T0
 
 The T0 hardware/runtime discovery probe is available at [`python/molecularis/hardware_probe.py`](python/molecularis/hardware_probe.py). Run it from the repository root with `PYTHONPATH=python python -m molecularis.hardware_probe --output t0-hardware-report.json`. See [T0 operator instructions](services/ai/T0_HARDWARE_DISCOVERY.md). The probe does not train, download or install anything. T0 is not complete until a report from the intended training machine has been reviewed. P0 institutional acceptance and dataset-specific training permission remain hard prerequisites for real training.
+
+
+## Current repository implementation audit
+
+The current branch-by-branch implementation inventory, evidence levels, service limitations, CI scope and publication gates are maintained in [Repository Implementation Audit](docs/REPOSITORY_IMPLEMENTATION_AUDIT.md). Publication preparation materials are indexed in [docs/publication](docs/publication/README.md). Read the audit before interpreting the fourteen domain service areas as scientifically accepted capabilities.
