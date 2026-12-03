@@ -8,10 +8,10 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Biological claims are restricted to the two PDB protein sequence/length/molecular-mass records; all other A–N domains remain explicitly unvalidated.
 - [x] Bounded 14-domain synthetic scaling measurements, raw JSON, SVG, environment and dispersion statistics are archived in the CI evidence artifacts; no speed-superiority claim is made.
 
-- [x] Select the exact tested publication evidence commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`; keep CORE independently maintained.
+- [x] Select the exact tested publication evidence commit `dc19ee124035751c0a5e59fa2fb7965b44912f9d`; keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Full all-extras CI passed on the exact evidence commit: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). CORE was independently tested in [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027).
+- [x] Full all-extras CI passed on the exact evidence commit: [47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). CORE was independently tested in [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027).
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -57,4 +57,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable release tag, persistent DOI archive, final post-tag CI, complete related-work references, license review and journal-specific eligibility checks remain pending. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, post-tag CI, independent second-environment rerun, complete related-work references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
