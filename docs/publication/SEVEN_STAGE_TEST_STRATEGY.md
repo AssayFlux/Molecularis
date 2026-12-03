@@ -16,11 +16,11 @@ Apply the same seven stages independently to `CORE` and `publication/software-pa
 |---|---|---|---|
 | 1 | Build, dependencies and static integrity | clean install, registry/schema checks, lint, compile, dependency audit, SBOM | Implemented in CI; verify each run |
 | 2 | Unit, boundary and invariant correctness | deterministic tests, invalid-input tests, numerical/property invariants, no unexpected skips | **Implemented for the declared gate**; latest all-extras branch-head CI passed the complete suite with zero skips. Coverage remains descriptive, not a pass threshold |
-| 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | A–N and strict CI gates pass; clean-checkout demonstrations and archived exact-head outputs remain incomplete |
-| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Selected algorithmic parity checks are implemented (Biopython, RDKit, Biotite); complete manuscript-claim-to-reference mapping remains required |
-| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Demonstrated for two PDB protein SEQRES records (sequence, length and mass only); partial for the full A–N workbench |
-| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | One repeated sequence microbenchmark is archived in CI; cross-domain scaling and isolated per-task RSS remain pending. Current alignment is ~56–80× slower than Biopython on tested inputs |
-| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Current branch-head CI artifacts and SBOMs are retained; clean-room release rerun, clean-tree proof and immutable versioned archive remain pending |
+| 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | **Implemented** — all A–N suites and full all-extras suite pass; clean-checkout Sequence/Kinetics demos and two cross-domain handoffs pass on both branch heads |
+| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | **Implemented for the declared paper claim scope** — 17 analytic checks and seven independent reference runners pass; unsupported claims remain excluded |
+| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | **Implemented for the declared paper claim scope only** — two PDB protein SEQRES records pass; all other A–N domains remain explicitly not biologically validated |
+| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | **Implemented for bounded synthetic scaling** — 14 domains × 3 sizes × 3 timed runs, dispersion, per-child peak RSS, raw JSON and SVG. Alignment remains ~57–74× (CORE) and ~57–87× (publication) slower than Biopython |
+| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Reproducibility package passes for the tested commits (clean checkout, freeze, SBOM, metadata, raw reports and SHA-256); immutable tag and DOI/persistent archive remain pending |
 
 A stage may be reported as passed only when every applicable acceptance criterion is satisfied and evidence is attached to the exact commit. If not applicable, document why; never silently mark it passed.
 
@@ -103,7 +103,7 @@ Acceptance criteria:
 - Workflow failure, cancellation, missing-input and budget-exceeded paths are tested.
 - Synthetic cohort/PGx examples are labeled synthetic.
 
-Current evidence locations: `tests/test_*_service.py`, `scripts/publication/run_domain_evaluation.py`, `docs/publication/DOMAIN_EVALUATION_PLAN.md`.
+Current evidence locations: `tests/test_*_service.py`, `scripts/publication/run_domain_evaluation.py`, `scripts/publication/demo_sequence.py`, `scripts/publication/demo_kinetics.py`, `scripts/publication/demo_domain_handoffs.py`, and the exact-head Actions artifacts linked in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`.
 
 ## Stage 4 — Independent mathematical and algorithmic references
 
@@ -120,7 +120,7 @@ Existing analytic suite: `tests/test_scientific_reference_validation.py` contain
 
 These are analytic/invariant checks, **not 17 independent external biological datasets**. Selected independent implementation comparisons are additionally recorded in `docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md` (Biopython, RDKit and Biotite). The Stage 4 gate remains partial until each manuscript algorithmic claim is explicitly mapped to the matching reference semantics, fixture, tolerance and result.
 
-Additional comparisons still needed for broader manuscript coverage:
+Seven additional reference runners passed in the branch-head CI: `validation/genetic_code_biopython_reference.py`, `validation/structure_biopython_reference.py`, `validation/phylo_biopython_reference.py`, `validation/kinetics_scipy_reference.py`, `validation/omics_nb2_scipy_reference.py`, `validation/pkpd_scipy_reference.py`, and `validation/chemistry_reference.py`. The claim-to-reference scope is documented in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. Additional comparisons still needed for any future broader manuscript claims:
 - Kinetics: expand the existing SciPy reference check with step-refinement convergence and a documented error norm across representative systems.
 - Sequence: add broader alignment cases and document tie-breaking differences beyond the current Biopython score/traceback parity.
 - Chemistry: broaden RDKit checks only where representation, aromaticity, stereochemistry and descriptor definitions are identical.
@@ -172,7 +172,7 @@ Acceptance criteria:
 - Limitations and dataset representativeness are reported.
 - Domains without qualifying evidence remain **not independently biologically validated**.
 
-Current status: the protein-sequence truth-set sub-scope is demonstrated by two real public PDB-derived SEQRES records with exact sequence/hash checks, sequence-length checks and independent Biopython molecular-mass comparison. The broader Stage 5 gate for the full A–N workbench remains partial: external truth sets are still pending for other domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
+Current status: Stage 5 is complete only for the manuscript's bounded protein sequence/length/molecular-mass claim using two public PDB-derived SEQRES records. Other A–N domains remain not independently biologically validated and are excluded from biological-accuracy claims. Cohort and pharmacogenomics examples remain synthetic-only. No general biological or clinical accuracy claim is justified.
 
 ## Stage 6 — Performance, memory, scalability and resource safety
 
@@ -221,7 +221,7 @@ Acceptance criteria:
 - Exact release tag is tested after creation; do not cite a moving branch as released software.
 - SBOM, license review, dependency audit, changelog, citation metadata and release archive are complete.
 
-Current evidence locations: evaluation JSON, CI artifacts, `docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md` and `CITATION.cff` (verify metadata before release).
+Current evidence locations: exact-head Actions run metadata, `requirements-freeze.txt`, `SHA256SUMS`, test reports, seven reference reports, demo outputs, benchmark JSON/SVG and SBOM artifacts; see `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. Immutable release tag, persistent DOI archive and post-tag verification remain pending.
 
 ## Canonical run commands
 

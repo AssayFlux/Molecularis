@@ -21,3 +21,15 @@ Do not treat plans, service directories, CI success or synthetic mathematical ex
 ## Latest verified branch-head CI
 
 Latest verified branch-head CI: [47083448032](https://github.com/AssayFlux/Molecularis/actions/runs/47083448032) on tested commit `6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe`; the all-extras full repository suite reported 1,033 passed, 0 skipped, the focused A–N plus analytic reference gate reported 162 passed / 0 skipped, and package coverage was 83.35%. All 6 CI jobs passed. This is engineering evidence only; the runner explicitly records `scientific_validation: false`. The run is tied to the listed commit; rerun CI after any subsequent commit before treating that newer head as verified.
+
+
+## Latest Stage 3–7 verification (2026-12-03)
+
+- **[CORE CI run 47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027):** 1,033 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; all six jobs successful.
+- **[Publication CI run 47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742):** 1,030 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; all six jobs successful.
+- Both runs include clean-checkout demonstrations, two cross-domain artifact handoffs, seven independent reference runners and a repeated 14-domain synthetic scaling profile (three sizes and three timed repetitions per domain).
+- The all-optional evidence artifacts contain raw JSON, demos, reference reports, benchmark SVG/JSON, environment freeze, run metadata and SHA-256 manifest. GitHub retains them until 2027-03-03.
+- Stage 5 is limited to two PDB protein SEQRES records; the other A–N domains are not claimed as biologically validated. Stage 6 does not support a speed-superiority claim.
+- Stage 7's reproducibility evidence is complete for these commits; immutable release tag and persistent DOI/archive remain pending.
+
+Detailed scope and evidence map: [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
