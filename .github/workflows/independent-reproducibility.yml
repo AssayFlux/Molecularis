@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: molecularis-independent-repro-\${{ github.ref }}
+  group: molecularis-independent-repro-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -88,7 +88,7 @@ jobs:
           metadata = {
               "schema": "molecularis.independent-reproducibility.v1",
               "repository": "AssayFlux/Molecularis",
-              "branch": "\${{ github.ref_name }}",
+              "branch": "${{ github.ref_name }}",
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
               "python": sys.version,
               "platform": platform.platform(),
