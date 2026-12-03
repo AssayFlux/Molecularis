@@ -36,7 +36,7 @@ The publication branch contains four additional tracked blobs relative to the do
 - No push-triggered CI run was found for the publication snapshot.
 - The checked-in CI workflow triggers on pushes to `CORE` and pull requests targeting `CORE`; it does not automatically run on pushes to `publication/software-paper-prep`. A pull request into CORE or a manual workflow dispatch is needed to obtain CI evidence for publication changes.
 - The Sequence demo was run by the repository owner in Termux on 2026-12-03 and returned `status: passed`; its JSON output SHA-256 was `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba`, and scientific-result SHA-256 was `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. This is user-provided run evidence; this audit did not independently reproduce the Termux execution.
-- The Kinetics standalone script was added in commit `1aab0b10e85158882843676510b045fe121b2e3b`. Its implementation has not yet been executed in Termux or in CI; measured convergence output remains pending.
+- The Kinetics standalone script was added in commit `1aab0b10e85158882843676510b045fe121b2e3b` and subsequently executed by the repository owner in Termux using commit argument `fecf79f109aba4b2be78334e68e4cb530e868207`. The numerical convergence output is recorded in `docs/publication/DEMONSTRATION_PROTOCOL.md` and the manuscript draft. It has not yet been independently reproduced or run in CI on a frozen paper release.
 
 ## A–N implementation inventory
 
