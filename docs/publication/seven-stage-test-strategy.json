@@ -26,7 +26,7 @@
         "scripts/validate_schemas.py",
         "scripts/generate_environment_sbom.py"
       ],
-      "assessment": "Implemented and verified on the current branch head by the successful CI run; clean install, static checks, dependency audit and SBOM generation all completed."
+      "assessment": "Implemented and verified on the latest measured source/test commit 6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe by successful CI; clean install, static checks, dependency audit and SBOM generation completed. Later documentation-only commits require their own CI confirmation."
     },
     {
       "id": 2,
@@ -44,7 +44,7 @@
         "scripts/publication/run_domain_evaluation.py",
         "tests/test_publication_runner.py"
       ],
-      "assessment": "Implemented for the declared acceptance criteria: current all-extras CI completed the full repository suite with zero skips, plus focused A–N/reference tests and regression/boundary coverage. Reported coverage is descriptive, not a scientific-quality score."
+      "assessment": "Implemented for the declared acceptance criteria on the latest measured source/test commit 6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe: the all-extras CI completed the full repository suite with zero skips, plus focused A–N/reference tests and regression/boundary coverage. Later documentation-only commits require their own CI confirmation. Coverage is descriptive, not a scientific-quality score."
     },
     {
       "id": 3,
@@ -142,7 +142,7 @@
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "artifacts/publication-evaluation/"
       ],
-      "assessment": "Current branch-head CI, test reports, coverage, SBOM and benchmark artifacts are retained by GitHub Actions. A clean-room rerun of the frozen release, clean-tree proof, immutable version tag and persistent release evidence archive remain pending."
+      "assessment": "CI reports, coverage, SBOM and benchmark artifacts are retained for the latest measured source/test commit 6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe. The later status-documentation commits have pending CI; a clean-room rerun of the frozen release, clean-tree proof, immutable version tag and persistent release evidence archive remain pending."
     }
   ]
 }
