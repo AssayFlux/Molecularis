@@ -17,7 +17,7 @@ The first benchmark compares:
 Both use global Needleman–Wunsch alignment with the same linear-gap scoring:
 match +2, mismatch -1, gap -2. The runner verifies score parity before timing.
 It uses deterministic synthetic DNA sequences at configurable lengths, one warm-up,
-and at least three timed repetitions; it reports median runtime.
+and at least three timed repetitions; it reports median runtime and process peak RSS.
 
 Run:
 
@@ -30,10 +30,10 @@ Outputs:
 
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.json`
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
-- `artifacts/publication-benchmarks/sequence-alignment-runtime.svg`
+- `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
 - `artifacts/publication-benchmarks/sequence-alignment-memory.svg`
 
-The SVG is a task-specific runtime chart, not a whole-product leaderboard. A second SVG reports Molecularis Python-managed peak allocations using tracemalloc; it excludes native C/C++ allocations and process baseline, so it is not total RSS or a fair native-library memory comparison.
+The SVG is a task-specific runtime chart, not a whole-product leaderboard. A second SVG reports Molecularis Python-managed peak allocations using tracemalloc; it excludes native C/C++ allocations and process baseline, so it is not total RSS or a fair native-library memory comparison. The JSON also records process `ru_maxrss` as a whole-process high-water mark (including interpreter baseline and all benchmark cases); it is not per-algorithm incremental RSS. For fair per-task RSS comparisons, run each workload in a fresh isolated process on the same OS and hardware.
 
 For caller-supplied biological FASTA records, pass `--fasta path/to/pair.fasta --dataset-label "dataset name" --dataset-citation "DOI or accession"`. The runner uses the first two records, records the input SHA-256 and identifiers, and verifies alignment traceback reconstruction and score parity. Provenance and redistribution rights remain the caller's responsibility; a label or URL is not independently verified by the script. The native algorithm's configured cell ceiling still applies.
 No benchmark values are pre-filled or fabricated; the graph is generated from
