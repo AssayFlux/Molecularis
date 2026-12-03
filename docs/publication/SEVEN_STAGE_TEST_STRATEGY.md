@@ -18,8 +18,8 @@ Apply the same seven stages independently to `CORE` and `publication/software-pa
 | 2 | Unit, boundary and invariant correctness | deterministic tests, invalid-input tests, numerical/property invariants, no unexpected skips | Broadly implemented; coverage and mutation testing need strengthening |
 | 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | Implemented; strict all-extras gate must be green |
 | 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Expanded: analytic checks plus Biopython, RDKit and Biotite independent parity checks; manuscript-claim mapping remains required |
-| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Partial: two PDB protein SEQRES records validated for sequence/length/mass; all other domains pending |
-| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | Partial: smoke benchmarks and one sequence comparator exist |
+| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Demonstrated for protein sequence/length/molecular-mass sub-scope; partial for the full A–N workbench |
+| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | Measurement harness expanded: multi-size repeats, median, tracemalloc and process peak-RSS metadata; raw full-run artifacts and cross-domain scaling still pending |
 | 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Partial: reports capture several fields; clean-room rerun and immutable archive pending |
 
 A stage may be reported as passed only when every applicable acceptance criterion is satisfied and evidence is attached to the exact commit. If not applicable, document why; never silently mark it passed.
@@ -172,7 +172,7 @@ Acceptance criteria:
 - Limitations and dataset representativeness are reported.
 - Domains without qualifying evidence remain **not independently biologically validated**.
 
-Current status: a real public PDB-derived truth-set is now exercised for two protein sequences and their molecular-mass descriptors. This is a narrow Stage 5 demonstration, not domain-wide validation. External truth-set validation remains pending for the other A–N domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
+Current status: the protein-sequence truth-set sub-scope is demonstrated by two real public PDB-derived sequences with exact sequence/hash checks and independent Biopython molecular-mass comparison. The broader Stage 5 gate for the full A–N workbench remains partial: external truth sets are still pending for other domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
 
 ## Stage 6 — Performance, memory, scalability and resource safety
 
@@ -195,7 +195,7 @@ Acceptance criteria:
 - Resource ceilings fail safely and predictably.
 - No product-wide speed/superiority claim is inferred from one algorithm or synthetic workload.
 
-Current evidence: smoke benchmarks cover many services; the sequence alignment script provides one task-specific comparator. Broad cross-domain scaling, process RSS and realistic public-data benchmarks remain partial/pending.
+Current evidence: smoke benchmarks cover many services; the sequence alignment script provides one task-specific comparator with warm-ups, repeated medians, Python-managed allocation peak and whole-process `ru_maxrss` metadata. The latter includes interpreter baseline and all benchmark cases, so it is not per-task RSS. Cross-domain scaling curves, isolated per-task process RSS, archived raw measurements and representative public-data workloads remain partial/pending.
 
 Current evidence locations: `services/*/benchmarks/`, `scripts/publication/benchmark_sequence_alignment.py`, `docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md`.
 
