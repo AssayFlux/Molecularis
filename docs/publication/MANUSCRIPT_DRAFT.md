@@ -1,16 +1,17 @@
 # Molecularis: A Modular Foundation for Reproducible Scientific Computing
 
 **Author:** Md Safarujjaman  
-**Affiliation:** Independent Researcher, AssayFlux, India (provisional; confirm journal policy)  
+**ORCID:** https://orcid.org/0009-0003-0132-332X  
+**Affiliation:** Independent Researcher (confirm final affiliation and journal wording before submission)  
 **Software:** https://github.com/AssayFlux/Molecularis  
-**Tested evidence snapshot:** publication branch commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (2026-12-03); no immutable release tag or DOI yet  
+**Last recorded all-extras CI evidence:** run [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985), commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` (historical evidence snapshot; not the current `Publication/Software/001` branch head). The current branch requires a fresh CI run after its workflow branch-filter correction. No immutable release tag or DOI exists.  
 **Manuscript status:** Working draft; not ready for submission
 
 ## Abstract
 
 Scientific computing frequently relies on heterogeneous domain-specific tools, each with its own data representations, execution interfaces and records of computational history. Molecularis is a Python-first scientific-computing workbench designed to address this software-integration problem through modular molecular and life-science services connected by a shared execution and artifact foundation.
 
-The architecture organizes fourteen scientific service areas (A–N) around shared platform components, including typed contracts, capability registration, Rulebook-governed execution and provenance-bearing artifacts. The implementation is distributed as a public Python repository under the Apache License, Version 2.0. In clean-checkout GitHub Actions runs on 2026-12-03, the publication branch passed 1,030 all-extras repository tests with zero skips and 162 focused A–N plus analytic/reference checks; measured package coverage was 83.34%. Three synthetic demonstrations exercised Sequence, first-order Kinetics and two cross-domain artifact handoffs. Seven additional independent reference runners passed for the specific genetic-code, structure, phylogeny, kinetics-fitting, NB2 omics, PK/PD and molecular-graph checks described below. A repeated synthetic scaling profile covered all fourteen services at three input sizes.
+The architecture organizes fourteen scientific service areas (A–N) around shared platform components, including typed contracts, capability registration, Rulebook-governed execution and provenance-bearing artifacts. The implementation is distributed as a public Python repository under the Apache License, Version 2.0. In the last recorded clean-checkout publication-preparation run (GitHub Actions run 47101546985 at commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`), 1,030 all-extras repository tests passed with zero skips and 162 focused A–N plus analytic/reference checks passed; measured package coverage was 83.34%. This run is historical evidence and does not certify the current `Publication/Software/001` branch head. Three synthetic demonstrations exercised Sequence, first-order Kinetics and two cross-domain artifact handoffs. Seven additional independent reference runners passed for the specific genetic-code, structure, phylogeny, kinetics-fitting, NB2 omics, PK/PD and molecular-graph checks described below. A repeated synthetic scaling profile covered all fourteen services at three input sizes.
 
 The evaluation is engineering evidence, not general scientific validation. Biological truth-set evidence is restricted to two public PDB protein sequences and their length/molecular-mass sub-scope. In the tested global-alignment microbenchmark, Molecularis remained approximately 57–87 times slower than Biopython. The contribution is therefore the software architecture and its demonstrated computational contracts, not a claim of validated autonomous scientific discovery, clinical utility or performance superiority. The exact tested commit and evidence bundle are recorded in the repository; an immutable release tag and DOI archive remain pending.
 
@@ -108,9 +109,9 @@ Evidence file SHA-256: `602b0982adfd1bb3e6dd0f178f5e8cd7bc5f7ea7765f3522f742118e
 
 ### 6.1 Engineering integration and reproducibility
 
-The publication branch was evaluated from a clean GitHub Actions checkout at commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)). The full all-extras repository suite reported 1,030 passed, zero skipped; the focused evaluation reported 145 A–N service checks plus 17 analytic/reference checks (162 total), all passed. Package line coverage was 83.34%; coverage is descriptive and is not treated as a scientific-quality score. All six CI jobs passed.
+The last recorded publication-preparation all-extras run was [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) at commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`. It reported 1,030 full-suite tests passed, zero skipped; 162 focused A–N plus analytic/reference checks passed; package line coverage was 83.34%; and all six CI jobs passed. This tested commit is not the current `Publication/Software/001` branch head, so a fresh run is required before attributing these metrics to that branch's current state.
 
-For comparison, the independently maintained CORE branch passed 1,033 full-suite tests with zero skips, the same 162 focused checks and 83.35% coverage in run [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027). Branches were not merged.
+For comparison, CORE's latest recorded all-extras run [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) at commit `40342a3e58444b168650945cfba3b46d75b0c1d4` passed 1,033 full-suite tests with zero skips, the same 162 focused checks and 83.35% coverage. The current CORE head has since received citation and workflow metadata commits and also requires a fresh run. Branches remain separate and were not merged.
 
 ### 6.2 Independent algorithmic references
 
@@ -137,7 +138,7 @@ For global DNA pairwise alignment, the measured Molecularis/Biopython median-run
 
 ### 6.5 Evidence package
 
-The successful CI run uploaded test reports, coverage, demonstration JSON, seven independent-reference reports, raw benchmark JSON/SVG, environment freeze, run metadata and SHA-256 checksums; a separate SBOM artifact was also retained. GitHub Actions artifact retention is temporary (through 2027-03-03). The evidence report is `docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`.
+The historical successful publication CI run uploaded test reports, coverage, demonstration JSON, seven independent-reference reports, raw benchmark JSON/SVG, environment freeze, run metadata and SHA-256 checksums; a separate SBOM artifact was also retained. GitHub Actions artifact retention is temporary (through 2027-03-03). The evidence report is `docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`.
 
 ## 7. Limitations and responsible-use boundaries
 
@@ -151,7 +152,7 @@ Accordingly, Molecularis should not be described as a production clinical platfo
 
 ## 8. Availability
 
-Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The tested publication evidence snapshot is commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`. This commit is not yet a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
+Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The last recorded all-extras publication evidence snapshot is commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head and is not a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
 ## 9. Conclusion
 
