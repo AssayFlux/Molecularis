@@ -11,8 +11,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Latest all-extras CI passed: publication branch [47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036), CORE [47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039); both 6/6 jobs, zero skipped in strict all-extras suite.
-- [x] Independent clean-runner reproduction passed on Ubuntu 24.04 / Python 3.12.16: [run 47114147044](https://github.com/AssayFlux/Molecularis/actions/runs/47114147044), 1,032 tests, 15 focused suites, seven reference reports and three demos.
+- [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
+- [x] Independent clean-runner reproduction completed successfully on Ubuntu 24.04 / Python 3.12: [run 47115718768](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768), at the publication candidate commit. A post-documentation rerun is required and is pending.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -26,7 +26,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## C. Improve repository metadata
 
-- [ ] Complete third-party license and data/model rights review. The current SPDX SBOM lists 1,310/1,311 packages but records `NOASSERTION` for all package license fields; this does not establish compatibility.
+- [ ] Complete third-party license and data/model rights review. The checked-in source SPDX SBOM has 29 entries: 28 `NOASSERTION` and one Biopython-specific `LicenseRef`; this does not establish compatibility. The current environment SBOM is a temporary CI artifact and still requires a package-by-package review.
 - [ ] Review all bundled data, model weights, examples and external adapters.
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
 - [ ] Add contribution instructions and a changelog.
@@ -36,11 +36,11 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## D. Manuscript
 
-- [ ] Final citation audit. Workflow/provenance, Needleman–Wunsch, PDB entries 1CRN/1UBQ, Kabsch, neighbor-joining, NB2 count modelling, Michaelis–Menten, Biopython, SciPy, Biotite and RDKit citations are now included; cross-check implementation variants and any additional methods against the final manuscript.
+- [ ] Final citation audit. The draft has initial related-work references, but its own note states that primary citations for each algorithm, reference implementation and dataset still need to be added and verified against implementation versions.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
 - [ ] Check all figures, tables, references and claims against the tagged release.
-- [ ] Include P0/P4/P5 limitations and responsible-use boundaries.
+- [x] Include P0/P5 limitations and responsible-use boundaries in the working draft; re-check the exact release candidate before submission.
 - [ ] Check target journal's current scope, review process, author eligibility, fees and preprint policy.
 
 ## E. Preprint and journal route
@@ -58,4 +58,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, third-party license review, final citation audit and journal-specific eligibility checks remain pending. The independent second-environment rerun is complete. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, third-party license review, final citation audit and journal-specific eligibility checks remain pending. The independent second-environment rerun passed for the prior publication candidate; the latest documentation commits require a fresh CI and independent-runner pass. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
