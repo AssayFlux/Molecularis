@@ -37,6 +37,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## D. Manuscript
 
+- [x] Confirm author affiliation: Independent Researcher (author-approved on 2026-12-03).
+
 - [ ] Final citation-to-code audit. References [7–18] now add primary algorithm, software and PDB-record sources; exact implementation-to-reference mapping, dependency versions and NB2/Michaelis–Menten formulation checks still require final verification.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
