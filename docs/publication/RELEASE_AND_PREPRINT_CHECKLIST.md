@@ -11,8 +11,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Latest all-extras CI passed: publication branch [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342), CORE [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585); both 6/6 jobs, zero skipped in strict all-extras suite.
-- [x] Independent clean-runner reproduction passed on Ubuntu 24.04 / Python 3.12.16: [run 47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226), 1,032 tests, 15 focused suites, seven reference reports and three demos.
+- [x] Latest all-extras CI passed: publication branch [47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036), CORE [47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039); both 6/6 jobs, zero skipped in strict all-extras suite.
+- [x] Independent clean-runner reproduction passed on Ubuntu 24.04 / Python 3.12.16: [run 47114147044](https://github.com/AssayFlux/Molecularis/actions/runs/47114147044), 1,032 tests, 15 focused suites, seven reference reports and three demos.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
