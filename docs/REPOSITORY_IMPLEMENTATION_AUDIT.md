@@ -1,8 +1,8 @@
 # Molecularis repository implementation audit
 
 **Audit date:** 2026-12-03  
-**CORE source snapshot:** `0c2ed29849c8c78efafc76742e7affdc6c52ebec`  
-**Publication source snapshot:** `1aab0b10e85158882843676510b045fe121b2e3b`  
+**CORE documentation-updated snapshot:** `c2d208c495d2c9de58dbcdd86645761dc6a44f86` (code baseline unchanged from the previously audited `0c2ed29849c8c78efafc76742e7affdc6c52ebec`)  
+**Publication documentation-updated snapshot:** `5f0f950b956747659da380452483969469edc572` (Kinetics script added at `1aab0b10e85158882843676510b045fe121b2e3b`)  
 **Method:** recursive Git tree inventories and review of repository/service status documents, service acceptance records, selected source modules, tests, schemas, benchmarks and CI workflow configuration. This is an engineering repository audit, not a line-by-line formal code review, security certification or scientific peer review.
 
 ## Executive result
@@ -16,8 +16,8 @@ The implementation footprint is broad, but a service directory, capability decla
 | Inventory | CORE snapshot | Publication snapshot |
 |---|---:|---:|
 | Commit | `0c2ed29849c8c78efafc76742e7affdc6c52ebec` | `dbe7ad21768224993bc96c345d795ab4c16d4424` |
-| Tracked blobs | 515 | 525 |
-| Recursive tree entries including directories | 586 | 598 |
+| Tracked blobs | 523 | 527 |
+| Recursive tree entries including directories | 595 | 600 |
 | Python test files matching `tests/test_*.py` | 101 | 101 |
 | Python modules under `python/molecularis/` | 96 | 96 |
 | Domain service areas A–N | 14 | 14 |
@@ -25,14 +25,14 @@ The implementation footprint is broad, but a service directory, capability decla
 | Service acceptance records | 15 | 15 |
 | Domain benchmark programs | 14 | 14 |
 | GitHub Actions workflows | 2 | 2 |
-| Publication-specific docs | 0 | 7 |
+| Publication-specific docs | 7 | 7 |
 | Publication standalone scripts | 0 | 2 (Sequence and Kinetics) |
 
-The publication branch contains ten additional tracked blobs relative to the CORE snapshot: six original publication documents, a publication README, a changelog, contributing guide, and the Sequence and Kinetics demonstration scripts. No tracked paths were removed in that comparison.
+The publication branch contains four additional tracked blobs relative to the documentation-updated CORE snapshot: `CHANGELOG.md`, `CONTRIBUTING.md`, and the Sequence and Kinetics standalone demonstration scripts. Both branches now contain the seven publication documents. No tracked paths were removed in that comparison.
 
 ## CI and branch policy
 
-- The CORE snapshot had a successful push-triggered CI run on the exact audited commit: [run #47047224059](https://github.com/AssayFlux/Molecularis/actions/runs/47047224059).
+- The original CORE code baseline had a successful push-triggered CI run on exact commit `0c2ed29849c8c78efafc76742e7affdc6c52ebec`: [run #47047224059](https://github.com/AssayFlux/Molecularis/actions/runs/47047224059). After documentation-only updates, CI on CORE head `c2d208c495d2c9de58dbcdd86645761dc6a44f86` was still in progress at audit time: [run #47048990850](https://github.com/AssayFlux/Molecularis/actions/runs/47048990850).
 - No push-triggered CI run was found for the publication snapshot.
 - The checked-in CI workflow triggers on pushes to `CORE` and pull requests targeting `CORE`; it does not automatically run on pushes to `publication/software-paper-prep`. A pull request into CORE or a manual workflow dispatch is needed to obtain CI evidence for publication changes.
 - The Sequence demo was run by the repository owner in Termux on 2026-12-03 and returned `status: passed`; its JSON output SHA-256 was `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba`, and scientific-result SHA-256 was `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. This is user-provided run evidence; this audit did not independently reproduce the Termux execution.
