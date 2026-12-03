@@ -24,7 +24,7 @@ Each run recorded a clean tracked source tree before evidence generation and gen
 | publication/software-paper-prep | all-optional evidence | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 2027-03-03 |
 | publication/software-paper-prep | Python environment SBOM | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` | 2027-03-03 |
 
-The SHA-256 values above are GitHub's artifact ZIP digests. The internal `SHA256SUMS` manifest separately covers generated evidence files. Artifact existence and ZIP digests were verified through the GitHub Actions artifact metadata. The archive contents have not been independently downloaded and re-hashed in this session.
+The SHA-256 values above are GitHub's artifact ZIP digests. The four ZIPs were downloaded and checked locally: all ZIP CRC checks passed, and each calculated SHA-256 exactly matched the digest reported by GitHub. Both all-optional evidence archives passed all 19 entries in their internal `SHA256SUMS` manifests (zero missing files and zero mismatches); each contains 7/7 independent reference reports with `overall_pass: true`, and the 14-domain benchmark JSON reports 14 domains with zero failures. Both separate SBOM archives parsed as SPDX-2.3 and contained 1,310 package records. The evidence metadata explicitly sets `scientific_validation: false`; these are engineering/reproducibility artifacts, not general scientific or biological validation.
 
 ## Acceptance matrix
 
