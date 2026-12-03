@@ -11,7 +11,7 @@ This document records the current branch-head successful CI evidence after citat
 
 Both runs completed all six jobs successfully. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks. The workflow logs retain four warning notices per full-suite run; they are not failures.
 
-The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters now target both active branches, and both current heads passed CI. The historical publication evidence commit is an ancestor of the active `Publication/Software/001` branch (10 commits ahead, 0 behind). CORE is 9 commits ahead of its historical tested commit. These post-test commits still require CI; no merge has been performed.
+The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters target both active branches. Latest fully audited runs: CORE #894 at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` (1,033 tests, zero skips, 83.35% coverage, 6/6 jobs); Publication/Software/001 #895 at `bd14e784fc31600ad01ed1f91a57bd48ef0074cf` (1,030 tests, zero skips, 83.34% coverage, 6/6 jobs). A subsequent publication evaluation-runner correction and tests are under CI verification. No merge has been performed.
 
 ## Stage 3 — A–N integration and workflows
 
@@ -60,16 +60,16 @@ The current branch-head runs recorded clean GitHub checkouts, tracked-source-tre
 
 | Active branch | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
 |---|---:|---|---:|---|
-| CORE | 15721200616 | `26decd9c7b8f9a783c0b3de7edb6debd829dc41b304396c516ca89db88d8bef5` | 15720730669 | `c654ccf0f61dda2c65fd0aa09d912db20f4655d459c6dadc694a25c1f4ff5df7` |
-| Publication/Software/001 | 15718852360 | `210597df63122bcb9c8f0a969e94c4c202c150e91f841a48625672a32d58191f` | 15721090464 | `5b78e8095b6495f7e0e7db448914caa65104d2128664e622c66e3834cc6d985f` |
+| CORE | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` |
+| Publication/Software/001 | 15720894552 | `87dd34739ce173a69738519e157e7a684b44275421c8cc3732033d0817dd6fbc` | 15721083876 | `a916bf7e1d2ee03e69e0ab729c35b5e2a1556bb2992ef910d0cb3bd808f4caa2` |
 
-The four current ZIPs were downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and each 14-domain benchmark reported 42 workload points and zero failures. Both SBOM archives parsed as SPDX-2.3 (1,311 packages on CORE; 1,310 on Publication/Software/001). The run metadata sets `scientific_validation: false`.
+The latest evidence ZIPs from runs #894/#895 were downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and each 14-domain benchmark reported zero failures across 14 domains. Both SBOM archives parse as SPDX-2.3 (1,311 packages on CORE; 1,310 on Publication/Software/001); all package license fields are `NOASSERTION`, so this is not a license-compatibility audit. The run metadata sets `scientific_validation: false`.
 
 All listed Actions artifacts expire 2027-03-03. Their retention is temporary; they are not a persistent DOI archive.
 
 ### Outstanding release-freeze acceptance items
 
-1. Current-head CI: PASS on both `CORE` and `Publication/Software/001` (runs 47106095385 and 47106107763).
+1. Latest fully audited CI: PASS on both `CORE` and `Publication/Software/001` (runs #894 and #895). A later evaluation-runner correction is under verification.
 2. Approved release-candidate commit and version number.
 3. Immutable version tag and GitHub release.
 4. Persistent archive / DOI and verification of every archived file against the internal SHA-256 manifest.
