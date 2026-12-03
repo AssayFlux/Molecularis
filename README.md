@@ -610,8 +610,8 @@ Median runtimes (milliseconds):
 
 **Performance conclusion:** the rolling-row / compact-bytearray traceback implementation reduces storage, but Molecularis remains substantially slower than Biopython for this task. It is not performance-competitive on the tested alignment workload. This is one synthetic microbenchmark, not a product-wide comparison or scientific-validity test.
 
-- [CORE latest all-extras CI run #47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
-- [Publication latest all-extras CI run #47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
+- [CORE latest all-extras CI run #47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
+- [Publication latest all-extras CI run #47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
 
 ## A–N synthetic scaling profile
@@ -629,4 +629,4 @@ Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](do
 | CORE | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
 | publication/software-paper-prep | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
 
-The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. These are engineering results, not evidence that every scientific function is biologically validated. The immutable release tag and persistent DOI/archive remain pending.
+The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. These are engineering results, not evidence that every scientific function is biologically validated. Stage 7 remains partial: the immutable release tag and persistent DOI/archive are not yet created; post-tag verification and a separate second-environment rerun are pending.
