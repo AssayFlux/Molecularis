@@ -1,35 +1,48 @@
 # Molecularis publication package
 
-This directory contains the working software-paper scope, manuscript, contribution/evidence matrix, reproducible demonstration protocol, standalone-demo implementation plan and release/preprint checklist.
+This directory contains the working software-paper scope, contribution/evidence matrix, reproducible demonstrations, seven-stage verification strategy, manuscript draft and release/preprint checklist.
 
-**Current status:** preparation only; not submitted, peer-reviewed or released as an immutable software archive.
+**Publication status:** preparation only. The manuscript has not been submitted, peer-reviewed or published. No immutable software release or DOI archive exists.
 
-Start here:
-1. [Seven-stage test strategy](SEVEN_STAGE_TEST_STRATEGY.md) and [machine-readable gate matrix](seven-stage-test-strategy.json) — verification stages, acceptance criteria, evidence retention and claim boundaries.
-1. [Publication test protocol](PUBLICATION_TEST_PROTOCOL.md) and [scientific validation matrix](SCIENTIFIC_VALIDATION_MATRIX.md) — reproducible commands and domain-level evidence status.
-1. [Repository implementation audit](../REPOSITORY_IMPLEMENTATION_AUDIT.md) — exact branch snapshot and implementation/validation boundaries.
-1. [Paper scope](PAPER_SCOPE.md) — defensible first-paper claims and exclusions.
-1. [Contribution matrix](CONTRIBUTION_MATRIX.md) — evidence required for each claim.
-1. [Demonstration protocol](DEMONSTRATION_PROTOCOL.md) — synthetic Sequence and Kinetics examples.
-1. [Standalone demo plan](STANDALONE_DEMO_SCRIPT_PLAN.md) — script behaviour and acceptance requirements.
-1. [Manuscript draft](MANUSCRIPT_DRAFT.md) — working text; Results remain pending measured evidence.
-1. [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) — release, archive and submission gates.
+## Author and citation metadata
 
-Do not treat plans, service directories, CI success or synthetic mathematical examples as independent scientific validation.
+- Author: Md Safarujjaman
+- ORCID: https://orcid.org/0009-0003-0132-332X
+- Repository citation metadata: [CITATION.cff](../../CITATION.cff)
+- Software project: AssayFlux / Molecularis
 
+## Current branch and CI status
 
-## Latest verified branch-head CI
+The active branches currently listed in GitHub are `CORE` and `Publication/Software/001`. The former documentation name `publication/software-paper-prep` is not the active branch name. The CI workflow branch filters have been corrected on both branches to target `CORE` and `Publication/Software/001`.
 
-Latest verified branch-head CI: [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288) on tested commit `6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe`; the all-extras full repository suite reported 1,033 passed, 0 skipped, the focused A–N plus analytic reference gate reported 162 passed / 0 skipped, and package coverage was 83.35%. All 6 CI jobs passed. This is engineering evidence only; the runner explicitly records `scientific_validation: false`. The run is tied to the listed commit; rerun CI after any subsequent commit before treating that newer head as verified.
+The latest recorded successful all-extras runs are historical snapshots:
 
+- [CORE run 47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106), commit `40342a3e58444b168650945cfba3b46d75b0c1d4`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
+- [Publication-preparation run 47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985), commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
 
-## Latest Stage 3–7 verification (2026-12-03)
+**Important:** neither historical run certifies the current branch heads after the later citation/workflow/documentation commits. The current branch-head reruns are still required. A comparison between the historical publication evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` and the then-current `Publication/Software/001` head `6be72c8ac760a35f1203a9369268b3122a50e362` reported divergent histories (130 commits ahead and 153 behind). No merge has been performed or should be inferred.
 
-- **[CORE CI run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288):** 1,033 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; all six jobs successful.
-- **[Publication CI run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146):** 1,030 all-extras tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; all six jobs successful.
-- Both runs include clean-checkout demonstrations, two cross-domain artifact handoffs, seven independent reference runners and a repeated 14-domain synthetic scaling profile (three sizes and three timed repetitions per domain).
-- The all-optional evidence artifacts contain raw JSON, demos, reference reports, benchmark SVG/JSON, environment freeze, run metadata and SHA-256 manifest. GitHub retains them until 2027-03-03.
-- Stage 5 is limited to two PDB protein SEQRES records; the other A–N domains are not claimed as biologically validated. Stage 6 does not support a speed-superiority claim.
-- Stage 7 reproducibility evidence is recorded for these commits, but Stage 7 remains partial: no immutable tag/release or DOI archive exists, post-tag verification is pending, and a separate second-environment rerun is not evidenced. Actions artifacts expire 2027-03-03.
+## Scientific claim boundaries
 
-Detailed scope and evidence map: [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
+- Stage 3: A–N engineering integration, clean-checkout demos and typed artifact handoffs are tested within the recorded evidence scope.
+- Stage 4: 17 analytic/reference checks and seven independent runners support only their declared algorithms, fixtures, semantics and tolerances.
+- Stage 5: biological truth-set evidence is limited to two PDB SEQRES protein records (1CRN chain A, 46 aa; 1UBQ chain A, 76 aa) and sequence/length/mass checks.
+- Stage 6: bounded synthetic scaling measurements exist; sequence alignment is substantially slower than Biopython in the tested workloads. No performance-superiority claim is supported.
+- Stage 7: **PARTIAL**. Immutable tag/release, persistent archive/DOI, archive verification, independent second-environment rerun and post-tag CI remain outstanding.
+
+The CI evidence metadata explicitly sets `scientific_validation: false`. Engineering success is not general biological validation, clinical validation, security certification or journal acceptance.
+
+## Key documents
+
+1. [Deep repository and publication audit](DEEP_AUDIT_2026-12-03.md)
+2. [Seven-stage verification strategy](SEVEN_STAGE_TEST_STRATEGY.md)
+3. [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md)
+4. [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md)
+5. [Scientific validation matrix](SCIENTIFIC_VALIDATION_MATRIX.md)
+6. [Contribution-to-evidence matrix](CONTRIBUTION_MATRIX.md)
+7. [Manuscript working draft](MANUSCRIPT_DRAFT.md)
+8. [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md)
+
+## Release gate
+
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; related-work references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete.
