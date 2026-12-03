@@ -1,3 +1,7 @@
+# Historical evaluation note
+
+This report preserves an earlier evaluation snapshot. For current branch identity, latest historical all-extras CI results, and release status, see [Deep Audit](DEEP_AUDIT_2026-12-03.md) and [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
+
 # Engineering evaluation evidence — 2026-12-03
 
 ## Latest verified source/test commit CI (2026-12-03)
@@ -6,19 +10,19 @@ This section records the latest measured source/test commits before the subseque
 
 | Branch | Tested commit | CI run | Full all-extras suite | Focused A–N + analytic references | Coverage | Jobs |
 |---|---|---|---:|---:|---:|---:|
-| `CORE` | `6bd6d1393da91b918cbd66c0bc0b3a5c391f2ffe` | [47083448032](https://github.com/AssayFlux/Molecularis/actions/runs/47083448032) | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
+| `publication/software-paper-prep` | `82320e31681d47d8a8f2f05ff6d310125e18c925` | [47083456503](https://github.com/AssayFlux/Molecularis/actions/runs/47083456503) | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
 
 The successful run includes clean Python 3.11 setup, all declared scientific adapters, dependency vulnerability audit, SPDX SBOM generation, registry/schema checks, Ruff, compilation, service benchmark smoke checks, focused reference evaluation, full repository evaluation with strict no-skip policy, coverage and the repeated sequence-alignment comparison. All six CI jobs completed successfully.
 
-- All-optional evidence artifact ID: `15705959892` (retained until 2027-03-03)
-- Environment SBOM artifact ID: `15708031085` (retained until 2027-03-03)
+- All-optional evidence artifact ID: `15707432511` (retained until 2027-03-03)
+- Environment SBOM artifact ID: `15707582045` (retained until 2027-03-03)
 
 These are engineering results for the listed source/test commit and Linux/Python 3.11 environment. They do not establish general biological validity, clinical utility, or product-wide performance. The later documentation-only commits must pass their own CI before those newer heads are called verified.
 
 ## User-reported Termux run
 
-**Branch:** `publication/software-paper-prep`  
-**Evaluated commit:** `eaa695aee892af1419c19266d6b3dc09bddb7079`  
+**Branch at time of this historical evaluation:** `publication/software-paper-prep` (now named `Publication/Software/001`)  
+**Evaluated commit:** `eaa695aee892af1419c19266d6b3dc09bddb7079` (historical; superseded by the later evidence summarized in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`)  
 **Evaluation type:** engineering tests only  
 **Scientific validation:** not performed
 
