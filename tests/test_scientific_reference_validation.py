@@ -11,6 +11,10 @@ import pytest
 
 from molecularis.chemistry import tanimoto
 from molecularis.kinetics import michaelis_menten
+from molecularis.genome_qc import summarize_contigs
+from molecularis.protein import protein_descriptors
+from molecularis.sequence import SequenceRecord
+from molecularis.simulation_service import analyze_energy_series
 from molecularis.omics import cpm, shannon_diversity
 from molecularis.phylo import jukes_cantor_distance, parse_newick, patristic_distance
 from molecularis.sequence import kmer_counts, needleman_wunsch, reverse_complement, transcribe
@@ -117,3 +121,32 @@ def test_cpm_is_invariant_to_positive_library_scale() -> None:
 def test_shannon_entropy_matches_uniform_distribution_reference() -> None:
     assert shannon_diversity([1.0, 1.0, 1.0, 1.0]) == pytest.approx(math.log(4.0))
     assert shannon_diversity([10.0, 10.0, 10.0, 10.0]) == pytest.approx(math.log(4.0))
+
+
+def test_protein_molecular_weight_matches_free_termini_residue_mass_reference() -> None:
+    # Alanine residue mass (71.0788 Da) plus one water molecule for free termini.
+    assert protein_descriptors("A")["molecular_weight_da"] == pytest.approx(89.09408)
+    assert protein_descriptors("AA")["molecular_weight_da"] == pytest.approx(160.17288)
+
+
+def test_genome_contig_qc_matches_hand_calculated_n50_and_gc() -> None:
+    records = [
+        SequenceRecord("contig-a", "AAAA"),
+        SequenceRecord("contig-b", "GGCC"),
+        SequenceRecord("contig-c", "NN"),
+    ]
+    result = summarize_contigs(records)
+    assert result["contig_count"] == 3
+    assert result["total_bases"] == 10
+    assert result["n50"] == 4
+    assert result["l50"] == 2
+    assert result["gc_fraction"] == pytest.approx(0.5)
+    assert result["ambiguous_bases"] == 2
+
+
+def test_simulation_energy_statistics_match_analytic_reference() -> None:
+    result = analyze_energy_series([1.0, 2.0, 3.0])
+    assert result["sample_count"] == 3
+    assert result["mean"] == pytest.approx(2.0)
+    assert result["population_stddev"] == pytest.approx(math.sqrt(2.0 / 3.0))
+    assert result["linear_slope_per_sample"] == pytest.approx(1.0)
