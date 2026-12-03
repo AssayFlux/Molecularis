@@ -26,11 +26,11 @@ The six successful jobs on each branch comprise the Python engine, optional sequ
 | `molecularis-all-optional-evidence` | 15725942239 | `a953492d86d3d0a9216c9967658dc1a899b3ff616cd0fd05b1eb18d54f5740d4` | expires 2027-03-03 |
 | `molecularis-independent-reproducibility-python312` | 15726896817 | `e7ca98786c9b5393f4872b6b00fe49ad17d4624638ca2cf2337f7d630f96f264` | expires 2027-03-03 |
 
-These are temporary GitHub Actions artifacts, not a permanent archive. Their GitHub artifact digests are recorded above; the new run's ZIP contents and internal checksum manifests have not been independently downloaded and re-verified in this audit. Do not reuse historical run #922/#924 internal manifest results as if they belonged to #933/#925.
+These are temporary GitHub Actions artifacts, not a permanent archive. The three ZIPs were downloaded and verified in this audit. Each ZIP's SHA-256 matched the GitHub artifact digest. The all-optional evidence ZIP's 19/19 internal SHA-256 entries passed; the independent-runner ZIP's 14/14 entries passed. Both run-metadata files identify the exact publication commit `145900fb49d894b0bdea89630349546fb3e347e1`. These results belong to runs #933 and #24, not the historical #922/#924 runs.
 
 ## Licensing and rights review
 
-The checked-in source SBOM `sbom/source-dependencies.spdx.json` contains 29 package/toolchain entries: 28 declare `NOASSERTION`; Biopython has a custom `LicenseRef-Biopython-License-Agreement`. This is not a complete license compatibility determination. The runtime SBOM artifact is useful inventory evidence but does not itself establish compatibility.
+The checked-in source SBOM `sbom/source-dependencies.spdx.json` contains 29 package/toolchain entries: 28 declare `NOASSERTION`; Biopython has a custom `LicenseRef-Biopython-License-Agreement`. The downloaded run #933 runtime SBOM contains 1,310 installed Python distributions; all 1,310 have both `licenseDeclared` and `licenseConcluded` set to `NOASSERTION`. Its package metadata records a non-empty License/License-Expression hint for 1,268 entries, while 42 lack those hints; 28 entries expose an OSI license classifier. These are unverified package metadata hints, not a validated SPDX conclusion or compatibility review.
 
 Still requiring human/legal review:
 - identify exact licenses and notices for direct and transitive Python packages, native libraries, Android/Gradle/Kotlin components and toolchains used in distributed builds;
