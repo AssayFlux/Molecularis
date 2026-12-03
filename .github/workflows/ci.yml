@@ -112,6 +112,10 @@ jobs:
       - name: Run complete repository evaluation with strict no-skip policy
         run: |
           PYTHONPATH=python python scripts/publication/run_domain_evaluation.py --profile repository --require-no-skips --output artifacts/publication-evaluation/repository-tests-all-extras.json
+      - name: Measure Python package test coverage
+        run: |
+          mkdir -p artifacts/publication-evaluation
+          PYTHONPATH=python python -m pytest -q tests/ --cov=molecularis --cov-report=term-missing --cov-report=xml:artifacts/publication-evaluation/coverage.xml --cov-report=json:artifacts/publication-evaluation/coverage.json
       - name: Run comparative sequence alignment benchmark
         run: |
           PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
@@ -129,6 +133,8 @@ jobs:
           path: |
             artifacts/publication-evaluation/domain-evaluation-all-extras.json
             artifacts/publication-evaluation/repository-tests-all-extras.json
+            artifacts/publication-evaluation/coverage.xml
+            artifacts/publication-evaluation/coverage.json
             artifacts/publication-benchmarks/
           if-no-files-found: error
 
