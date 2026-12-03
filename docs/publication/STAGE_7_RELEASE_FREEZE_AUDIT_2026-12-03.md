@@ -10,8 +10,8 @@ See [deep repository and publication audit](DEEP_AUDIT_2026-12-03.md) for the br
 
 | Active branch | Tested head commit | Workflow run | Result |
 |---|---|---:|---|
-| CORE | `6a0a295fc524d077ece4eb86125e0852ac9cf22e` | [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) | 1,033 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
-| Publication/Software/001 | `a7dd40168f489d705ab54294d9bd570228791eeb` | [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342) | 1,032 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
+| CORE | `fa0862a2cf7d0597cc3ed271308a718df4092e73` | [47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039) | 1,035 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
+| Publication/Software/001 | `4d89e35f10a7490029e89c6d8c23dc1a8d622877` | [47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036) | 1,032 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
 
 The active branch names are `CORE` and `Publication/Software/001`; the old lowercase branch name is obsolete. The CI filters now target both active branches. Both current branch heads passed the strict all-extras evaluation and all six workflow jobs.
 
@@ -19,12 +19,12 @@ The active branch names are `CORE` and `Publication/Software/001`; the old lower
 
 | Branch | Artifact | ID | ZIP SHA-256 | Expiry |
 |---|---|---:|---|---|
-| CORE | all-optional evidence | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 2027-03-03 |
-| CORE | Python environment SBOM | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` | 2027-03-03 |
-| Publication/Software/001 | all-optional evidence | 15723911143 | `eaed6770363206138ada567ad94da5a71dc211720232637da828704f3e8903d9` | 2027-03-03 |
-| Publication/Software/001 | Python environment SBOM | 15721912706 | `a8f7ce4e27d9fc6e893046bde69d7ce30954b746057d2b146d7916b9da95b5ae` | 2027-03-03 |
+| CORE | all-optional evidence | 15725770355 | `72fc0b884f3b34d7b7f624ebf1a790f053ba13d4c4c73e09d00bb79c638f453c` | 2027-03-03 |
+| CORE | Python environment SBOM | 15724655905 | `a35e6b3ebbe2d1f06c84c40eecd3afdb79afaeb55e50296066ae2cca0dd0d1df` | 2027-03-03 |
+| Publication/Software/001 | all-optional evidence | 15724203141 | `ce53bae7959045cc614b9e3d78a1640f96da55f97aeb6306fc71829dc302a574` | 2027-03-03 |
+| Publication/Software/001 | Python environment SBOM | 15724660566 | `1198f483cb3b13877685ff0340bbedacd413f5ee999d5279c523b138b8767192` | 2027-03-03 |
 
-The latest publication evidence ZIP from run #908 was downloaded and checked: its calculated SHA-256 matched GitHub metadata, all 19 internal `SHA256SUMS` entries passed, seven of seven reference reports passed, and the 14-domain benchmark had zero failures. The separate Python 3.12 run #2 passed its 14-entry checksum manifest. The SBOM parses as SPDX-2.3 (1,310 packages), but every package license field is `NOASSERTION`; license compatibility is therefore not cleared. Evidence metadata sets `scientific_validation: false`. Artifacts expire 2027-03-03 and are not permanent archives.
+The latest CORE (#924) and Publication (#922) evidence ZIPs were downloaded and checked: GitHub ZIP digests matched, both 19-entry internal manifests passed, seven reference reports passed in each, and both 14-domain benchmarks had zero failures. The independent Python 3.12 run #16 passed its separate 14-entry checksum manifest. SBOMs parse as SPDX-2.3 (1,311 CORE packages; 1,310 Publication packages), but all package license fields are `NOASSERTION`; license compatibility is not cleared. Evidence metadata sets `scientific_validation: false`. Artifacts expire 2027-03-03 and are not permanent archives.
 
 ## Acceptance matrix
 
