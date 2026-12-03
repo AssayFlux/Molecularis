@@ -100,7 +100,8 @@ jobs:
           from rdkit import Chem
           print("Biopython", Bio.__version__)
           print("Biotite", biotite.__version__)
-          print("Parasail", parasail.__version__)
+          from importlib.metadata import version
+          print("Parasail", version("parasail"))
           print("pysam", pysam.__version__)
           print("PyTorch", torch.__version__)
           print("RDKit", Chem.rdBase.rdkitVersion)
