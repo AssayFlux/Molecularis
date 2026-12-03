@@ -1,5 +1,20 @@
 # Engineering evaluation evidence — 2026-12-03
 
+## Latest verified branch-head CI (2026-12-03)
+
+This section supersedes the older CI commit/run references below for the current branch-head engineering gate. The two branches were checked independently; no merge was performed.
+
+| Branch | Tested commit | CI run | Full all-extras suite | Focused A–N + analytic references | Coverage | Jobs |
+|---|---|---|---:|---:|---:|---:|
+| `publication/software-paper-prep` | `82320e31681d47d8a8f2f05ff6d310125e18c925` | [47083456503](https://github.com/AssayFlux/Molecularis/actions/runs/47083456503) | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
+
+The successful run includes clean Python 3.11 setup, all declared scientific adapters, dependency vulnerability audit, SPDX SBOM generation, registry/schema checks, Ruff, compilation, service benchmark smoke checks, focused reference evaluation, full repository evaluation with strict no-skip policy, coverage and the repeated sequence-alignment comparison. All six CI jobs completed successfully.
+
+- All-optional evidence artifact ID: `15707432511` (retained until 2027-03-03)
+- Environment SBOM artifact ID: `15707582045` (retained until 2027-03-03)
+
+These are engineering results for the listed commit and Linux/Python 3.11 environment. They do not establish general biological validity, clinical utility, or product-wide performance. Subsequent documentation-only commits must be checked by their own CI runs before being described as verified branch heads.
+
 ## User-reported Termux run
 
 **Branch:** `publication/software-paper-prep`  
@@ -62,17 +77,11 @@ not establish that every scientific model is biologically accurate.
 
 ## Remaining stage gates — do not mark as passed
 
-- **Stage 4:** 17 analytic/reference checks are executable and passed in CI.
-  Broader domain-specific parity and external reference datasets remain partial.
-- **Stage 5:** biological truth-set validation remains pending. No dataset may be
-  counted until source/version/license, fixture checksum, independently produced
-  expected outputs, metrics and exclusions are documented and tests compare them.
-- **Stage 6:** benchmark smoke and sequence-alignment comparison ran successfully.
-  Full scaling curves, representative workload suites and process peak-RSS
-  measurements remain partial.
-- **Stage 7:** CI reports, environment SBOMs and hashes are archived. A second
-  independent clean-room reproduction and immutable versioned release archive
-  remain pending.
+- **Stage 3:** A–N service suites and the strict all-extras full-suite gate pass. The publication branch also has owner-reported Termux sequence and kinetics demonstrations, but their raw JSON outputs are not in the repository evidence archive; CORE has not yet recorded the same two demonstrations on its branch head. Therefore the publication-grade end-to-end gate remains partial.
+- **Stage 4:** analytic checks and selected independent comparisons are executable and passed in CI, including pinned Biopython, RDKit and Biotite comparisons. The stage remains partial until every algorithmic claim in the manuscript is mapped to exact reference semantics, fixtures, parameters and tolerances.
+- **Stage 5:** a protein truth-set sub-scope is demonstrated on two pinned PDB SEQRES records (exact sequence/hash, sequence length and molecular mass against Biopython within 0.05 Da). The full A–N truth-set gate remains partial; other domains are not independently validated.
+- **Stage 6:** the sequence-alignment benchmark ran with repeated measurements at four input sizes. Molecularis remains approximately 56–80× slower than Biopython in this synthetic task. Cross-domain scaling, isolated per-task RSS and broader representative workloads remain incomplete; do not claim performance-competitive status.
+- **Stage 7:** current CI reports and environment SBOMs are archived as GitHub Actions artifacts. A second independent clean-room reproduction, clean-tree release proof, immutable versioned tag and persistent DOI/release evidence archive remain pending.
 
 ## Environment metadata still to attach for Termux
 
