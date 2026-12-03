@@ -287,6 +287,7 @@ class GalaxyClient:
         digest = hashlib.sha256()
         size = 0
         temp_name = None
+        target_created = False
         try:
             response = self._opener.open(request, timeout=self._timeout)
             with response:
@@ -305,15 +306,56 @@ class GalaxyClient:
                     os.fsync(stream.fileno())
             if size == 0:
                 raise RuntimeError("Galaxy returned an empty dataset")
-            os.link(temp_name, target)
-            os.unlink(temp_name)
-            temp_name = None
+
+            # Prefer atomic no-overwrite publication when hard links are supported.
+            link = getattr(os, "link", None)
+            if callable(link):
+                try:
+                    link(temp_name, target)
+                except FileExistsError:
+                    raise ValueError("download destination must not already exist") from None
+                except (NotImplementedError, OSError):
+                    # Some platforms (including some Android builds) lack hard-link support.
+                    pass
+                else:
+                    target_created = True
+                    os.unlink(temp_name)
+                    temp_name = None
+                    target_created = False
+
+            # Portable fallback: reserve the name exclusively, then copy the completed
+            # temporary file. This prevents overwrites, including a destination created
+            # after the initial check. The final path may be visible while this copy runs.
+            if temp_name is not None:
+                try:
+                    target_fd = os.open(
+                        target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
+                    )
+                except FileExistsError:
+                    raise ValueError("download destination must not already exist") from None
+                target_created = True
+                with os.fdopen(target_fd, "wb") as output, open(temp_name, "rb") as source:
+                    while True:
+                        chunk = source.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        output.write(chunk)
+                    output.flush()
+                    os.fsync(output.fileno())
+                os.unlink(temp_name)
+                temp_name = None
+                target_created = False
         except urllib.error.HTTPError as exc:
             detail = exc.read(4096).decode("utf-8", "replace")
             raise RuntimeError(f"Galaxy dataset download returned HTTP {exc.code}: {detail[:1000]}") from None
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             raise RuntimeError(f"Galaxy dataset download failed: {type(exc).__name__}") from None
         finally:
+            if target_created:
+                try:
+                    os.unlink(target)
+                except OSError:
+                    pass
             if temp_name is not None:
                 try:
                     os.unlink(temp_name)
