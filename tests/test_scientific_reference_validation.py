@@ -10,6 +10,7 @@ import math
 import pytest
 
 from molecularis.chemistry import tanimoto
+from molecularis.molecular_model import Molecule, MolecularAtom, MolecularBond
 from molecularis.kinetics import michaelis_menten
 from molecularis.genome_qc import summarize_contigs
 from molecularis.protein import protein_descriptors
@@ -150,3 +151,25 @@ def test_simulation_energy_statistics_match_analytic_reference() -> None:
     assert result["mean"] == pytest.approx(2.0)
     assert result["population_stddev"] == pytest.approx(math.sqrt(2.0 / 3.0))
     assert result["linear_slope_per_sample"] == pytest.approx(1.0)
+
+
+def test_molecular_graph_water_formula_and_connectivity_reference() -> None:
+    water = Molecule(
+        "water",
+        "Water",
+        atoms=(
+            MolecularAtom("O", "O"),
+            MolecularAtom("H1", "H"),
+            MolecularAtom("H2", "H"),
+        ),
+        bonds=(
+            MolecularBond("b1", "O", "H1"),
+            MolecularBond("b2", "O", "H2"),
+        ),
+    )
+    assert water.formula == "H2O"
+    assert water.atom_count == 3
+    assert water.bond_count == 2
+    assert water.net_formal_charge == 0
+    assert water.connected_components() == (("O", "H1", "H2"),)
+    assert water.degree("O") == 2
