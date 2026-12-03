@@ -25,8 +25,8 @@ This audit is based on the live GitHub repository state inspected on 2026-12-03.
 
 | Active branch | Tested head commit | Workflow run | Full all-extras tests | Focused A–N + references | Coverage | Jobs |
 |---|---|---:|---:|---:|---:|---:|
-| CORE | `6a0a295fc524d077ece4eb86125e0852ac9cf22e` | [47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) | 1,033 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
-| Publication/Software/001 | `a7dd40168f489d705ab54294d9bd570228791eeb` | [47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342) | 1,032 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
+| CORE | `fa0862a2cf7d0597cc3ed271308a718df4092e73` | [47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039) | 1,035 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
+| Publication/Software/001 | `4d89e35f10a7490029e89c6d8c23dc1a8d622877` | [47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036) | 1,032 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
 
 Both runs passed all six jobs, including strict no-skip full-suite evaluation, the model/sequence/genomics/chemistry profiles, seven independent reference runners, three demonstrations, sequence benchmark, 14-domain scaling and evidence upload. Four Biotite parser warnings were retained in each run; no test failed or skipped in the all-extras evaluation.
 
@@ -36,8 +36,8 @@ The run metadata records the exact branch and commit, Python 3.11.18/Linux envir
 
 | Branch | Evidence artifact ID | Evidence ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 | SBOM packages |
 |---|---:|---|---:|---|---:|
-| CORE | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` | 1,311 |
-| Publication/Software/001 | 15723911143 | `eaed6770363206138ada567ad94da5a71dc211720232637da828704f3e8903d9` | 15721912706 | `a8f7ce4e27d9fc6e893046bde69d7ce30954b746057d2b146d7916b9da95b5ae` | 1,310 |
+| CORE | 15725770355 | `72fc0b884f3b34d7b7f624ebf1a790f053ba13d4c4c73e09d00bb79c638f453c` | 15724655905 | `a35e6b3ebbe2d1f06c84c40eecd3afdb79afaeb55e50296066ae2cca0dd0d1df` | 1,311 |
+| Publication/Software/001 | 15724203141 | `ce53bae7959045cc614b9e3d78a1640f96da55f97aeb6306fc71829dc302a574` | 15724660566 | `1198f483cb3b13877685ff0340bbedacd413f5ee999d5279c523b138b8767192` | 1,310 |
 
 Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal manifest entries with zero mismatches. Each contained seven of seven passing independent-reference reports and a 14-domain benchmark with 42 workload points and zero failures. Both SBOMs parsed as SPDX-2.3. Actions artifacts expire 2027-03-03; they are not permanent archives.
 
@@ -51,12 +51,12 @@ Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal
 
 ## 5. Remaining release blockers
 
-1. **Latest fully audited CI:** PASS on CORE run #894 and Publication/Software/001 run #908, with 6/6 jobs passing on each.
+1. **Latest fully audited CI:** PASS on CORE run #924 and Publication/Software/001 run #922, with 6/6 jobs passing on each.
 2. **Release approval:** select and approve the version/tag and exact release-candidate commit after current-head CI passes. Do not guess a version or tag.
 3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions expose repository reads and source commits but not tag creation, release creation or workflow dispatch; these operations cannot be performed through the current connection.
 4. **Persistent archive and DOI:** no DOI archive has been created. Plugin discovery did not surface an available Zenodo/archive integration or upload action.
 5. **Archive integrity:** after depositing the source and evidence bundle, download it and verify all internal SHA-256 manifest entries; record the DOI and archive checksum.
-6. **Independent second environment:** PASS. Separate Ubuntu 24.04 / Python 3.12.16 clean-runner workflow [#2](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226) reproduced 1,032 tests, 15 focused suites, seven reference scripts and three demos; all 14 evidence checksums passed.
+6. **Independent second environment:** PASS. Separate Ubuntu 24.04 / Python 3.12.16 clean-runner workflow [#16](https://github.com/AssayFlux/Molecularis/actions/runs/47114147044) reproduced 1,032 tests, 15 focused suites, seven reference scripts and three demos; all 14 evidence checksums passed.
 7. **Post-tag verification:** run CI against the immutable tag and confirm the archived source matches the tag commit.
 8. **Manuscript completion:** primary method/data/software citations have been added. Final citation audit, affiliation confirmation, journal-specific formatting, figures/tables and claim-to-release checks remain.
 9. **Rights and submission review:** complete Apache-2.0 and third-party license/data/model review, then check the chosen journal/preprint server's current scope, author requirements, fees and prior-publication policy. The current SPDX SBOM records `NOASSERTION` for all 1,310/1,311 packages, so it is an inventory, not a license-compatibility clearance.
