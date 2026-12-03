@@ -7,5 +7,6 @@ authors:
   - family-names: "Safarujjaman"
     given-names: "Md"
     orcid: "https://orcid.org/0009-0003-0132-332X"
+    affiliation: "Independent Researcher"
 repository-code: "https://github.com/AssayFlux/Molecularis"
 license: "Apache-2.0"
