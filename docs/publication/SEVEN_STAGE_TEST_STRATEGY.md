@@ -20,9 +20,9 @@ Apply the same seven stages independently to `CORE` and `publication/software-pa
 | 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | **Implemented for the declared paper claim scope** — 17 analytic checks and seven independent reference runners pass; unsupported claims remain excluded |
 | 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | **Implemented for the declared paper claim scope only** — two PDB protein SEQRES records pass; all other A–N domains remain explicitly not biologically validated |
 | 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | **Implemented for bounded synthetic scaling** — 14 domains × 3 sizes × 3 timed runs, dispersion, per-child peak RSS, raw JSON and SVG. Alignment remains ~57–74× (CORE) and ~57–87× (publication) slower than Biopython |
-| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Reproducibility package passes for the tested commits (clean checkout, freeze, SBOM, metadata, raw reports and SHA-256); immutable tag and DOI/persistent archive remain pending |
+| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Reproducibility evidence is recorded for exact CI commits; **release freeze remains partial** until immutable tag, persistent archive/DOI, post-tag verification and independent second-environment evidence are complete |
 
-A stage may be reported as passed only when every applicable acceptance criterion is satisfied and evidence is attached to the exact commit. If not applicable, document why; never silently mark it passed.
+A stage may be reported as passed only when every applicable acceptance criterion is satisfied and evidence is attached to the exact commit. Stage 4 and Stage 6 are passed only within their explicitly bounded scopes; Stage 5 is passed only for its two-record protein sub-scope; Stage 7 remains partial. If not applicable, document why; never silently mark it passed.
 
 ---
 
@@ -118,7 +118,7 @@ Required checks:
 
 Existing analytic suite: `tests/test_scientific_reference_validation.py` contains deterministic analytic/invariant checks for molecular graph connectivity/formula, sequence transformations and alignment, protein residue mass, contig N50/GC, structure rigid-transform RMSD, Tanimoto set similarity, Jukes–Cantor distance, Newick patristic distances, CPM normalization, Shannon entropy, simulation and kinetics calculations.
 
-These are analytic/invariant checks, **not 17 independent external biological datasets**. Selected independent implementation comparisons are additionally recorded in `docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md` (Biopython, RDKit and Biotite). The Stage 4 gate remains partial until each manuscript algorithmic claim is explicitly mapped to the matching reference semantics, fixture, tolerance and result.
+These are analytic/invariant checks, **not 17 independent external biological datasets**. Selected independent implementation comparisons are additionally recorded in `docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md` (Biopython, RDKit and Biotite). For the declared paper claim scope, the Stage 4 gate is passed: the claim-to-reference mapping, semantics, fixtures, tolerances and results are recorded. Broader future manuscript claims require additional references.
 
 Seven additional reference runners passed in the branch-head CI: `validation/genetic_code_biopython_reference.py`, `validation/structure_biopython_reference.py`, `validation/phylo_biopython_reference.py`, `validation/kinetics_scipy_reference.py`, `validation/omics_nb2_scipy_reference.py`, `validation/pkpd_scipy_reference.py`, and `validation/chemistry_reference.py`. The claim-to-reference scope is documented in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. Additional comparisons still needed for any future broader manuscript claims:
 - Kinetics: expand the existing SciPy reference check with step-refinement convergence and a documented error norm across representative systems.
@@ -195,7 +195,7 @@ Acceptance criteria:
 - Resource ceilings fail safely and predictably.
 - No product-wide speed/superiority claim is inferred from one algorithm or synthetic workload.
 
-Current evidence: smoke benchmarks cover many services; the sequence alignment script provides one task-specific comparator with warm-ups, repeated measurements, median/Q1/Q3/IQR/standard deviation, Python-managed allocation peak and whole-process `ru_maxrss` metadata. On the current synthetic workload Molecularis is approximately 56–80× slower than Biopython; the optimization is a storage improvement, not evidence of competitive runtime. The latter includes interpreter baseline and all benchmark cases, so it is not per-task RSS. Cross-domain scaling curves, isolated per-task process RSS, representative public-data workloads and broader raw benchmark archives remain pending. The current benchmark is not a product-wide performance claim.
+Current evidence: the branch-head CI runs execute `scripts/publication/benchmark_domain_suite.py` across all 14 A–N services, three deterministic synthetic workload sizes per service, one warm-up and three timed fresh-process repetitions per point. The runner records median, quartiles, IQR, standard deviation, min/max and per-child `ru_maxrss`, separately from Python `tracemalloc`, and emits raw JSON plus SVG. Both branch runs report 14 domains and zero benchmark failures. This passes the bounded synthetic engineering-scaling acceptance criterion; it does not establish biological performance, representative public-data performance or product-wide speed. The separate sequence-alignment comparator remains a negative result: Molecularis is substantially slower than Biopython.
 
 Current evidence locations: `services/*/benchmarks/`, `scripts/publication/benchmark_sequence_alignment.py`, `docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md`.
 
@@ -221,7 +221,7 @@ Acceptance criteria:
 - Exact release tag is tested after creation; do not cite a moving branch as released software.
 - SBOM, license review, dependency audit, changelog, citation metadata and release archive are complete.
 
-Current evidence locations: exact-head Actions run metadata, `requirements-freeze.txt`, `SHA256SUMS`, test reports, seven reference reports, demo outputs, benchmark JSON/SVG and SBOM artifacts; see `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. Immutable release tag, persistent DOI archive and post-tag verification remain pending.
+Current evidence locations: exact-head Actions run metadata, `requirements-freeze.txt`, `SHA256SUMS`, test reports, seven reference reports, demo outputs, benchmark JSON/SVG and SBOM artifacts; see `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. The latest verified runs are CORE `47094867288` at `cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3` and publication `47094888146` at `dc19ee124035751c0a5e59fa2fb7965b44912f9d`. Stage 7 remains **partial**: no immutable tag/release or DOI archive exists; post-tag verification and an independent second-environment rerun remain outstanding. GitHub Actions artifacts expire 2027-03-03 and are not a persistent archive.
 
 ## Canonical run commands
 
