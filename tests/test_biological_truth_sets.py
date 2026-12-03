@@ -15,10 +15,13 @@ FASTA = ROOT / "validation/fixtures/protein/pdb-seqres-reference.fasta"
 
 
 def test_pdb_seqres_protein_sequences_match_independent_biopython_mass():
-    Bio = pytest.importorskip("Bio")
+    pytest.importorskip("Bio")
     from Bio.SeqUtils.ProtParam import ProteinAnalysis
 
-    records = {record.identifier: record for record in parse_fasta(FASTA.read_text())}
+    records = {
+        record.identifier.split("|", 1)[0]: record
+        for record in parse_fasta(FASTA.read_text())
+    }
     expected = {
         "1CRN_A": ("TTCCPSIVARSNFNVCRLPGTPEAICATYTGCI IIPGATCPGDYAN".replace(" ", ""), 46),
         "1UBQ_A": ("MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG", 76),
@@ -41,8 +44,9 @@ def test_pdb_fixture_sequence_checksums_are_pinned():
         "1UBQ_A": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
     }
     for record in records:
+        identifier = record.identifier.split("|", 1)[0]
         digest = hashlib.sha256(record.sequence.encode("ascii")).hexdigest()
-        assert digest == expected[record.identifier]
+        assert digest == expected[identifier]
 
 
 def test_genetic_code_tables_match_biopython_exhaustively():
