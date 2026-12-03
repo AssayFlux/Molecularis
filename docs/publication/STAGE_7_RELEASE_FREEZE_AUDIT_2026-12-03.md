@@ -2,56 +2,77 @@
 
 ## Result
 
-**PARTIAL — current-head CI and reproducibility evidence PASS; immutable release/archive freeze remains open.**
+**PARTIAL — current-head engineering CI and independent reproduction PASS; release, permanent archive, and rights clearance remain OPEN.**
 
-See [deep repository and publication audit](DEEP_AUDIT_2026-12-03.md) for the branch-lineage and metadata findings.
+No branch merge was performed. The active branches remain separate.
 
-## Current branch-head successful CI evidence
+## Exact branch-head verification
 
-| Active branch | Tested head commit | Workflow run | Result |
+| Branch | Exact head | CI run | Result |
 |---|---|---:|---|
-| CORE | `fa0862a2cf7d0597cc3ed271308a718df4092e73` | [47114222039](https://github.com/AssayFlux/Molecularis/actions/runs/47114222039) | 1,035 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
-| Publication/Software/001 | `4d89e35f10a7490029e89c6d8c23dc1a8d622877` | [47114147036](https://github.com/AssayFlux/Molecularis/actions/runs/47114147036) | 1,032 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
+| `CORE` | `5853bb322f1cc5f0087e0799e8d932afc790a3c8` | [#925](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657) | 6/6 jobs successful; strict repository evaluator: 1,035 passed; 162 focused A–N/reference checks passed; coverage 83.35% |
+| `Publication/Software/001` | `145900fb49d894b0bdea89630349546fb3e347e1` | [#933](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762) | 6/6 jobs successful; strict repository evaluator: 1,032 passed; 162 focused A–N/reference checks passed; coverage 83.34% |
+| `Publication/Software/001` independent runner | same commit | [#24](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) | completed successfully on the separate Ubuntu 24.04 / Python 3.12 workflow |
 
-The active branch names are `CORE` and `Publication/Software/001`; the old lowercase branch name is obsolete. The CI filters now target both active branches. Both current branch heads passed the strict all-extras evaluation and all six workflow jobs.
+The strict all-extras repository evaluator used `--require-no-skips` and passed on both branch heads. A separate baseline `python-engine` pytest invocation on the publication run reported 1,031 passed and one skipped because PyTorch was not installed in that baseline job; the full optional-adapter integration job installed the model profile and its strict 1,032-test evaluator passed. This distinction is recorded to avoid describing every individual job's raw pytest output as skip-free.
 
-## Current evidence artifact identity
+The six successful jobs on each branch comprise the Python engine, optional sequence/model/genomics/chemistry profiles, and full optional scientific-adapter integration. The publication integration log also confirms 17 analytic/reference checks and all fourteen A–N service suites passed.
 
-| Branch | Artifact | ID | ZIP SHA-256 | Expiry |
-|---|---|---:|---|---|
-| CORE | all-optional evidence | 15725770355 | `72fc0b884f3b34d7b7f624ebf1a790f053ba13d4c4c73e09d00bb79c638f453c` | 2027-03-03 |
-| CORE | Python environment SBOM | 15724655905 | `a35e6b3ebbe2d1f06c84c40eecd3afdb79afaeb55e50296066ae2cca0dd0d1df` | 2027-03-03 |
-| Publication/Software/001 | all-optional evidence | 15724203141 | `ce53bae7959045cc614b9e3d78a1640f96da55f97aeb6306fc71829dc302a574` | 2027-03-03 |
-| Publication/Software/001 | Python environment SBOM | 15724660566 | `1198f483cb3b13877685ff0340bbedacd413f5ee999d5279c523b138b8767192` | 2027-03-03 |
+## Latest publication-run artifacts
 
-The latest CORE (#924) and Publication (#922) evidence ZIPs were downloaded and checked: GitHub ZIP digests matched, both 19-entry internal manifests passed, seven reference reports passed in each, and both 14-domain benchmarks had zero failures. The independent Python 3.12 run #16 passed its separate 14-entry checksum manifest. SBOMs parse as SPDX-2.3 (1,311 CORE packages; 1,310 Publication packages), but all package license fields are `NOASSERTION`; license compatibility is not cleared. Evidence metadata sets `scientific_validation: false`. Artifacts expire 2027-03-03 and are not permanent archives.
+| Artifact | ID | GitHub SHA-256 digest | Retention |
+|---|---:|---|---|
+| `molecularis-python-environment-sbom` | 15726056833 | `57abc926cc5f32d800224dedea2d1ca35f14234bf2d6b656e8bc6b1c95d28cd1` | expires 2027-03-03 |
+| `molecularis-all-optional-evidence` | 15725942239 | `a953492d86d3d0a9216c9967658dc1a899b3ff616cd0fd05b1eb18d54f5740d4` | expires 2027-03-03 |
+| `molecularis-independent-reproducibility-python312` | 15726896817 | `e7ca98786c9b5393f4872b6b00fe49ad17d4624638ca2cf2337f7d630f96f264` | expires 2027-03-03 |
 
-## Acceptance matrix
+These are temporary GitHub Actions artifacts, not a permanent archive. Their GitHub artifact digests are recorded above; the new run's ZIP contents and internal checksum manifests have not been independently downloaded and re-verified in this audit. Do not reuse historical run #922/#924 internal manifest results as if they belonged to #933/#925.
 
-| Criterion | Status | Evidence / reason |
+## Licensing and rights review
+
+The checked-in source SBOM `sbom/source-dependencies.spdx.json` contains 29 package/toolchain entries: 28 declare `NOASSERTION`; Biopython has a custom `LicenseRef-Biopython-License-Agreement`. This is not a complete license compatibility determination. The runtime SBOM artifact is useful inventory evidence but does not itself establish compatibility.
+
+Still requiring human/legal review:
+- identify exact licenses and notices for direct and transitive Python packages, native libraries, Android/Gradle/Kotlin components and toolchains used in distributed builds;
+- inspect the Biopython license agreement and confirm the intended use/redistribution terms;
+- identify provenance, license, attribution and redistribution rights for every bundled image, diagram, logo, sequence/structure fixture, dataset, model weight and example;
+- confirm rights for external adapters and any downloaded scientific reference data;
+- add/verify third-party notices and preserve required upstream attribution.
+
+No compatibility or data-rights clearance is claimed.
+
+## Manuscript and submission readiness
+
+The manuscript remains a working draft, not submission-ready. It still needs:
+1. a final citation-to-code/data/algorithm audit, including exact implementations, reference versions, and dataset identifiers;
+2. author confirmation of the final affiliation wording (the draft currently says “Independent Researcher” as a placeholder);
+3. a final cross-check of all claims, figures, tables and metrics against the tagged source release;
+4. target-journal selection and current scope, author eligibility, fees, formatting, preprint and prior-publication policy checks.
+
+The repository records Md Safarujjaman and ORCID `0009-0003-0132-332X` in `CITATION.cff` and the manuscript. This verifies repository metadata only; it does not verify an external ORCID account connection.
+
+## Release and archive gates
+
+| Gate | Status | Evidence |
 |---|---|---|
-| Historical exact commit, branch and workflow identity | PASS | Recorded in the historical run metadata |
-| Historical clean checkout and tracked-source-tree cleanliness | PASS | CI evidence-generation step |
-| Historical Python/platform and resolved environment | PASS | Python 3.11.18 Linux run metadata and dependency freeze |
-| Historical SBOM generation | PASS | SPDX environment SBOMs uploaded |
-| Historical tests, demos and reference reports | PASS | Full/focused reports, three demos and seven reference runners |
-| Historical raw benchmark and workload hash | PASS | 14-domain JSON/SVG; 42 workload points and 126 timed runs per branch |
-| Historical SHA-256 manifest | PASS | Internal manifest verification recorded above |
-| Current active-branch-head CI | PASS | Both active branch heads passed all six jobs; run IDs and artifact identities are recorded above |
-| Immutable version tag and GitHub release | BLOCKED | No tag or release exists; available connected actions do not expose creation |
-| Persistent archive / DOI | BLOCKED | No archive or DOI exists; no connected Zenodo/archive upload action is available |
-| Archive download and hash verification | BLOCKED | Depends on persistent archive creation |
-| Independent second environment | PASS | Ubuntu 24.04 / Python 3.12.16 run #2 passed 1,032 tests, 15 focused suites, seven reference reports, three demos and 14/14 checksums |
-| Post-tag CI and source/archive identity check | BLOCKED | Depends on approved tag and archive |
+| Latest CORE and publication branch-head CI | PASS | Runs #925 and #933, 6/6 jobs each |
+| Independent second-environment reproduction | PASS | Run #24 completed successfully |
+| Package version metadata | PRESENT, NOT APPROVED | `0.1.0` appears in `pyproject.toml` and `CITATION.cff` |
+| Immutable `v0.1.0` tag | OPEN | No tag creation verified |
+| GitHub Release | OPEN | Releases API currently returns an empty list |
+| Persistent DOI archive | OPEN | No archive or DOI verified |
+| Download and internal checksum verification of latest artifacts | OPEN | Only GitHub artifact digests verified in this audit |
+| Third-party license/data/model rights review | OPEN | SBOM license metadata unresolved; bundled assets need provenance review |
+| Post-tag CI and archive/source identity check | OPEN | Requires an approved tag and archive |
 
-## Required completion sequence
+## Completion sequence
 
-1. Confirm the final CI and independent-runner workflows on the latest documentation commit.
-2. Approve the release candidate commit and version (`0.1.0` is already declared in `pyproject.toml` and `CITATION.cff`).
-3. Create an immutable `v0.1.0` tag and GitHub release.
-4. Deposit the exact source snapshot and evidence bundle in a persistent archive; record the DOI.
-5. Download the archive and verify every internal SHA-256 manifest entry.
-6. Run CI against the immutable tag and confirm the archive resolves to the same source commit.
-7. Complete third-party license/data/model rights review and update the manuscript/citation metadata with the final tag, commit, version and DOI.
+1. Confirm version `0.1.0` and exact candidate commit `145900fb49d894b0bdea89630349546fb3e347e1`.
+2. Create immutable `v0.1.0` tag and GitHub Release only after that approval.
+3. Deposit the exact tagged source and evidence bundle in a persistent archive, then record the DOI.
+4. Download the archive and verify all internal checksums against the source evidence manifest.
+5. Run CI against the immutable tag and prove the archive resolves to the same source commit.
+6. Finish the third-party license/data/model rights review and update the manuscript/CITATION metadata with the tag, commit and DOI.
+7. Complete author affiliation and target-journal-specific checks before submission.
 
-Do not mark Stage 7 complete until all applicable items above are evidenced. The independent clean-runner reproduction is now complete; it does not replace the tag, DOI, rights-review or post-tag verification gates.
+**Do not mark Stage 7 complete until all applicable gates above are evidenced.** The current engineering test programme is green; that is not equivalent to a public release, permanent research archive, legal rights clearance, scientific validation or journal readiness.
