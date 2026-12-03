@@ -18,9 +18,10 @@ The active branches currently listed in GitHub are `CORE` and `Publication/Softw
 The latest current-head all-extras runs both passed:
 
 - [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585), commit `6a0a295fc524d077ece4eb86125e0852ac9cf22e`: 1,033 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.35%; 6/6 jobs passed.
-- [Publication/Software/001 run 47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928), commit `bd14e784fc31600ad01ed1f91a57bd48ef0074cf`: 1,030 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
+- [Publication/Software/001 run 47112662342](https://github.com/AssayFlux/Molecularis/actions/runs/47112662342), commit `a7dd40168f489d705ab54294d9bd570228791eeb`: 1,032 tests passed, zero skipped; 162 focused A–N/reference checks passed; coverage 83.34%; 6/6 jobs passed.
+- [Independent Ubuntu 24.04 / Python 3.12.16 reproduction run 47112662226](https://github.com/AssayFlux/Molecularis/actions/runs/47112662226): 1,032 tests, 15/15 focused suites, seven references and three demonstrations passed.
 
-**Latest fully audited status:** both active branches have successful CI runs #894/#895, 6/6 jobs, 162 focused checks and strict all-extras suites with zero skips. A publication evaluation-runner correction and regression tests have since been committed; their CI verification is pending. No merge has been performed.
+**Latest verified status:** CORE run #894 and publication run #908 both passed 6/6 jobs; publication passed 1,032 tests, zero skips, 162 focused checks and 83.34% coverage. Independent Ubuntu 24.04 / Python 3.12.16 run #2 also passed. No merge has been performed.
 
 ## Scientific claim boundaries
 
