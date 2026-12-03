@@ -26,7 +26,7 @@
         "scripts/validate_schemas.py",
         "scripts/generate_environment_sbom.py"
       ],
-      "assessment": "Verified by successful all-jobs CI on exact tested commit 089d47cca37aec72e58d1da505c1ddd1df28e03a (run 47091286742)."
+      "assessment": "Verified by successful all-jobs branch-head CI on commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146); all six jobs completed successfully, including dependency audit, schema/registry, lint, compile, benchmark smoke, SBOM and optional scientific profile jobs."
     },
     {
       "id": 2,
@@ -44,7 +44,7 @@
         "scripts/publication/run_domain_evaluation.py",
         "tests/test_publication_runner.py"
       ],
-      "assessment": "Verified by successful all-extras CI on exact tested commit 089d47cca37aec72e58d1da505c1ddd1df28e03a: 1,030 passed, zero skipped; focused A–N plus analytic/reference checks 162 passed, zero skipped; coverage 83.34%."
+      "assessment": "Verified on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 1,030 full all-extras tests passed, zero skipped; focused A–N plus analytic/reference checks 162 passed, zero skipped; package coverage 83%. Four warnings were reported and are visible in the run logs."
     },
     {
       "id": 3,
@@ -61,7 +61,7 @@
         "scripts/publication/run_domain_evaluation.py",
         "docs/publication/DOMAIN_EVALUATION_PLAN.md"
       ],
-      "assessment": "PASS on this branch head: all 14 A–N service suites, the full all-extras suite with zero skips, Sequence and Kinetics clean-checkout demonstrations, and two cross-domain artifact handoffs (G→B and B→E) passed. Exact reports and hashes are in Actions run 47091286742."
+      "assessment": "PASS on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): all 14 A–N service suites, full all-extras suite with zero skips, clean-checkout Sequence and Kinetics demonstrations, and two typed provenance-preserving handoffs (G→B and B→E) passed."
     },
     {
       "id": 4,
@@ -81,7 +81,7 @@
         "validation/genetic_code_biopython_reference.py",
         "validation/requirements-reference.txt"
       ],
-      "assessment": "PASS for the declared manuscript claim scope: 17 analytic/reference checks and seven independent reference runners (Biopython genetic code, structure and phylogeny; SciPy kinetics, NB2 and PK/PD; RDKit chemistry) passed. Unsupported algorithms are excluded from independent-correctness claims."
+      "assessment": "PASS for the declared paper claim scope on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 17 analytic/reference checks and seven independent reference runners passed. This is not broad biological validation."
     },
     {
       "id": 5,
@@ -104,7 +104,7 @@
         "tests/test_biological_truth_sets.py",
         "docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md"
       ],
-      "assessment": "PASS for the declared paper claim scope only: two pinned PDB SEQRES protein records passed exact sequence/hash/length checks and Biopython mass comparison within 0.05 Da. The other A–N domains are explicitly not claimed as biologically validated."
+      "assessment": "PASS for the declared paper claim scope only on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): two pinned PDB SEQRES protein records passed exact sequence/hash/length checks and Biopython molecular-mass comparison within 0.05 Da. Other domains remain not independently biologically validated."
     },
     {
       "id": 6,
@@ -124,25 +124,27 @@
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "docs/publication/sequence-alignment-baseline-2026-12-03.svg"
       ],
-      "assessment": "PASS for bounded synthetic engineering-scaling evidence: all 14 A–N services, three sizes each, one warm-up plus three fresh-process measurements, dispersion statistics, per-child ru_maxrss, raw JSON and SVG passed. Alignment remains about 57–87x slower than Biopython on this publication-branch run; no superiority claim."
+      "assessment": "PASS for bounded synthetic engineering-scaling evidence on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 14 domains × 3 workload sizes × 3 timed fresh-process repetitions after warm-up; dispersion and per-child ru_maxrss reported; raw JSON/SVG generated with zero benchmark failures. Alignment remains substantially slower than Biopython; no superiority claim."
     },
     {
       "id": 7,
       "name": "Reproducibility, provenance and release freeze",
       "status": "partial",
       "acceptance": [
-        "Exact commit and clean tree recorded",
-        "Environment, dependencies and SBOM archived",
-        "Input/output/report hashes and seeds recorded",
-        "Independent clean-room rerun completed",
-        "Exact release tag and evidence archive are immutable"
+        "Exact commit, branch and clean tracked-source-tree state recorded",
+        "Resolved environment freeze and installed-environment SBOM generated",
+        "Input/output/report hashes and workload specification hash recorded",
+        "Focused/full test reports, demos, reference reports and raw benchmark outputs retained",
+        "Immutable version tag and GitHub release created and verified",
+        "Persistent archive/DOI created and archived files verified against SHA-256 manifest",
+        "Independent second-environment rerun completed before making a cross-environment reproducibility claim"
       ],
       "evidence": [
         "docs/publication/PUBLICATION_TEST_PROTOCOL.md",
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "artifacts/publication-evaluation/"
       ],
-      "assessment": "Reproducibility evidence passed for this exact commit: clean tracked source tree, exact commit, Python/platform, requirements freeze, SBOM, run metadata, raw reports and SHA-256 manifest were uploaded. Immutable release tag and persistent DOI/archive remain pending."
+      "assessment": "PARTIAL on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): commit-pinned metadata, clean tracked tree, Python/platform, dependency freeze, SBOM, raw reports and SHA-256 manifest were uploaded successfully. The GitHub Actions evidence and SBOM artifacts are temporary (expire 2027-03-03). No tag/release or DOI archive exists, post-tag verification has not run, and a second independent environment is not evidenced."
     }
   ]
 }
