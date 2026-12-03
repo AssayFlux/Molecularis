@@ -64,6 +64,14 @@ def test_needleman_wunsch_returns_consistent_global_alignment() -> None:
         needleman_wunsch("A" * 100, "A" * 100, max_cells=100)
 
 
+def test_alignment_memory_cell_limit_below_at_and_above_boundary() -> None:
+    # A 2x2 alignment requires exactly (2+1)*(2+1) = 9 DP cells.
+    with pytest.raises(ValueError, match="memory-cell limit"):
+        needleman_wunsch("AA", "AA", max_cells=8)
+    assert needleman_wunsch("AA", "AA", max_cells=9)["score"] == 4
+    assert needleman_wunsch("AA", "AA", max_cells=10)["score"] == 4
+
+
 def test_protein_descriptors_are_explicit_about_assumptions() -> None:
     result = protein_descriptors("ACDE")
     assert result["length"] == 4
