@@ -44,21 +44,19 @@ For provenance, the W3C PROV Data Model describes entities, activities, agents a
 
 ### 4.1 Domain services
 
-Molecularis defines fourteen service areas: Molecular, Sequence, Structure, Chemistry, Protein, Genomics, DNA/RNA, Simulation, Kinetics, Omics, Phylogeny, Pharmacogenomics, Cohorts and Workflows. Each service has its own domain responsibilities and engineering materials.
-
-The paper will include a verified service/capability table generated from the exact release commit. A service's presence in the architecture will not be interpreted as proof that every planned capability is implemented or scientifically accepted.
+Molecularis defines fourteen service areas: Molecular, Sequence, Structure, Chemistry, Protein, Genomics, DNA/RNA, Simulation, Kinetics, Omics, Phylogeny, Pharmacogenomics, Cohorts and Workflows. Each service has its own domain responsibilities and engineering materials. The evaluated service suites cover Molecular, Sequence, Structure, Chemistry, Protein, Genomics, DNA/RNA, Simulation, Kinetics, Omics, Phylogeny, Pharmacogenomics, Cohorts and Workflows. The paper's empirical claim set is restricted to the explicit test, reference and demonstration results in Section 7; a service's presence in the architecture is not proof that every planned capability is implemented or scientifically accepted.
 
 ### 4.2 Shared Core/MSDE foundation
 
-The shared platform provides a common local runtime and artifact-oriented foundation. Repository documentation describes content-addressed artifacts, catalog metadata, parent lineage, capability registration and bounded query/execution facilities. A final paper demonstration will show the actual artifact lifecycle and integrity checks using a small reproducible workflow.
+The shared platform provides a common local runtime and artifact-oriented foundation. Repository documentation describes content-addressed artifacts, catalog metadata, parent lineage, capability registration and bounded query/execution facilities. The clean-checkout Sequence and Kinetics demonstrations exercise artifact round-trip and digest integrity; the cross-domain demonstration records parent lineage for two typed handoffs.
 
 ### 4.3 Contracts and Rulebook execution
 
-Capabilities expose declared input/output contracts. Rulebook-driven execution is intended to validate operations against those contracts and retain evidence about the workflow. The final evaluation will include valid and invalid fixtures to show successful execution and rejection behaviour.
+Capabilities expose declared input/output contracts. Rulebook-driven execution validates operations against those contracts and retains workflow evidence. The clean-checkout demonstrations and service tests include accepted and rejected inputs; the precise test scope and reports are included in the commit-pinned evidence.
 
 ### 4.4 Scientific Knowledge Engine
 
-The Scientific Knowledge Engine represents typed scientific concepts, entities, relations, equations, mechanisms and evidence/provenance metadata. It is a software representation and retrieval foundation; its existence does not establish that its knowledge content is complete or scientifically authoritative. The paper will use a small, source-attributed example only after its permissions and scientific correctness have been checked.
+The Scientific Knowledge Engine represents typed scientific concepts, entities, relations, equations, mechanisms and evidence/provenance metadata. It is a software representation and retrieval foundation; its existence does not establish that its knowledge content is complete or scientifically authoritative. No curated authoritative SKE corpus or expert-reviewed SKE content is evaluated in this paper, so SKE content accuracy is excluded from the empirical claims.
 
 ### 4.5 Reasoning and Agentics
 
