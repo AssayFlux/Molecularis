@@ -25,7 +25,13 @@ Molecularis is being developed as a Python-first workbench for molecular and lif
 
 The paper focuses on the implemented software architecture and its reproducible engineering evidence. It does not treat a successful software execution as proof that a scientific conclusion is correct. Scientific claims require domain-appropriate reference data, independent evaluation and, where relevant, experimental or institutional review.
 
-## 2. Design goals
+## 2. Related work
+
+Scientific workflow systems already address important parts of reproducible computational research. Snakemake provides a Python-based workflow definition and execution engine [1], while Nextflow emphasizes portable, container-aware workflow execution across computing environments [2]. Galaxy offers an accessible, collaborative environment for biomedical analyses [3], and the Common Workflow Language (CWL) specifies portable descriptions of command-line tools and workflows [4]. Molecularis is not presented as a replacement for these mature systems. Its narrower contribution is an integrated Python-first workbench that combines fourteen domain service areas with shared typed contracts, a local Rulebook execution path and artifact lineage. This manuscript does not provide a head-to-head feature or performance comparison with these systems.
+
+For provenance, the W3C PROV Data Model describes entities, activities, agents and derivations in a domain-agnostic model [5]. RO-Crate provides a machine-readable packaging approach for research artifacts and their contextual metadata [6]. Molecularis currently records content-addressed artifacts, parent lineage and run evidence in its own repository contracts. This paper does not claim formal PROV-DM or RO-Crate conformance; an explicit interoperability mapping and conformance evaluation remain future work.
+
+## 3. Design goals
 
 - **Modularity:** scientific domains remain separately represented and can evolve independently.
 - **Typed boundaries:** service inputs, outputs and workflow contracts are explicit and machine-checkable.
@@ -34,41 +40,41 @@ The paper focuses on the implemented software architecture and its reproducible 
 - **Reproducibility:** software versions, inputs, schemas and workflow evidence can be recorded.
 - **Scientific caution:** implementation, engineering tests, demonstrations and independent scientific validation are reported as different evidence levels.
 
-## 3. System architecture
+## 4. System architecture
 
-### 3.1 Domain services
+### 4.1 Domain services
 
 Molecularis defines fourteen service areas: Molecular, Sequence, Structure, Chemistry, Protein, Genomics, DNA/RNA, Simulation, Kinetics, Omics, Phylogeny, Pharmacogenomics, Cohorts and Workflows. Each service has its own domain responsibilities and engineering materials.
 
 The paper will include a verified service/capability table generated from the exact release commit. A service's presence in the architecture will not be interpreted as proof that every planned capability is implemented or scientifically accepted.
 
-### 3.2 Shared Core/MSDE foundation
+### 4.2 Shared Core/MSDE foundation
 
 The shared platform provides a common local runtime and artifact-oriented foundation. Repository documentation describes content-addressed artifacts, catalog metadata, parent lineage, capability registration and bounded query/execution facilities. A final paper demonstration will show the actual artifact lifecycle and integrity checks using a small reproducible workflow.
 
-### 3.3 Contracts and Rulebook execution
+### 4.3 Contracts and Rulebook execution
 
 Capabilities expose declared input/output contracts. Rulebook-driven execution is intended to validate operations against those contracts and retain evidence about the workflow. The final evaluation will include valid and invalid fixtures to show successful execution and rejection behaviour.
 
-### 3.4 Scientific Knowledge Engine
+### 4.4 Scientific Knowledge Engine
 
 The Scientific Knowledge Engine represents typed scientific concepts, entities, relations, equations, mechanisms and evidence/provenance metadata. It is a software representation and retrieval foundation; its existence does not establish that its knowledge content is complete or scientifically authoritative. The paper will use a small, source-attributed example only after its permissions and scientific correctness have been checked.
 
-### 3.5 Reasoning and Agentics
+### 4.5 Reasoning and Agentics
 
 Molecularis includes deterministic mathematical and statistical reasoning primitives, construction/proposer-verifier contracts and a provider-neutral orchestration foundation. The documented Agentics implementation uses bounded capability shortlists, schema-validated plans, approval-gated execution and artifact-grounded traces. It does not include a production LLM provider in the described foundation, and the answer composer does not independently establish scientific entailment.
 
-## 4. Implementation
+## 5. Implementation
 
 The canonical implementation is a Python package under python/molecularis/. The project metadata declares Python >=3.10 and setuptools packaging. Optional dependency groups support selected integrations, while development dependencies include testing, schema validation, linting and type-checking tools. The repository includes an Apache-2.0 license, a citation metadata file and GitHub Actions CI.
 
 The paper will state the exact release version, commit, Python versions and dependency set used for all demonstrations. Optional external tools and model packages will be identified separately from the core installation.
 
-## 5. Reproducible demonstrations
+## 6. Reproducible demonstrations
 
 Three synthetic demonstrations were executed from clean GitHub Actions checkouts on the exact publication evidence commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)). The raw JSON outputs, SHA-256 manifest and run metadata are included in the all-optional evidence artifact.
 
-### 5.1 Sequence artifact and Rulebook demonstration
+### 6.1 Sequence artifact and Rulebook demonstration
 
 The synthetic DNA input was `ATGGCTTAA` (9 bases). The run verified artifact round-trip and digest integrity, DNA validation, sequence statistics (GC fraction 1/3), reverse complement (`TTAAGCCAT`), transcription (`AUGGCUUAA`), standard-table translation (`MA*`) and explicit CDS translation (`MA`). A negative test rejected the invalid symbol `Z`. All three declared assertions passed. The input is synthetic; no gene boundary, strand, organism or biological function was inferred.
 
@@ -76,7 +82,7 @@ The synthetic DNA input was `ATGGCTTAA` (9 bases). The run verified artifact rou
 - Scientific-result SHA-256: `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`
 - Evidence file SHA-256: `dfe67dc625339d3a57bf0364cbd16375b8a9b6550ee93878b6c8ddd56a2829f3`
 
-### 5.2 First-order kinetics demonstration
+### 6.2 First-order kinetics demonstration
 
 The synthetic reaction was A → B with A(0)=1 mol/L, B(0)=0 mol/L, k=0.7 s⁻¹ and duration 2 s. The analytical reference is A(2)=exp(-1.4)=0.2465969639416065 and B(2)=1-exp(-1.4)=0.7534030360583935.
 
@@ -94,7 +100,7 @@ The maximum of the A/B absolute errors decreased at each refinement, consistent 
 
 This analytic comparison is a narrow mathematical reference check, not experimental biochemical validation. The solver remains fixed-step classical RK4 without adaptive error control or stiffness detection.
 
-### 5.3 Cross-domain artifact handoffs
+### 6.3 Cross-domain artifact handoffs
 
 The clean-checkout cross-domain demonstration registered all fourteen services and executed two typed handoffs:
 
@@ -105,15 +111,15 @@ Both target artifacts passed round-trip checks; source and verification artifact
 
 Evidence file SHA-256: `602b0982adfd1bb3e6dd0f178f5e8cd7bc5f7ea7765f3522f742118ecc8b9dce`.
 
-## 6. Evaluation
+## 7. Evaluation
 
-### 6.1 Engineering integration and reproducibility
+### 7.1 Engineering integration and reproducibility
 
 The last recorded publication-preparation all-extras run was [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) at commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`. It reported 1,030 full-suite tests passed, zero skipped; 162 focused A–N plus analytic/reference checks passed; package line coverage was 83.34%; and all six CI jobs passed. This tested commit is not the current `Publication/Software/001` branch head, so a fresh run is required before attributing these metrics to that branch's current state.
 
 For comparison, CORE's latest recorded all-extras run [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) at commit `40342a3e58444b168650945cfba3b46d75b0c1d4` passed 1,033 full-suite tests with zero skips, the same 162 focused checks and 83.35% coverage. The current CORE head has since received citation and workflow metadata commits and also requires a fresh run. Branches remain separate and were not merged.
 
-### 6.2 Independent algorithmic references
+### 7.2 Independent algorithmic references
 
 In addition to the 17 analytic/invariant checks, seven independent reference runners returned `overall_pass: true`:
 - Genetic-code translation tables against Biopython `CodonTable`.
@@ -126,21 +132,21 @@ In addition to the 17 analytic/invariant checks, seven independent reference run
 
 These results apply only to the specific fixtures, definitions, parameters and tolerances in the corresponding validation scripts. Several inputs are synthetic mathematical fixtures; they are not seven independent biological datasets.
 
-### 6.3 Biological truth-set scope
+### 7.3 Biological truth-set scope
 
 The only public biological truth-set claim is restricted to two pinned PDB SEQRES records: 1CRN chain A (46 residues) and 1UBQ chain A (76 residues). Exact sequence and fixture-hash checks pass; protein sequence length and molecular mass agree with Biopython ProteinAnalysis within the predeclared 0.05 Da tolerance. This does not validate all Protein capabilities or any other A–N domain. No general biological-accuracy or clinical claim is made.
 
-### 6.4 Performance and scaling
+### 7.4 Performance and scaling
 
 The A–N synthetic scaling suite ran all fourteen services at three workload sizes each, with one warm-up and three timed fresh-process repetitions per size (42 workload points and 126 timed measurements per branch). The raw JSON records median, Q1, Q3, IQR, standard deviation, minimum/maximum, per-child-process `ru_maxrss`, environment and workload-spec hash. An SVG chart presents each domain on an independent axis with Q1–Q3 error bars. The process RSS figure includes interpreter/import baseline and is not incremental memory attributable solely to the operation.
 
 For global DNA pairwise alignment, the measured Molecularis/Biopython median-runtime ratios were 57.49×, 87.32×, 80.24× and 73.15× at lengths 64, 128, 256 and 512, respectively, on the publication branch. CORE ratios were 56.99×, 58.97×, 74.02× and 69.04×. Thus the storage optimization does not establish runtime competitiveness. The A–N synthetic workloads are not comparable to one another and must not be combined into a cross-domain leaderboard or product-wide speed claim.
 
-### 6.5 Evidence package
+### 7.5 Evidence package
 
 The historical successful publication CI run uploaded test reports, coverage, demonstration JSON, seven independent-reference reports, raw benchmark JSON/SVG, environment freeze, run metadata and SHA-256 checksums; a separate SBOM artifact was also retained. GitHub Actions artifact retention is temporary (through 2027-03-03). The evidence report is `docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`.
 
-## 7. Limitations and responsible-use boundaries
+## 8. Limitations and responsible-use boundaries
 
 The repository's P0 acceptance report records platform acceptance as NOT ACCEPTED / OPEN. The platform audit describes remaining limitations, including target-host runtime isolation, identity and network-egress controls, backup/recovery assurance and institutional gates. Execution handlers remain trusted in-process Python rather than a general OS-level sandbox.
 
@@ -150,14 +156,21 @@ The P5 learning foundation explicitly states that no dataset bytes have been acq
 
 Accordingly, Molecularis should not be described as a production clinical platform, a certified secure multi-tenant environment, or an autonomously validated scientific-discovery system. No clinical, diagnostic, therapeutic or autonomous wet-lab use is claimed. The alignment benchmark is a negative performance result; no speed superiority is claimed.
 
-## 8. Availability
+## 9. Availability
 
 Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The last recorded all-extras publication evidence snapshot is commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head and is not a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
-## 9. Conclusion
+## 10. Conclusion
 
 Molecularis provides a modular software foundation for connecting molecular and life-science computational services through shared contracts, artifact provenance and governed workflow execution. The first paper will evaluate a bounded set of reproducible workflows and engineering properties while clearly distinguishing those results from independent scientific validation. Future work includes stronger domain benchmarks, broader independent review and closure of the documented platform-acceptance gates.
 
 ## References
 
-**To be completed.** Add primary sources for related workflow systems, provenance standards, domain algorithms and every external scientific method used in the demonstrations. Cite original method/software papers rather than relying only on secondary summaries.
+1. Köster J, Rahmann S. Snakemake—a scalable bioinformatics workflow engine. *Bioinformatics*. 2012;28(19):2520–2522. https://doi.org/10.1093/bioinformatics/bts480.
+2. Di Tommaso P, Chatzou M, Floden EW, et al. Nextflow enables reproducible computational workflows. *Nature Biotechnology*. 2017;35:316–319. https://doi.org/10.1038/nbt.3820.
+3. Afgan E, Baker D, Batut B, et al. The Galaxy platform for accessible, reproducible and collaborative biomedical analyses: 2018 update. *Nucleic Acids Research*. 2018;46(W1):W537–W544. https://doi.org/10.1093/nar/gky379.
+4. Crusoe MR, Abeln S, Iosup A, et al. Methods Included: Standardizing Computational Reuse and Portability with the Common Workflow Language. *Communications of the ACM*. 2022;65(6):54–63. https://doi.org/10.1145/3486897.
+5. Moreau L, Missier P, eds. PROV-DM: The PROV Data Model. W3C Recommendation, 30 April 2013. https://www.w3.org/TR/prov-dm/.
+6. Soiland-Reyes S, Sefton P, Crosas M, et al. Packaging research artefacts with RO-Crate. *Data Science*. 2022;5(2):97–138. https://doi.org/10.3233/DS-210053.
+
+This is an initial related-work bibliography, not a complete method bibliography. Add primary citations for each scientific algorithm, reference implementation and dataset used in the final paper, then verify every in-text citation against the target journal's style.
