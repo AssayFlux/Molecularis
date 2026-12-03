@@ -2,7 +2,7 @@
 
 ## Executive result
 
-**Engineering evidence: strong for the previously tested commits. Current publication/release readiness: not complete.**
+**Current-head engineering verification: PASS on both active branches. Publication/release readiness: not complete (Stage 7 remains partial).**
 
 This audit is based on the live GitHub repository state inspected on 2026-12-03. It separates historical CI evidence from the current branch heads and does not infer scientific validity from test success.
 
@@ -21,16 +21,25 @@ This audit is based on the live GitHub repository state inspected on 2026-12-03.
 - Citation metadata retains software version `0.1.0` and Apache-2.0. This is package metadata, not proof of a tagged release.
 - The manuscript draft now includes the ORCID. Its affiliation wording remains explicitly provisional and must be confirmed before submission.
 
-## 3. CI evidence — historical, not current-head certification
+## 3. Current-head CI evidence — both branches passed
 
-| Evidence branch/snapshot | Commit | Run | Recorded result |
-|---|---|---:|---|
-| CORE historical tested commit | `40342a3e58444b168650945cfba3b46d75b0c1d4` | [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) | 1,033 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
-| Publication-preparation historical tested commit | `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` | [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) | 1,030 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
+| Active branch | Tested head commit | Workflow run | Full all-extras tests | Focused A–N + references | Coverage | Jobs |
+|---|---|---:|---:|---:|---:|---:|
+| CORE | `b2a28d993154241782827ee5f75ef47e42fc989e` | [47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385) | 1,033 passed, 0 skipped | 162 passed | 83.35% | 6/6 passed |
+| Publication/Software/001 | `a192455a18e76d993bc11a5c6daba944ad5430ce` | [47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763) | 1,030 passed, 0 skipped | 162 passed | 83.34% | 6/6 passed |
 
-Both runs include all-extras testing, focused A–N/reference evaluation, clean-checkout demonstrations, seven independent reference runners, 14-domain synthetic scaling evidence, environment freeze and SBOM artifacts.
+Both runs passed all six jobs, including strict no-skip full-suite evaluation, the model/sequence/genomics/chemistry profiles, seven independent reference runners, three demonstrations, sequence benchmark, 14-domain scaling and evidence upload. Four Biotite parser warnings were retained in each run; no test failed or skipped in the all-extras evaluation.
 
-These runs predate the current citation/workflow/documentation updates. Workflow-run lookups for the subsequent CI-configuration commits returned no associated runs. Therefore **fresh CI on the current heads of both active branches remains required**. Do not label the current branch heads fully tested until new runs complete successfully.
+The run metadata records the exact branch and commit, Python 3.11.18/Linux environment, and a clean tracked source tree before evidence generation. The metadata explicitly sets `scientific_validation: false`.
+
+### Current evidence artifact identity
+
+| Branch | Evidence artifact ID | Evidence ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 | SBOM packages |
+|---|---:|---|---:|---|---:|
+| CORE | 15721200616 | `26decd9c7b8f9a783c0b3de7edb6debd829dc41b304396c516ca89db88d8bef5` | 15720730669 | `c654ccf0f61dda2c65fd0aa09d912db20f4655d459c6dadc694a25c1f4ff5df7` | 1,311 |
+| Publication/Software/001 | 15718852360 | `210597df63122bcb9c8f0a969e94c4c202c150e91f841a48625672a32d58191f` | 15721090464 | `5b78e8095b6495f7e0e7db448914caa65104d2128664e622c66e3834cc6d985f` | 1,310 |
+
+Both evidence ZIPs matched the GitHub SHA-256 digests and passed all 19 internal manifest entries with zero mismatches. Each contained seven of seven passing independent-reference reports and a 14-domain benchmark with 42 workload points and zero failures. Both SBOMs parsed as SPDX-2.3. Actions artifacts expire 2027-03-03; they are not permanent archives.
 
 ## 4. Seven-stage evidence boundary
 
@@ -42,7 +51,7 @@ These runs predate the current citation/workflow/documentation updates. Workflow
 
 ## 5. Remaining release blockers
 
-1. **Current-head CI:** rerun and pass CI on the updated `CORE` and `Publication/Software/001` heads.
+1. **Current-head CI:** PASS on both active branch heads (runs 47106095385 and 47106107763).
 2. **Release approval:** select and approve the version/tag and exact release-candidate commit after current-head CI passes. Do not guess a version or tag.
 3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions in this session do not expose tag creation, release creation or workflow dispatch.
 4. **Persistent archive and DOI:** no DOI archive has been created. No connected Zenodo/archive integration or upload action was available during this audit.
@@ -71,4 +80,4 @@ These runs predate the current citation/workflow/documentation updates. Workflow
 
 ## Final status
 
-The repository has useful and substantial engineering evidence for its recorded historical commits. It is **not yet publication-ready or release-frozen**. The immediate next technical gate is a fresh successful CI run on both current branch heads; the remaining Stage 7 archive and release steps require the approved version and access to a persistent DOI repository.
+The repository now has successful current-head engineering verification on both active branches. It is **not yet publication-ready or release-frozen**. The remaining Stage 7 archive and release steps require an approved version, immutable tag/release, persistent DOI repository, independent second-environment verification and post-tag CI.
