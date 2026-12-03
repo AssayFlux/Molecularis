@@ -19,7 +19,7 @@ def protein_descriptors(sequence: str) -> dict[str, object]:
     if unknown:
         raise ValueError(f"Unsupported ambiguous/rare residues: {''.join(unknown)}")
     counts = Counter(seq)
-    mass = sum(AA_MASS[aa] * n for aa, n in counts.items()) - 18.01528 * (len(seq)-1)
+    mass = sum(AA_MASS[aa] * n for aa, n in counts.items()) + 18.01528
     return {"length":len(seq),"molecular_weight_da":mass,
             "composition":{aa:counts[aa]/len(seq) for aa in sorted(AA_MASS) if counts[aa]},
             "mean_hydropathy":sum(HYDROPATHY[a] for a in seq)/len(seq),
