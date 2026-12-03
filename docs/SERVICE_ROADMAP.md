@@ -87,3 +87,8 @@ At the start of each letter, create or update a service progress record containi
 The scientific foundation is a shared platform prerequisite used by all services, not an additional A–N service and not a reason to create fourteen generic AI wrappers. It provides common contracts for quantities/units, scientific knowledge and evidence, provenance, mathematical/statistical computation, constraints, optimization, construction and independent verification. Each service retains its own domain rules and scientific acceptance thresholds.
 
 During each service's discovery/design packet, map its actual needs to [Scientific Foundation](../services/ai/SCIENTIFIC_FOUNDATION.md) and [Scientific Tool Registry](../services/ai/SCIENTIFIC_TOOL_REGISTRY.md). Integrate only the capabilities needed by the active service, through versioned adapters and tests. Respect the approved service order and freeze gates; no service is scientifically accepted merely because a shared tool is available.
+
+
+## Repository snapshot reconciliation — 2026-12-03
+
+This document contains historical design/audit evidence and should not be used as the current exact-HEAD file-count inventory. The current branch-by-branch tracked-tree counts, implementation map, CI scope and remaining acceptance gates are maintained in [REPOSITORY_IMPLEMENTATION_AUDIT.md](REPOSITORY_IMPLEMENTATION_AUDIT.md). Preserve the historical measurements and CI references above as evidence tied to their original commits; do not silently reinterpret them as current results.
