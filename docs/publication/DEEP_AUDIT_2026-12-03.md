@@ -1,0 +1,73 @@
+# Molecularis deep repository and publication audit — 2026-12-03
+
+## Executive result
+
+**Engineering evidence: strong for the previously tested commits. Current publication/release readiness: not complete.**
+
+This audit is based on the live GitHub repository state inspected on 2026-12-03. It separates historical CI evidence from the current branch heads and does not infer scientific validity from test success.
+
+## 1. Repository and branch identity
+
+- Repository: https://github.com/AssayFlux/Molecularis
+- Default branch: `CORE`
+- Active branches returned by GitHub: `CORE` and `Publication/Software/001`.
+- The older documentation branch name `publication/software-paper-prep` is not in the current branch listing.
+- A comparison between historical evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` and the then-current publication branch commit `6be72c8ac760a35f1203a9369268b3122a50e362` reported divergent histories: 130 commits ahead and 153 behind, with merge base `c2d830b32e21603dc372d8c25aad1b91d0a4977e`. This is a branch-lineage discrepancy, not a merge request. No merge was performed.
+- The CI workflow previously targeted the obsolete lowercase branch name. Its push and pull-request filters have now been corrected on both branches to target `CORE` and `Publication/Software/001`.
+
+## 2. Author and citation metadata
+
+- `CITATION.cff` now includes author **Md Safarujjaman** and ORCID **https://orcid.org/0009-0003-0132-332X** on both branches.
+- Citation metadata retains software version `0.1.0` and Apache-2.0. This is package metadata, not proof of a tagged release.
+- The manuscript draft now includes the ORCID. Its affiliation wording remains explicitly provisional and must be confirmed before submission.
+
+## 3. CI evidence — historical, not current-head certification
+
+| Evidence branch/snapshot | Commit | Run | Recorded result |
+|---|---|---:|---|
+| CORE historical tested commit | `40342a3e58444b168650945cfba3b46d75b0c1d4` | [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) | 1,033 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.35% coverage; 6/6 jobs passed |
+| Publication-preparation historical tested commit | `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` | [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) | 1,030 full-suite tests passed, 0 skipped; 162 focused checks passed; 83.34% coverage; 6/6 jobs passed |
+
+Both runs include all-extras testing, focused A–N/reference evaluation, clean-checkout demonstrations, seven independent reference runners, 14-domain synthetic scaling evidence, environment freeze and SBOM artifacts.
+
+These runs predate the current citation/workflow/documentation updates. Workflow-run lookups for the subsequent CI-configuration commits returned no associated runs. Therefore **fresh CI on the current heads of both active branches remains required**. Do not label the current branch heads fully tested until new runs complete successfully.
+
+## 4. Seven-stage evidence boundary
+
+- **Stages 1–3:** the historical all-extras CI and A–N integration evidence passed for the exact tested commits, including zero skips in the full suites and the documented demonstrations/handoffs.
+- **Stage 4:** 17 analytic/reference checks and seven independent reference runners passed for the explicitly mapped algorithms, fixtures, semantics and tolerances only.
+- **Stage 5:** the biological truth-set claim is restricted to two PDB SEQRES records: 1CRN chain A (46 residues) and 1UBQ chain A (76 residues), with sequence/hash/length checks and molecular-mass agreement within 0.05 Da. No broader biological or clinical validation is established.
+- **Stage 6:** bounded synthetic scaling covered 14 domains, three workload sizes and three timed repetitions per point. Sequence alignment remains substantially slower than Biopython in the measured workloads; no performance-superiority claim is supported.
+- **Stage 7:** **PARTIAL**. Commit-pinned CI artifacts exist, but the release/archive/reproducibility acceptance gate is not closed.
+
+## 5. Remaining release blockers
+
+1. **Current-head CI:** rerun and pass CI on the updated `CORE` and `Publication/Software/001` heads.
+2. **Release approval:** select and approve the version/tag and exact release-candidate commit after current-head CI passes. Do not guess a version or tag.
+3. **Immutable tag and GitHub release:** neither is present in the audited repository state. The available connected GitHub actions in this session do not expose tag creation, release creation or workflow dispatch.
+4. **Persistent archive and DOI:** no DOI archive has been created. No connected Zenodo/archive integration or upload action was available during this audit.
+5. **Archive integrity:** after depositing the source and evidence bundle, download it and verify all internal SHA-256 manifest entries; record the DOI and archive checksum.
+6. **Independent second environment:** no separately provisioned second-environment run is evidenced. GitHub-hosted Linux/Python 3.11.18 CI alone does not establish cross-environment reproducibility.
+7. **Post-tag verification:** run CI against the immutable tag and confirm the archived source matches the tag commit.
+8. **Manuscript completion:** related-work references are still a placeholder; complete primary-source citations, final affiliation wording, figures/tables and claim-to-release checks.
+9. **Rights and submission review:** complete Apache-2.0 and third-party license/data/model review, then check the chosen journal/preprint server's current scope, author requirements, fees and prior-publication policy.
+
+## 6. Other project acceptance boundaries
+
+- P0 platform acceptance remains **NOT ACCEPTED / OPEN**. Engineering controls in CI are not a security certification or institutional approval.
+- P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed.
+- The two-record protein check must not be generalized to all Protein features or other A–N domains.
+- Synthetic benchmark results do not establish real-world workload performance.
+- No journal submission, peer review, acceptance or publication is established by these repository tests.
+
+## 7. Actions completed during this audit
+
+- Added the confirmed ORCID to `CITATION.cff` on both active branches.
+- Added the ORCID to the manuscript author metadata and removed the unsupported AssayFlux-as-affiliation wording, leaving affiliation confirmation open.
+- Corrected the CI branch filters on both branches to the actual active branch name.
+- Updated the publication-package README to distinguish historical test evidence from current branch-head verification.
+- Preserved branch separation; no merge, tag, release or DOI was fabricated.
+
+## Final status
+
+The repository has useful and substantial engineering evidence for its recorded historical commits. It is **not yet publication-ready or release-frozen**. The immediate next technical gate is a fresh successful CI run on both current branch heads; the remaining Stage 7 archive and release steps require the approved version and access to a persistent DOI repository.
