@@ -18,7 +18,7 @@ except ImportError as error:
         "Install the pinned validation dependency from validation/requirements-biopython.txt"
     ) from error
 
-from .genetic_code import GENETIC_CODES, translate_coding_sequence
+from molecularis.genetic_code import GENETIC_CODES, translate_coding_sequence
 
 
 def run() -> dict[str, object]:

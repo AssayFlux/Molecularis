@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import platform
+import platform as host_platform
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -177,7 +177,7 @@ def run_demo(commit: str) -> dict[str, Any]:
                     "timestamp_utc": datetime.now(timezone.utc).isoformat(),
                     "commit": commit,
                     "python": sys.version.split()[0],
-                    "platform": platform.platform(),
+                    "platform": host_platform.platform(),
                 },
                 "result": result,
                 "result_sha256": canonical_digest(result),
