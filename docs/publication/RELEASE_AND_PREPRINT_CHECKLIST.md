@@ -11,7 +11,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Historical full all-extras CI passed: publication-preparation snapshot [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985); CORE [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106). Fresh CI on current branch heads remains pending.
+- [x] Current-head full all-extras CI passed: publication branch [47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763), CORE [47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385); both 6/6 jobs, zero skipped in strict all-extras suite.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -57,4 +57,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Current-head CI reruns on `CORE` and `Publication/Software/001`, immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, complete related-work references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, independent second-environment rerun, method-specific references, license review and journal-specific eligibility checks remain pending. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
