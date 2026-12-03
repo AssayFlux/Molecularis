@@ -2,7 +2,7 @@
   "schema": "molecularis.seven-stage-test-strategy.v1",
   "strategy_document": "docs/publication/SEVEN_STAGE_TEST_STRATEGY.md",
   "claim_boundary": "Passing engineering tests do not establish general biological accuracy, clinical utility, or product-wide performance.",
-  "branch_policy": "Run both CORE and publication/software-paper-prep independently. Do not merge as part of verification.",
+  "branch_policy": "Run both CORE and Publication/Software/001 independently. Do not merge as part of verification.",
   "statuses": [
     "implemented",
     "partial",
