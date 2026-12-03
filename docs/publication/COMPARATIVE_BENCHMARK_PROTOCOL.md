@@ -61,3 +61,16 @@ This benchmark measures software runtime, score parity, traceback reconstruction
 It does not establish biological accuracy, clinical utility, scientific validity,
 or overall superiority. Independent datasets and expert review are required for
 those claims.
+
+
+## A–N synthetic scaling profile — 2026-12-03
+
+The clean-checkout runner `scripts/publication/benchmark_domain_suite.py` provides an engineering-scaling profile for all fourteen A–N services. Each domain has three deterministic synthetic workload sizes, one warm-up and three timed fresh-process repetitions per size (42 workload points and 126 timed measurements). The raw JSON records median, Q1, Q3, IQR, standard deviation, minimum/maximum, per-child-process `ru_maxrss`, Python/platform, commit and workload-spec SHA-256. The SVG presents each domain with an independent axis and Q1–Q3 error bars; it is not a cross-domain ranking.
+
+The process RSS value is the child process high-water mark and includes interpreter/import baseline; it is not incremental memory used only by the benchmarked operation. It is recorded separately from `tracemalloc` and must not be interpreted as native allocation attributable solely to the task.
+
+Both branch runs passed the full suite:
+- CORE: [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
+- publication/software-paper-prep: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
+
+The separate sequence comparator remains a negative result: Molecularis was approximately 57–74× slower than Biopython on CORE and 57–87× slower on the publication branch at the tested lengths. The scaling profile does not establish product-wide performance competitiveness or scientific validity.

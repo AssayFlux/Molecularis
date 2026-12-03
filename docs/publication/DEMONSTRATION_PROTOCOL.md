@@ -97,3 +97,16 @@ For each final run, record:
 - Observed result:
 - Error metric and tolerance:
 - Known limitations:
+
+
+## Clean-checkout CI execution record — 2026-12-03
+
+The following demonstrations were executed successfully in GitHub Actions from a clean checkout on both maintained branches:
+
+- `scripts/publication/demo_sequence.py` — Sequence artifact round-trip, five Rulebook operations, explicit CDS translation and invalid-symbol rejection.
+- `scripts/publication/demo_kinetics.py` — first-order A→B RK4 demonstration at three step sizes, analytic reference, mass balance, artifact round-trip, Rulebook execution and invalid time-grid rejection.
+- `scripts/publication/demo_domain_handoffs.py` — two typed, provenance-preserving synthetic handoffs: DNA/RNA (G) → Sequence (B) and Sequence (B) → Protein (E).
+
+Publication branch run: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742), commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`. CORE run: [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027), commit `4d7c33dc1fae14eea959804380161a40c8d75fa1`.
+
+The raw demonstration reports and checksums are in each run's all-optional evidence artifact. All inputs are synthetic. The B→E protein payload is explicitly caller-supplied; the workflow demonstrates artifact contracts and lineage, not translation correctness or biological validation.
