@@ -1,0 +1,129 @@
+{
+  "schema": "molecularis.seven-stage-test-strategy.v1",
+  "strategy_document": "docs/publication/SEVEN_STAGE_TEST_STRATEGY.md",
+  "claim_boundary": "Passing engineering tests do not establish general biological accuracy, clinical utility, or product-wide performance.",
+  "branch_policy": "Run both CORE and publication/software-paper-prep independently. Do not merge as part of verification.",
+  "statuses": [
+    "implemented",
+    "partial",
+    "pending"
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "name": "Build, dependencies and static integrity",
+      "status": "implemented",
+      "acceptance": [
+        "Clean supported-environment install",
+        "Registry and JSON schema checks pass",
+        "Lint and compile checks pass",
+        "Dependency audit reviewed with no unaccepted findings",
+        "SBOM archived for exact environment and commit"
+      ],
+      "evidence": [
+        ".github/workflows/ci.yml",
+        "scripts/check_registry.py",
+        "scripts/validate_schemas.py",
+        "scripts/generate_environment_sbom.py"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Unit, boundary, invariant and failure-path correctness",
+      "status": "partial",
+      "acceptance": [
+        "Complete tests suite passes",
+        "All-extras environment has zero skips",
+        "Allowed platform skips are documented",
+        "Invalid inputs and resource boundaries are tested",
+        "Every fixed bug has a regression test"
+      ],
+      "evidence": [
+        "tests/",
+        "scripts/publication/run_domain_evaluation.py",
+        "tests/test_publication_runner.py"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "A-N service integration and end-to-end workflows",
+      "status": "partial",
+      "acceptance": [
+        "All 14 service suites pass",
+        "Full repository suite passes with zero skips in all-extras CI",
+        "At least two clean-checkout cross-service workflows pass",
+        "Artifact schemas and provenance hashes are verified"
+      ],
+      "evidence": [
+        "tests/test_*_service.py",
+        "scripts/publication/run_domain_evaluation.py",
+        "docs/publication/DOMAIN_EVALUATION_PLAN.md"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Independent mathematical and algorithmic references",
+      "status": "partial",
+      "acceptance": [
+        "Analytic checks pass",
+        "Independent comparator version and semantics are pinned",
+        "Tolerance, units, parameters and fixture hashes are recorded",
+        "Claims are restricted to tested algorithms and domains"
+      ],
+      "evidence": [
+        "tests/test_scientific_reference_validation.py",
+        "docs/publication/SCIENTIFIC_VALIDATION_MATRIX.md",
+        "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Biological truth-set validation",
+      "status": "pending",
+      "acceptance": [
+        "Licensed/versioned dataset manifest exists per claimed domain",
+        "Fixtures and expected outputs have SHA-256 hashes",
+        "Independent reference method and predeclared metrics are documented",
+        "Results and limitations are reproducible"
+      ],
+      "evidence": [
+        "docs/publication/SCIENTIFIC_VALIDATION_MATRIX.md",
+        "validation/manifests/"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Performance, memory, scalability and resource safety",
+      "status": "partial",
+      "acceptance": [
+        "At least three input sizes per scaling claim",
+        "Warmups, repetitions, median and dispersion reported",
+        "Process peak RSS distinguished from tracemalloc",
+        "Raw measurements and environment are archived",
+        "Resource ceilings tested below/at/above limits"
+      ],
+      "evidence": [
+        "services/*/benchmarks/",
+        "scripts/publication/benchmark_sequence_alignment.py",
+        "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Reproducibility, provenance and release freeze",
+      "status": "partial",
+      "acceptance": [
+        "Exact commit and clean tree recorded",
+        "Environment, dependencies and SBOM archived",
+        "Input/output/report hashes and seeds recorded",
+        "Independent clean-room rerun completed",
+        "Exact release tag and evidence archive are immutable"
+      ],
+      "evidence": [
+        "docs/publication/PUBLICATION_TEST_PROTOCOL.md",
+        "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
+        "artifacts/publication-evaluation/"
+      ]
+    }
+  ]
+}
