@@ -65,16 +65,25 @@ The paper will state the exact release version, commit, Python versions and depe
 
 ## 5. Reproducible demonstrations
 
-**Not yet populated.** Add two or three demonstrations after the source audit. Each demonstration must contain:
-- a short scientific/computational question;
-- a synthetic or explicitly public input with source and permission information;
-- exact commands and environment;
-- expected and observed outputs;
-- schema validation results;
-- artifact identifiers, hashes and lineage;
-- independent reference values where numerical correctness is assessed.
+Two standalone synthetic demonstrations have been executed by the repository owner in Termux on 2026-12-03. They exercise artifact round-trip/integrity and Rulebook execution in the Sequence and Kinetics services. The output JSON files remain in the owner's Termux working tree; only their reported hashes and selected measured values are recorded here, so the JSON files still need to be transferred into the paper evidence archive.
 
-Do not include restricted, confidential, patient or unreviewed data.
+### 5.1 Sequence artifact and Rulebook demonstration
+
+The synthetic DNA input was `ATGGCTTAA`. The standalone Sequence script returned `status: passed` and wrote `artifacts/publication-demo/sequence.json`. The reported output JSON SHA-256 was `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba`; the scientific-result SHA-256 was `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. The script asserts the service operations and artifact round-trip described in the demonstration protocol. This is owner-reported execution evidence, not independent biological validation.
+
+### 5.2 First-order kinetics demonstration
+
+The synthetic reaction was A → B with A(0)=1 mol/L, B(0)=0 mol/L, k=0.7 s⁻¹ and duration 2 s. The analytical reference is A(2)=exp(-1.4) and B(2)=1-exp(-1.4). The standalone Kinetics script returned `status: passed` and wrote `artifacts/publication-demo/kinetics.json`. The reported output JSON SHA-256 was `2bc5d545bb6e8ac5c4428220dda960e1005018a5c87fff841598b781a3968379`; the scientific-result SHA-256 was `5075248fff92e4797627b9cacab25c693904ef54e834175266ae03ac4098c4bb`.
+
+| RK4 step h (s) | Steps | Absolute error A (mol/L) | Absolute error B (mol/L) | Mass-balance residual (mol/L) |
+|---:|---:|---:|---:|---:|
+| 0.01 | 200 | 6.94799773271 × 10⁻¹² | 6.94866386652 × 10⁻¹² | 6.66133814775 × 10⁻¹⁶ |
+| 0.005 | 400 | 4.32709423848 × 10⁻¹³ | 4.34208224931 × 10⁻¹³ | 1.44328993201 × 10⁻¹⁵ |
+| 0.001 | 2000 | 3.05311331772 × 10⁻¹⁶ | 6.66133814775 × 10⁻¹⁶ | 3.33066907388 × 10⁻¹⁶ |
+
+The maximum of the A/B absolute errors decreased by factors of approximately 16.003 and 651.833 over the successive refinements. The corresponding pairwise observed orders are approximately 4.000 and 4.026; the latter estimate is affected by floating-point round-off because the finest-step error is close to machine precision. Mass-balance residuals were between 3.33 × 10⁻¹⁶ and 1.44 × 10⁻¹⁵ mol/L. The script also rejected a duration/step-size pair that was not an integer multiple, raising `ValueError` with the expected message.
+
+These measurements support the expected fourth-order convergence trend for this single smooth synthetic first-order problem and verify the reported mass-balance invariant at the tested resolutions. They do not establish solver accuracy for stiff systems, broad kinetic models or experimental biochemical data. The report itself sets `scientific_validation` to `false`.
 
 ## 6. Evaluation
 
