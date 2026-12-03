@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from importlib.metadata import PackageNotFoundError, version as package_version
 from pathlib import Path
 from typing import Any
 
@@ -97,6 +98,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path,
                         default=Path("artifacts/publication-evaluation/domain-evaluation.json"))
     parser.add_argument("--fail-fast", action="store_true")
+    parser.add_argument("--require-no-skips", action="store_true", help="Fail if pytest reports skipped tests.")
+    parser.add_argument("--include-reference-checks", action="store_true", help="Add analytic reference checks to focused evaluation.")
     parser.add_argument("--expected-commit", help="Fail preflight unless HEAD matches this SHA.")
     args = parser.parse_args()
 
@@ -128,7 +131,9 @@ def main() -> int:
             "implementation": platform.python_implementation(),
             "platform": platform.platform(),
             "machine": platform.machine(),
+            "packages": {},
         },
+        "validation_policy": {"require_no_skips": args.require_no_skips, "reference_checks_included": args.include_reference_checks},
         "selection": selected if args.profile == "focused" else ["repository:tests/"],
         "preflight": {},
         "suites": [],
@@ -140,6 +145,12 @@ def main() -> int:
         )
     elif commit is None:
         report["preflight"]["error"] = "Unable to determine Git HEAD; run inside a Git checkout."
+
+    for distribution in ("numpy", "scipy", "biopython", "biotite", "parasail", "pysam", "rdkit", "torch", "pytest"):
+        try:
+            report["environment"]["packages"][distribution] = package_version(distribution)
+        except PackageNotFoundError:
+            report["environment"]["packages"][distribution] = None
 
     version = run_command([sys.executable, "-m", "pytest", "--version"], root, env)
     report["preflight"]["pytest"] = {
@@ -161,6 +172,9 @@ def main() -> int:
              [sys.executable, "-m", "pytest", "-q", DOMAIN_SUITES[letter][1]])
             for letter in selected
         ]
+        if args.include_reference_checks:
+            commands.append(("reference", "Independent analytic scientific reference checks",
+                             [sys.executable, "-m", "pytest", "-q", "tests/test_scientific_reference_validation.py"]))
 
     overall_failed = False
     for identifier, name, command in commands:
@@ -176,6 +190,10 @@ def main() -> int:
                 result = run_command(command, root, env)
         else:
             result = run_command(command, root, env)
+        if args.require_no_skips and result["counts"].get("skipped", 0) > 0:
+            result["status"] = "failed"
+            result["exit_code"] = 1
+            result["stderr"] = (result["stderr"] + chr(10) if result["stderr"] else "") + "Publication policy violation: skipped tests are not permitted."
         suite = {"id": identifier, "name": name, **result}
         report["suites"].append(suite)
         print(f"[{suite['status'].upper()}] {name}: {suite['counts'] or 'no pytest summary'}")
