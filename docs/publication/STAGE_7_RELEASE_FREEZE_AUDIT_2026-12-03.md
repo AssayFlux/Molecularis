@@ -11,12 +11,13 @@ No branch merge was performed. The active branches remain separate.
 | Branch | Exact head | CI run | Result |
 |---|---|---:|---|
 | `CORE` | `5853bb322f1cc5f0087e0799e8d932afc790a3c8` | [#925](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657) | 6/6 jobs successful; strict repository evaluator: 1,035 passed; 162 focused A–N/reference checks passed; coverage 83.35% |
-| `Publication/Software/001` | `145900fb49d894b0bdea89630349546fb3e347e1` | [#933](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762) | 6/6 jobs successful; strict repository evaluator: 1,032 passed; 162 focused A–N/reference checks passed; coverage 83.34% |
+| `Publication/Software/001` last fully tested code/evidence head | `145900fb49d894b0bdea89630349546fb3e347e1` | [#933](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762) | 6/6 jobs successful; strict repository evaluator: 1,032 passed; 162 focused A–N/reference checks passed; coverage 83.34% |
 | `Publication/Software/001` independent runner | same commit | [#24](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) | completed successfully on the separate Ubuntu 24.04 / Python 3.12 workflow |
+| `Publication/Software/001` documentation-refresh head | `cf5846e3f727dc0af7740dd71cad0b4d4a9daa87` | [#939](https://github.com/AssayFlux/Molecularis/actions/runs/47124326062), [#30](https://github.com/AssayFlux/Molecularis/actions/runs/47124326025) | both workflows triggered; verification pending at audit time |
 
 The strict all-extras repository evaluator used `--require-no-skips` and passed on both branch heads. A separate baseline `python-engine` pytest invocation on the publication run reported 1,031 passed and one skipped because PyTorch was not installed in that baseline job; the full optional-adapter integration job installed the model profile and its strict 1,032-test evaluator passed. This distinction is recorded to avoid describing every individual job's raw pytest output as skip-free.
 
-The six successful jobs on each branch comprise the Python engine, optional sequence/model/genomics/chemistry profiles, and full optional scientific-adapter integration. The publication integration log also confirms 17 analytic/reference checks and all fourteen A–N service suites passed.
+The six successful jobs on each previously tested branch head comprise the Python engine, optional sequence/model/genomics/chemistry profiles, and full optional scientific-adapter integration. The documentation-refresh head is a newer documentation-only commit; its CI and independent reproduction are pending and must pass before treating it as the final release candidate. The publication integration log also confirms 17 analytic/reference checks and all fourteen A–N service suites passed.
 
 ## Latest publication-run artifacts
 
