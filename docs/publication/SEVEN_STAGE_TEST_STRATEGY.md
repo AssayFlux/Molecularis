@@ -1,6 +1,6 @@
 # Molecularis: seven-stage verification and publication evidence strategy
 
-**Status vocabulary:** `implemented` means executable checks already exist; `partial` means some checks exist but acceptance criteria are not all met; `planned` means qualifying evidence is not yet archived. A document or CI workflow is not proof that a stage passed.
+**Status vocabulary:** `implemented` means executable checks already exist; `partial` means some checks exist but acceptance criteria are not all met; `pending` means qualifying evidence is not yet available. A status describes the acceptance criteria in this strategy, not merely the presence of files. A document or CI workflow is not proof that a stage passed.
 
 ## Purpose and claim boundary
 
@@ -15,12 +15,12 @@ Apply the same seven stages independently to `CORE` and `publication/software-pa
 | Stage | Name | Evidence required | Current maturity |
 |---|---|---|---|
 | 1 | Build, dependencies and static integrity | clean install, registry/schema checks, lint, compile, dependency audit, SBOM | Implemented in CI; verify each run |
-| 2 | Unit, boundary and invariant correctness | deterministic tests, invalid-input tests, numerical/property invariants, no unexpected skips | Broadly implemented; coverage and mutation testing need strengthening |
-| 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | Implemented; strict all-extras gate must be green |
-| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Expanded: analytic checks plus Biopython, RDKit and Biotite independent parity checks; manuscript-claim mapping remains required |
-| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Demonstrated for protein sequence/length/molecular-mass sub-scope; partial for the full A–N workbench |
-| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | Measurement harness expanded: multi-size repeats, median, tracemalloc and process peak-RSS metadata; raw full-run artifacts and cross-domain scaling still pending |
-| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Partial: reports capture several fields; clean-room rerun and immutable archive pending |
+| 2 | Unit, boundary and invariant correctness | deterministic tests, invalid-input tests, numerical/property invariants, no unexpected skips | **Implemented for the declared gate**; latest all-extras branch-head CI passed the complete suite with zero skips. Coverage remains descriptive, not a pass threshold |
+| 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | A–N and strict CI gates pass; clean-checkout demonstrations and archived exact-head outputs remain incomplete |
+| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Selected algorithmic parity checks are implemented (Biopython, RDKit, Biotite); complete manuscript-claim-to-reference mapping remains required |
+| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Demonstrated for two PDB protein SEQRES records (sequence, length and mass only); partial for the full A–N workbench |
+| 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | One repeated sequence microbenchmark is archived in CI; cross-domain scaling and isolated per-task RSS remain pending. Current alignment is ~56–80× slower than Biopython on tested inputs |
+| 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Current branch-head CI artifacts and SBOMs are retained; clean-room release rerun, clean-tree proof and immutable versioned archive remain pending |
 
 A stage may be reported as passed only when every applicable acceptance criterion is satisfied and evidence is attached to the exact commit. If not applicable, document why; never silently mark it passed.
 
@@ -118,14 +118,14 @@ Required checks:
 
 Existing analytic suite: `tests/test_scientific_reference_validation.py` contains deterministic analytic/invariant checks for molecular graph connectivity/formula, sequence transformations and alignment, protein residue mass, contig N50/GC, structure rigid-transform RMSD, Tanimoto set similarity, Jukes–Cantor distance, Newick patristic distances, CPM normalization, Shannon entropy, simulation and kinetics calculations.
 
-These are analytic/invariant checks, **not 17 independent external biological datasets**.
+These are analytic/invariant checks, **not 17 independent external biological datasets**. Selected independent implementation comparisons are additionally recorded in `docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md` (Biopython, RDKit and Biotite). The Stage 4 gate remains partial until each manuscript algorithmic claim is explicitly mapped to the matching reference semantics, fixture, tolerance and result.
 
-Additional comparisons to implement:
-- Kinetics: compare RK4 against SciPy `solve_ivp` on the same ODE, time grid and tolerances; include step-refinement convergence and a documented error norm.
-- Sequence: compare equivalent global-alignment scores and reconstructed alignments against pinned Biopython/Parasail settings; disclose tie-breaking differences.
-- Chemistry: RDKit parity only when representation, aromaticity, stereochemistry and descriptor definitions are identical.
-- Structure: compare selected geometry/RMSD against a pinned independent implementation on curated structures.
-- RNA folding/simulation: compare only with matching model, parameters, force field, temperature and constraints.
+Additional comparisons still needed for broader manuscript coverage:
+- Kinetics: expand the existing SciPy reference check with step-refinement convergence and a documented error norm across representative systems.
+- Sequence: add broader alignment cases and document tie-breaking differences beyond the current Biopython score/traceback parity.
+- Chemistry: broaden RDKit checks only where representation, aromaticity, stereochemistry and descriptor definitions are identical.
+- Structure: extend the pinned Biotite comparison to curated structures and additional geometry contracts.
+- RNA folding/simulation and remaining domains: compare only with matching models, parameters, force fields, temperatures and constraints.
 
 Acceptance criteria:
 - Each comparison identifies reference source/version, fixture hash, method, parameters, units and tolerance.
@@ -172,7 +172,7 @@ Acceptance criteria:
 - Limitations and dataset representativeness are reported.
 - Domains without qualifying evidence remain **not independently biologically validated**.
 
-Current status: the protein-sequence truth-set sub-scope is demonstrated by two real public PDB-derived sequences with exact sequence/hash checks and independent Biopython molecular-mass comparison. The broader Stage 5 gate for the full A–N workbench remains partial: external truth sets are still pending for other domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
+Current status: the protein-sequence truth-set sub-scope is demonstrated by two real public PDB-derived SEQRES records with exact sequence/hash checks, sequence-length checks and independent Biopython molecular-mass comparison. The broader Stage 5 gate for the full A–N workbench remains partial: external truth sets are still pending for other domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
 
 ## Stage 6 — Performance, memory, scalability and resource safety
 
@@ -195,7 +195,7 @@ Acceptance criteria:
 - Resource ceilings fail safely and predictably.
 - No product-wide speed/superiority claim is inferred from one algorithm or synthetic workload.
 
-Current evidence: smoke benchmarks cover many services; the sequence alignment script provides one task-specific comparator with warm-ups, repeated medians, Python-managed allocation peak and whole-process `ru_maxrss` metadata. The latter includes interpreter baseline and all benchmark cases, so it is not per-task RSS. Cross-domain scaling curves, isolated per-task process RSS, archived raw measurements and representative public-data workloads remain partial/pending.
+Current evidence: smoke benchmarks cover many services; the sequence alignment script provides one task-specific comparator with warm-ups, repeated measurements, median/Q1/Q3/IQR/standard deviation, Python-managed allocation peak and whole-process `ru_maxrss` metadata. On the current synthetic workload Molecularis is approximately 56–80× slower than Biopython; the optimization is a storage improvement, not evidence of competitive runtime. The latter includes interpreter baseline and all benchmark cases, so it is not per-task RSS. Cross-domain scaling curves, isolated per-task process RSS, representative public-data workloads and broader raw benchmark archives remain pending. The current benchmark is not a product-wide performance claim.
 
 Current evidence locations: `services/*/benchmarks/`, `scripts/publication/benchmark_sequence_alignment.py`, `docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md`.
 
