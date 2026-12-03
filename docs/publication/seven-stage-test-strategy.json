@@ -89,7 +89,8 @@
         "Independent reference method and predeclared metrics are documented",
         "Results and limitations are reproducible",
         "Pinned PDB SEQRES protein fixtures pass exact sequence and SHA-256 checks",
-        "Protein sequence length and molecular mass agree with Biopython within 0.05 Da"
+        "Protein sequence length and molecular mass agree with Biopython within 0.05 Da",
+        "Protein sequence/length/molecular-mass sub-scope demonstrated on two pinned PDB SEQRES records; other domains explicitly remain unvalidated"
       ],
       "evidence": [
         "docs/publication/SCIENTIFIC_VALIDATION_MATRIX.md",
@@ -109,11 +110,13 @@
         "Warmups, repetitions, median and dispersion reported",
         "Process peak RSS distinguished from tracemalloc",
         "Raw measurements and environment are archived",
-        "Resource ceilings tested below/at/above limits"
+        "Resource ceilings tested below/at/above limits",
+        "Sequence benchmark records whole-process peak RSS separately from tracemalloc; interpretation states process-baseline and cumulative-scope limitation"
       ],
       "evidence": [
         "services/*/benchmarks/",
         "scripts/publication/benchmark_sequence_alignment.py",
+        "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md"
       ]
     },
