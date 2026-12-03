@@ -17,8 +17,8 @@ Apply the same seven stages independently to `CORE` and `publication/software-pa
 | 1 | Build, dependencies and static integrity | clean install, registry/schema checks, lint, compile, dependency audit, SBOM | Implemented in CI; verify each run |
 | 2 | Unit, boundary and invariant correctness | deterministic tests, invalid-input tests, numerical/property invariants, no unexpected skips | Broadly implemented; coverage and mutation testing need strengthening |
 | 3 | A–N service integration and workflows | 14 domain suites, artifact lifecycle, provenance, workflow execution, full repository suite | Implemented; strict all-extras gate must be green |
-| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Partial: analytic checks exist; external biological truth sets are separate |
-| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Pending by domain |
+| 4 | Independent mathematical and algorithmic references | analytic solutions, hand calculations, independent implementation parity and tolerances | Expanded: analytic checks plus Biopython codon-table and alignment parity; broader domain comparators remain partial |
+| 5 | Biological truth-set validation | licensed, versioned, checksummed public fixtures, predeclared metrics and independent expected results | Partial: two PDB protein SEQRES records validated for sequence/length/mass; all other domains pending |
 | 6 | Performance, memory and scale | repeated workloads, scaling curves, peak RSS, resource budgets, comparator parity and raw measurements | Partial: smoke benchmarks and one sequence comparator exist |
 | 7 | Reproducibility, provenance and release freeze | exact commit, clean tree, locked environment, input/output hashes, seeds, raw reports, SBOM and tagged release | Partial: reports capture several fields; clean-room rerun and immutable archive pending |
 
@@ -172,7 +172,7 @@ Acceptance criteria:
 - Limitations and dataset representativeness are reported.
 - Domains without qualifying evidence remain **not independently biologically validated**.
 
-Current status: external truth-set validation is pending for A–N; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
+Current status: a real public PDB-derived truth-set is now exercised for two protein sequences and their molecular-mass descriptors. This is a narrow Stage 5 demonstration, not domain-wide validation. External truth-set validation remains pending for the other A–N domains; cohort evidence is synthetic-only. No general biological or clinical accuracy claim is justified by the current matrix.
 
 ## Stage 6 — Performance, memory, scalability and resource safety
 
