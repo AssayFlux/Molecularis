@@ -1,5 +1,8 @@
 # Scientific validation matrix and publication gates
 
+> Use [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md) as the master protocol for stage-by-stage acceptance criteria, evidence retention and publication claim boundaries. This matrix records domain coverage and pending independent validation.
+
+
 This matrix separates software correctness from scientific validity. A passing
 pytest suite establishes only the properties that its fixtures and assertions
 actually exercise.
