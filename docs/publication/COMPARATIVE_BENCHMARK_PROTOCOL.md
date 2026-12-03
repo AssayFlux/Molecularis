@@ -69,8 +69,8 @@ The clean-checkout runner `scripts/publication/benchmark_domain_suite.py` provid
 
 The process RSS value is the child process high-water mark and includes interpreter/import baseline; it is not incremental memory used only by the benchmarked operation. It is recorded separately from `tracemalloc` and must not be interpreted as native allocation attributable solely to the task.
 
-Both branch runs passed the full suite:
-- CORE: [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
-- publication/software-paper-prep: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
+The latest recorded historical CI runs passed the full suite; these are not current-head certification:
+- CORE: [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
+- Publication/Software/001: [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
 
 The separate sequence comparator remains a negative result: Molecularis was approximately 57–74× slower than Biopython on CORE and 57–87× slower on the publication branch at the tested lengths. The scaling profile does not establish product-wide performance competitiveness or scientific validity.
