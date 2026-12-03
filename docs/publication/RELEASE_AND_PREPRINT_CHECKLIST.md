@@ -12,7 +12,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
 - [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
-- [x] Independent clean-runner reproduction completed successfully on Ubuntu 24.04 / Python 3.12: [run 47115718768](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768), at the publication candidate commit. A post-documentation rerun is required and is pending.
+- [ ] Independent clean-runner reproduction for the latest documentation-refresh head is not yet complete: [run #30](https://github.com/AssayFlux/Molecularis/actions/runs/47124326025) was cancelled. The prior candidate's independent run [#24](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) passed on the earlier commit; it does not replace a successful rerun for the current head.
 - [x] Verify latest publication evidence ZIP digest and internal manifests: all-optional artifact 19/19; independent-runner artifact 14/14. The two run-metadata records identify the same tested publication commit.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
