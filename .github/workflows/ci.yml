@@ -76,6 +76,53 @@ jobs:
         run: PYTHONPATH=python python services/sequence/benchmarks/sequence_benchmark.py --records 1000 --bases-per-record 1000
       - name: Run tests
         run: pytest
+
+  scientific-all-optional:
+    name: Full optional scientific adapter integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install all optional scientific adapters
+        run: python -m pip install -e ".[dev,model,sequence,genomics,chemistry]"
+      - name: Assert optional scientific packages are available
+        run: |
+          python - <<'PY'
+          import Bio
+          import biotite
+          import parasail
+          import pysam
+          import torch
+          from rdkit import Chem
+          print("Biopython", Bio.__version__)
+          print("Biotite", biotite.__version__)
+          print("Parasail", parasail.__version__)
+          print("pysam", pysam.__version__)
+          print("PyTorch", torch.__version__)
+          print("RDKit", Chem.rdBase.rdkitVersion)
+          PY
+      - name: Run full repository evaluation with optional adapters
+        run: |
+          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py \
+            --profile repository \
+            --output artifacts/publication-evaluation/repository-tests-all-extras.json
+      - name: Run comparative sequence alignment benchmark
+        run: |
+          PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
+            --lengths 64,128,256,512 --repetitions 5
+      - name: Upload optional-adapter test and benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-all-optional-evidence
+          path: |
+            artifacts/publication-evaluation/repository-tests-all-extras.json
+            artifacts/publication-benchmarks/
+          if-no-files-found: error
+
   scientific-optional-profiles:
     runs-on: ubuntu-latest
     timeout-minutes: 35
