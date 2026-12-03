@@ -108,9 +108,8 @@ jobs:
           PY
       - name: Run full repository evaluation with optional adapters
         run: |
-          PYTHONPATH=python python scripts/publication/run_domain_evaluation.py \
-            --profile repository \
-            --output artifacts/publication-evaluation/repository-tests-all-extras.json
+          mkdir -p artifacts/publication-evaluation
+          PYTHONPATH=python pytest -q tests/ --junitxml=artifacts/publication-evaluation/repository-tests-all-extras.xml
       - name: Run comparative sequence alignment benchmark
         run: |
           PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
