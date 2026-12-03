@@ -610,13 +610,13 @@ Median runtimes (milliseconds):
 
 **Performance conclusion:** the rolling-row / compact-bytearray traceback implementation reduces storage, but Molecularis remains substantially slower than Biopython for this task. It is not performance-competitive on the tested alignment workload. This is one synthetic microbenchmark, not a product-wide comparison or scientific-validity test.
 
-- [CORE latest all-extras CI run #47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385)
-- [Publication latest all-extras CI run #47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763)
+- [CORE latest fully audited all-extras CI run #47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585)
+- [Publication latest fully audited all-extras CI run #47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
 
 ## A–N synthetic scaling profile
 
-The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47106095385](https://github.com/AssayFlux/Molecularis/actions/runs/47106095385) and [Publication run 47106107763](https://github.com/AssayFlux/Molecularis/actions/runs/47106107763). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
+The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47108447585](https://github.com/AssayFlux/Molecularis/actions/runs/47108447585) and [Publication run 47108457928](https://github.com/AssayFlux/Molecularis/actions/runs/47108457928). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
 
 Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
 
@@ -626,7 +626,7 @@ Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](do
 
 | Branch | Full repository tests (all extras) | A–N + analytic references | Package coverage | CI jobs |
 |---|---:|---:|---:|---:|
-| CORE | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
-| Historical publication-preparation snapshot (not current branch head) | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
+| CORE (run #894) | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
+| Publication/Software/001 (run #895) | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
 
-The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. Both current branch heads passed 6/6 jobs, 162 focused checks and their strict all-extras suites with zero skips. These are engineering results, not evidence that every scientific function is biologically validated. Stage 7 remains partial: the immutable release tag and persistent DOI/archive are not yet created; post-tag verification and a separate second-environment rerun are pending.
+The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. Both latest fully audited branch runs passed 6/6 jobs, 162 focused checks and their strict all-extras suites with zero skips. A later publication runner fix separates tracked source changes from untracked CI artifacts and is under CI verification. These are engineering results, not evidence that every scientific function is biologically validated. Stage 7 remains partial: immutable release tag, GitHub release, persistent DOI/archive, third-party license clearance, post-tag verification and separate second-environment rerun remain pending.
