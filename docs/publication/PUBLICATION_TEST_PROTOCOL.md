@@ -5,7 +5,7 @@
 
 ## Supported full gate (Linux x86_64, Python 3.11)
 
-Run from a clean checkout of either `CORE` or `publication/software-paper-prep`:
+Run from a clean checkout of either `CORE` or `Publication/Software/001`:
 
 ```bash
 python -m pip install -e ".[dev,model,sequence,genomics,chemistry]"
