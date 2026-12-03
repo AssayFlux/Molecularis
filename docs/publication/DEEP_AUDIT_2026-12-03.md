@@ -64,6 +64,7 @@ These runs predate the current citation/workflow/documentation updates. Workflow
 
 - Added the confirmed ORCID to `CITATION.cff` on both active branches.
 - Added the ORCID to the manuscript author metadata and removed the unsupported AssayFlux-as-affiliation wording, leaving affiliation confirmation open.
+- Added a scoped primary-source related-work baseline for Snakemake, Nextflow, Galaxy, CWL, W3C PROV-DM and RO-Crate; method-specific references remain outstanding.
 - Corrected the CI branch filters on both branches to the actual active branch name.
 - Updated the publication-package README to distinguish historical test evidence from current branch-head verification.
 - Preserved branch separation; no merge, tag, release or DOI was fabricated.
