@@ -31,8 +31,11 @@ Outputs:
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.json`
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
 - `artifacts/publication-benchmarks/sequence-alignment-memory.svg`
+- `artifacts/publication-benchmarks/sequence-alignment-memory.svg`
 
-The SVG is a task-specific runtime chart, not a whole-product leaderboard.
+The SVG is a task-specific runtime chart, not a whole-product leaderboard. A second SVG reports Molecularis Python-managed peak allocations using tracemalloc; it excludes native C/C++ allocations and process baseline, so it is not total RSS or a fair native-library memory comparison.
+
+For caller-supplied biological FASTA records, pass `--fasta path/to/pair.fasta --dataset-label "dataset name" --dataset-citation "DOI or accession"`. The runner uses the first two records, records the input SHA-256 and identifiers, and verifies alignment traceback reconstruction and score parity. Provenance and redistribution rights remain the caller's responsibility; a label or URL is not independently verified by the script. The native algorithm's configured cell ceiling still applies.
 No benchmark values are pre-filled or fabricated; the graph is generated from
 measurements on the machine that runs the script.
 
