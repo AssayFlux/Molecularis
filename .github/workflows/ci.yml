@@ -130,7 +130,7 @@ jobs:
             --output-dir artifacts/publication-benchmarks/fasta-smoke
       - name: Verify clean checkout and prepare publication evidence directories
         run: |
-          test -z "$(git status --porcelain)"
+          test -z "$(git status --porcelain --untracked-files=no)"
           mkdir -p artifacts/publication-evaluation/demos artifacts/publication-evaluation/references artifacts/publication-benchmarks/domain-suite
           git rev-parse HEAD > artifacts/publication-evaluation/source-commit.txt
       - name: Run clean-checkout Sequence and Kinetics demonstrations
@@ -148,6 +148,15 @@ jobs:
           PYTHONPATH=python python validation/omics_nb2_scipy_reference.py > artifacts/publication-evaluation/references/omics-scipy.json
           PYTHONPATH=python python validation/pkpd_scipy_reference.py > artifacts/publication-evaluation/references/pkpd-scipy.json
           PYTHONPATH=python python validation/chemistry_reference.py > artifacts/publication-evaluation/references/chemistry-rdkit.json
+          python - <<'PY'
+          import json, pathlib
+          base = pathlib.Path("artifacts/publication-evaluation/references")
+          for path in sorted(base.glob("*.json")):
+              report = json.loads(path.read_text(encoding="utf-8"))
+              if report.get("overall_pass") is not True:
+                  raise SystemExit(f"independent reference did not pass: {path}")
+          print("All extended independent reference reports passed.")
+          PY
       - name: Run repeated multi-domain scaling benchmarks
         run: |
           PYTHONPATH=python python scripts/publication/benchmark_domain_suite.py --repetitions 3 --output-dir artifacts/publication-benchmarks/domain-suite
@@ -168,7 +177,7 @@ jobs:
               "repository": os.environ.get("GITHUB_REPOSITORY"),
               "branch": os.environ.get("GITHUB_REF_NAME"),
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-              "source_checkout_clean_at_job_start": True,
+              "tracked_source_tree_clean_before_evidence_generation": True,
               "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
               "workflow_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
               "python": sys.version,
@@ -182,7 +191,9 @@ jobs:
                   "GitHub Actions retention is temporary; this is not an immutable DOI archive."
               ]
           }
-          (base / "run-metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          metadata_path = base / "run-metadata.json"
+          metadata_path.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          hashes[str(metadata_path)] = hashlib.sha256(metadata_path.read_bytes()).hexdigest()
           (base / "SHA256SUMS").write_text("\n".join(f"{digest}  {path}" for path, digest in sorted(hashes.items())) + "\n", encoding="utf-8")
           PY
       - name: Upload optional-adapter test and benchmark evidence
