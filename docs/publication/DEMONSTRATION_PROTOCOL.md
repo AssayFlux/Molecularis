@@ -1,6 +1,6 @@
 # Paper 01 — reproducible demonstration protocol
 
-**Status (2026-12-03):** the Sequence demo was executed by the repository owner in Termux on commit `dbe7ad21768224993bc96c345d795ab4c16d4424` and returned `status: passed`. Its JSON output SHA-256 was `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba`; scientific-result SHA-256 was `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. This is owner-provided Termux evidence and has not been independently reproduced here. The standalone Kinetics script was implemented on publication branch commit `1aab0b10e85158882843676510b045fe121b2e3b`; it has not yet been run. The clean paper-release demonstration and manuscript Results remain pending.  
+**Status (2026-12-03):** both standalone demonstrations were executed by the repository owner in Termux and returned `status: passed`. Sequence was run with commit argument `dbe7ad21768224993bc96c345d795ab4c16d4424`; its output JSON SHA-256 is `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba` and scientific-result SHA-256 is `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. Kinetics was run with commit argument `fecf79f109aba4b2be78334e68e4cb530e868207`; its output JSON SHA-256 is `2bc5d545bb6e8ac5c4428220dda960e1005018a5c87fff841598b781a3968379` and scientific-result SHA-256 is `5075248fff92e4797627b9cacab25c693904ef54e834175266ae03ac4098c4bb`. The reported numerical values are recorded below. These are owner-provided Termux run records, not independently reproduced runs. The JSON output files have not yet been copied into the repository's immutable evidence archive. The clean paper-release demonstration and full test/CI evidence remain pending.  
 **Rule:** every reported output must be regenerated from the exact immutable paper commit.
 
 ## Demonstration A — sequence artifact and Rulebook operations
@@ -55,12 +55,22 @@ The existing test checks the numerical A concentration against exp(-1.4) with re
 **Scientific boundary**
 This is a synthetic, idealized first-order model. It does not validate a biochemical mechanism, experimental parameter, stiff system behaviour or broad solver accuracy. The kinetics acceptance record explicitly defers independent solver comparisons and kinetic benchmark/reference concordance.
 
+**Observed owner-run Termux results (2026-12-03)**
+
+| Step size (s) | Steps | Absolute error A | Absolute error B | Mass-balance residual |
+|---:|---:|---:|---:|---:|
+| 0.01 | 200 | 6.94799773271e-12 | 6.94866386652e-12 | 6.66133814775e-16 |
+| 0.005 | 400 | 4.32709423848e-13 | 4.34208224931e-13 | 1.44328993201e-15 |
+| 0.001 | 2000 | 3.05311331772e-16 | 6.66133814775e-16 | 3.33066907388e-16 |
+
+Maximum component-wise absolute error decreased by factors 16.003 and 651.833. Pairwise observed orders are approximately 4.000 and 4.026; the second estimate is influenced by floating-point round-off at the finest step. The invalid time-grid negative test was rejected with `ValueError` and the expected message. The script assertions all reported true, including mass balance within 1e-12 and error reduction at each refinement.
+
 **Paper evidence still required**
-1. Re-run the test and a standalone example on the frozen release.
-2. Record observed A and B values, absolute/relative error against the analytic solution and mass-balance residual.
-3. Include step-size convergence (at least three step sizes) and report how error changes.
-4. Record artifact digest, provenance and execution budget.
-5. Keep the result labelled as a mathematical reference demonstration, not experimental validation.
+1. Transfer the actual JSON reports into a versioned, immutable evidence archive and verify their checksums there.
+2. Re-run the focused tests and both scripts from a clean checkout of the frozen paper release.
+3. Record artifact digest, schema, provenance and exact environment from the JSON reports.
+4. Obtain an independent solver/reference comparison if making claims beyond this analytic first-order fixture.
+5. Keep the result labelled as a synthetic mathematical reference demonstration, not experimental or broad scientific validation.
 
 ## Why these two workflows
 
