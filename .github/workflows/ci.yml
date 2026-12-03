@@ -128,6 +128,63 @@ jobs:
             --fasta validation/fixtures/sequence/synthetic-reference.fasta \
             --dataset-label synthetic-reference-smoke --repetitions 3 \
             --output-dir artifacts/publication-benchmarks/fasta-smoke
+      - name: Verify clean checkout and prepare publication evidence directories
+        run: |
+          test -z "$(git status --porcelain)"
+          mkdir -p artifacts/publication-evaluation/demos artifacts/publication-evaluation/references artifacts/publication-benchmarks/domain-suite
+          git rev-parse HEAD > artifacts/publication-evaluation/source-commit.txt
+      - name: Run clean-checkout Sequence and Kinetics demonstrations
+        run: |
+          COMMIT="$(git rev-parse HEAD)"
+          PYTHONPATH=python python scripts/publication/demo_sequence.py --commit "$COMMIT" --output artifacts/publication-evaluation/demos/sequence-demo.json
+          PYTHONPATH=python python scripts/publication/demo_kinetics.py --commit "$COMMIT" --output artifacts/publication-evaluation/demos/kinetics-demo.json
+      - name: Run extended independent reference implementations
+        run: |
+          set -euo pipefail
+          PYTHONPATH=python python validation/genetic_code_biopython_reference.py > artifacts/publication-evaluation/references/genetic-code-biopython.json
+          PYTHONPATH=python python validation/structure_biopython_reference.py > artifacts/publication-evaluation/references/structure-biopython.json
+          PYTHONPATH=python python validation/phylo_biopython_reference.py > artifacts/publication-evaluation/references/phylogeny-biopython.json
+          PYTHONPATH=python python validation/kinetics_scipy_reference.py > artifacts/publication-evaluation/references/kinetics-scipy.json
+          PYTHONPATH=python python validation/omics_nb2_scipy_reference.py > artifacts/publication-evaluation/references/omics-scipy.json
+          PYTHONPATH=python python validation/pkpd_scipy_reference.py > artifacts/publication-evaluation/references/pkpd-scipy.json
+          PYTHONPATH=python python validation/chemistry_reference.py > artifacts/publication-evaluation/references/chemistry-rdkit.json
+      - name: Run repeated multi-domain scaling benchmarks
+        run: |
+          PYTHONPATH=python python scripts/publication/benchmark_domain_suite.py --repetitions 3 --output-dir artifacts/publication-benchmarks/domain-suite
+      - name: Create commit-pinned evidence manifest and checksums
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess, sys
+          root = pathlib.Path(".")
+          base = root / "artifacts/publication-evaluation"
+          paths = [base, root / "artifacts/publication-benchmarks/domain-suite"]
+          files = sorted(p for parent in paths for p in parent.rglob("*") if p.is_file() and p.name not in {"run-metadata.json", "SHA256SUMS", "requirements-freeze.txt"})
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          freeze = subprocess.run([sys.executable, "-m", "pip", "freeze", "--exclude-editable"], check=True, capture_output=True, text=True).stdout
+          (base / "requirements-freeze.txt").write_text(freeze, encoding="utf-8")
+          hashes[str(base / "requirements-freeze.txt")] = hashlib.sha256((base / "requirements-freeze.txt").read_bytes()).hexdigest()
+          metadata = {
+              "schema": "molecularis.publication-run-metadata.v1",
+              "repository": os.environ.get("GITHUB_REPOSITORY"),
+              "branch": os.environ.get("GITHUB_REF_NAME"),
+              "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "source_checkout_clean_at_job_start": True,
+              "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
+              "workflow_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "python": sys.version,
+              "platform": platform.platform(),
+              "machine": platform.machine(),
+              "artifacts_sha256": hashes,
+              "scientific_validation": False,
+              "limitations": [
+                  "Synthetic demonstrations and benchmarks do not establish biological truth.",
+                  "Reference scripts establish only their stated algorithms and fixtures.",
+                  "GitHub Actions retention is temporary; this is not an immutable DOI archive."
+              ]
+          }
+          (base / "run-metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          (base / "SHA256SUMS").write_text("\n".join(f"{digest}  {path}" for path, digest in sorted(hashes.items())) + "\n", encoding="utf-8")
+          PY
       - name: Upload optional-adapter test and benchmark evidence
         uses: actions/upload-artifact@v4
         with:
@@ -138,6 +195,13 @@ jobs:
             artifacts/publication-evaluation/coverage.xml
             artifacts/publication-evaluation/coverage.json
             artifacts/publication-benchmarks/
+            artifacts/publication-evaluation/demos/
+            artifacts/publication-evaluation/references/
+            artifacts/publication-evaluation/source-commit.txt
+            artifacts/publication-evaluation/requirements-freeze.txt
+            artifacts/publication-evaluation/run-metadata.json
+            artifacts/publication-evaluation/SHA256SUMS
+            artifacts/publication-benchmarks/domain-suite/
           if-no-files-found: error
 
   scientific-optional-profiles:
