@@ -25,12 +25,13 @@
         "scripts/check_registry.py",
         "scripts/validate_schemas.py",
         "scripts/generate_environment_sbom.py"
-      ]
+      ],
+      "assessment": "Implemented and verified on the current branch head by the successful CI run; clean install, static checks, dependency audit and SBOM generation all completed."
     },
     {
       "id": 2,
       "name": "Unit, boundary, invariant and failure-path correctness",
-      "status": "partial",
+      "status": "implemented",
       "acceptance": [
         "Complete tests suite passes",
         "All-extras environment has zero skips",
@@ -42,7 +43,8 @@
         "tests/",
         "scripts/publication/run_domain_evaluation.py",
         "tests/test_publication_runner.py"
-      ]
+      ],
+      "assessment": "Implemented for the declared acceptance criteria: current all-extras CI completed the full repository suite with zero skips, plus focused A–N/reference tests and regression/boundary coverage. Reported coverage is descriptive, not a scientific-quality score."
     },
     {
       "id": 3,
@@ -58,7 +60,8 @@
         "tests/test_*_service.py",
         "scripts/publication/run_domain_evaluation.py",
         "docs/publication/DOMAIN_EVALUATION_PLAN.md"
-      ]
+      ],
+      "assessment": "A–N service suites and the strict full-suite CI gate pass. The two documented clean-checkout demonstrations have not been rerun and archived on this exact CORE head; keep the end-to-end publication gate partial."
     },
     {
       "id": 4,
@@ -77,7 +80,8 @@
         "tests/test_biological_truth_sets.py",
         "validation/genetic_code_biopython_reference.py",
         "validation/requirements-reference.txt"
-      ]
+      ],
+      "assessment": "Independent comparisons are implemented for selected algorithms (Biopython, RDKit and Biotite, plus analytic checks). The stage remains partial until every algorithmic claim in the manuscript is mapped to an exact reference, fixture, semantics and tolerance."
     },
     {
       "id": 5,
@@ -99,7 +103,8 @@
         "validation/fixtures/protein/pdb-seqres-reference.fasta",
         "tests/test_biological_truth_sets.py",
         "docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md"
-      ]
+      ],
+      "assessment": "Demonstrated only for the protein sequence/length/molecular-mass sub-scope on two pinned PDB SEQRES records. The complete A–N biological truth-set gate remains partial; other domains are not independently validated."
     },
     {
       "id": 6,
@@ -118,7 +123,8 @@
         "scripts/publication/benchmark_sequence_alignment.py",
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "docs/publication/sequence-alignment-baseline-2026-12-03.svg"
-      ]
+      ],
+      "assessment": "The sequence-alignment comparator and multi-size repeated measurements are present, but this is one synthetic microbenchmark and Molecularis remains roughly 56–80x slower than Biopython on the tested sizes. Cross-domain workloads, isolated per-task RSS and broader scaling evidence remain incomplete; do not label performance-competitive."
     },
     {
       "id": 7,
@@ -135,7 +141,8 @@
         "docs/publication/PUBLICATION_TEST_PROTOCOL.md",
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "artifacts/publication-evaluation/"
-      ]
+      ],
+      "assessment": "Current branch-head CI, test reports, coverage, SBOM and benchmark artifacts are retained by GitHub Actions. A clean-room rerun of the frozen release, clean-tree proof, immutable version tag and persistent release evidence archive remain pending."
     }
   ]
 }
