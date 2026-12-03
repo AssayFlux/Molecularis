@@ -2,7 +2,7 @@
 
 ## Result
 
-**PARTIAL — current-head engineering CI and independent reproduction PASS; release, permanent archive, and rights clearance remain OPEN.**
+**PARTIAL — latest publication-candidate CI, independent reproduction and evidence checksums PASS; immutable release, permanent archive and rights clearance remain OPEN.**
 
 No branch merge was performed. The active branches remain separate.
 
@@ -13,21 +13,19 @@ No branch merge was performed. The active branches remain separate.
 | `CORE` | `5853bb322f1cc5f0087e0799e8d932afc790a3c8` | [#925](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657) | 6/6 jobs successful; strict repository evaluator: 1,035 passed; 162 focused A–N/reference checks passed; coverage 83.35% |
 | `Publication/Software/001` last fully tested code/evidence head | `145900fb49d894b0bdea89630349546fb3e347e1` | [#933](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762) | 6/6 jobs successful; strict repository evaluator: 1,032 passed; 162 focused A–N/reference checks passed; coverage 83.34% |
 | `Publication/Software/001` independent runner | same commit | [#24](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) | completed successfully on the separate Ubuntu 24.04 / Python 3.12 workflow |
-| `Publication/Software/001` documentation-refresh head | `cf5846e3f727dc0af7740dd71cad0b4d4a9daa87` | [#939](https://github.com/AssayFlux/Molecularis/actions/runs/47124326062), [#30](https://github.com/AssayFlux/Molecularis/actions/runs/47124326025) | both workflows triggered; verification pending at audit time |
+| `Publication/Software/001` latest tested candidate | `f502a3dc06aa5eb135fec676d45b02c8c724b088` | [#942](https://github.com/AssayFlux/Molecularis/actions/runs/47129296414), [#33](https://github.com/AssayFlux/Molecularis/actions/runs/47129296442) | CI 6/6 jobs; 1,032 strict tests, zero skips; 162 focused checks; 83.34% coverage; independent Ubuntu 24.04 / Python 3.12 reproduction passed |
 
-The strict all-extras repository evaluator used `--require-no-skips` and passed on both branch heads. A separate baseline `python-engine` pytest invocation on the publication run reported 1,031 passed and one skipped because PyTorch was not installed in that baseline job; the full optional-adapter integration job installed the model profile and its strict 1,032-test evaluator passed. This distinction is recorded to avoid describing every individual job's raw pytest output as skip-free.
-
-The six successful jobs on each previously tested branch head comprise the Python engine, optional sequence/model/genomics/chemistry profiles, and full optional scientific-adapter integration. The documentation-refresh head is a newer documentation-only commit; its CI and independent reproduction are pending and must pass before treating it as the final release candidate. The publication integration log also confirms 17 analytic/reference checks and all fourteen A–N service suites passed.
+The strict all-extras repository evaluator used `--require-no-skips` and passed on the latest publication candidate with 1,032 tests and zero skips. The separate baseline `python-engine` pytest invocation reports one skip when PyTorch is absent from that baseline job; the full optional-adapter integration installs the model profile and the strict all-extras evaluator passes without skips. The latest candidate's integration log confirms 17 analytic/reference checks and all fourteen A–N service suites passed.
 
 ## Latest publication-run artifacts
 
 | Artifact | ID | GitHub SHA-256 digest | Retention |
 |---|---:|---|---|
-| `molecularis-python-environment-sbom` | 15726056833 | `57abc926cc5f32d800224dedea2d1ca35f14234bf2d6b656e8bc6b1c95d28cd1` | expires 2027-03-03 |
-| `molecularis-all-optional-evidence` | 15725942239 | `a953492d86d3d0a9216c9967658dc1a899b3ff616cd0fd05b1eb18d54f5740d4` | expires 2027-03-03 |
-| `molecularis-independent-reproducibility-python312` | 15726896817 | `e7ca98786c9b5393f4872b6b00fe49ad17d4624638ca2cf2337f7d630f96f264` | expires 2027-03-03 |
+| `molecularis-python-environment-sbom` | 15732967904 | `91bc78d5217c1f587de2552eb34c746d336a371d73a47d0666f4e6fdff19e32e` | expires 2027-03-03 |
+| `molecularis-all-optional-evidence` | 15734453280 | `8e87b2a732b3c91489e0e3f442d3e694b730f6cf0fe2e2840dbd469f443052ee` | expires 2027-03-03 |
+| `molecularis-independent-reproducibility-python312` | 15733473132 | `23d5dd9c88dd6acd485dbf31f0f268747651d61dc56a9ace265f554839e89803` | expires 2027-03-03 |
 
-These are temporary GitHub Actions artifacts, not a permanent archive. The three ZIPs were downloaded and verified in this audit. Each ZIP's SHA-256 matched the GitHub artifact digest. The all-optional evidence ZIP's 19/19 internal SHA-256 entries passed; the independent-runner ZIP's 14/14 entries passed. Both run-metadata files identify the exact publication commit `145900fb49d894b0bdea89630349546fb3e347e1`. These results belong to runs #933 and #24, not the historical #922/#924 runs.
+These are temporary GitHub Actions artifacts, not a permanent archive. All three ZIPs were downloaded. Their SHA-256 values match GitHub's artifact digests. The all-optional evidence ZIP's 19/19 internal SHA-256 entries passed; the independent-runner ZIP's 14/14 entries passed. Both run-metadata files identify exact publication candidate `f502a3dc06aa5eb135fec676d45b02c8c724b088` and set `scientific_validation: false`. The SBOM ZIP contains 1,310 packages; every declared and concluded license is `NOASSERTION`.
 
 ## Licensing and rights review
 
@@ -57,18 +55,18 @@ The repository records Md Safarujjaman and ORCID `0009-0003-0132-332X` in `CITAT
 | Gate | Status | Evidence |
 |---|---|---|
 | Latest CORE and publication branch-head CI | PASS | Runs #925 and #933, 6/6 jobs each |
-| Independent second-environment reproduction | PASS | Run #24 completed successfully |
+| Independent second-environment reproduction | PASS | Run #33 completed successfully on the exact latest publication candidate |
 | Package version metadata | PRESENT, NOT APPROVED | `0.1.0` appears in `pyproject.toml` and `CITATION.cff` |
 | Immutable `v0.1.0` tag | OPEN | No tag creation verified |
 | GitHub Release | OPEN | Releases API currently returns an empty list |
 | Persistent DOI archive | OPEN | No archive or DOI verified |
-| Download and internal checksum verification of latest artifacts | OPEN | Only GitHub artifact digests verified in this audit |
+| Download and internal checksum verification of latest artifacts | PASS | Run #942 evidence ZIP 19/19; run #33 independent ZIP 14/14; SBOM ZIP SHA-256 verified |
 | Third-party license/data/model rights review | OPEN | SBOM license metadata unresolved; bundled assets need provenance review |
 | Post-tag CI and archive/source identity check | OPEN | Requires an approved tag and archive |
 
 ## Completion sequence
 
-1. Confirm version `0.1.0` and exact candidate commit `145900fb49d894b0bdea89630349546fb3e347e1`.
+1. Confirm version `0.1.0` and exact candidate commit `f502a3dc06aa5eb135fec676d45b02c8c724b088`; the latest CI and independent reproduction pass on this commit.
 2. Create immutable `v0.1.0` tag and GitHub Release only after that approval.
 3. Deposit the exact tagged source and evidence bundle in a persistent archive, then record the DOI.
 4. Download the archive and verify all internal checksums against the source evidence manifest.
@@ -77,3 +75,7 @@ The repository records Md Safarujjaman and ORCID `0009-0003-0132-332X` in `CITAT
 7. Complete author affiliation and target-journal-specific checks before submission.
 
 **Do not mark Stage 7 complete until all applicable gates above are evidenced.** The current engineering test programme is green; that is not equivalent to a public release, permanent research archive, legal rights clearance, scientific validation or journal readiness.
+
+## DOI deposit preparation update
+
+The repository now contains a Zenodo-compatible `.zenodo.json` metadata file and a deposit guide at `docs/publication/DOI_DEPOSIT_GUIDE.md`. These prepare metadata but do not create a DOI. The next operator step is to enable the repository in the owner's Zenodo GitHub integration, publish the approved immutable release after rights review, and verify the resulting archive DOI and downloaded archive checksums. The DOI must not be guessed or placed in `CITATION.cff` before Zenodo assigns it.

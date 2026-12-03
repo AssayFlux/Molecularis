@@ -12,8 +12,8 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
 - [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
-- [ ] Independent clean-runner reproduction for the latest documentation-refresh head is not yet complete: [run #30](https://github.com/AssayFlux/Molecularis/actions/runs/47124326025) was cancelled. The prior candidate's independent run [#24](https://github.com/AssayFlux/Molecularis/actions/runs/47115718768) passed on the earlier commit; it does not replace a successful rerun for the current head.
-- [x] Verify latest publication evidence ZIP digest and internal manifests: all-optional artifact 19/19; independent-runner artifact 14/14. The two run-metadata records identify the same tested publication commit.
+- [x] Latest publication candidate commit `f502a3dc06aa5eb135fec676d45b02c8c724b088` passed CI [#942](https://github.com/AssayFlux/Molecularis/actions/runs/47129296414) and independent Ubuntu 24.04 / Python 3.12 reproduction [#33](https://github.com/AssayFlux/Molecularis/actions/runs/47129296442); both identify the same exact commit.
+- [x] Download and verify latest evidence artifacts: publication ZIP digest `8e87b2a732b3c91489e0e3f442d3e694b730f6cf0fe2e2840dbd469f443052ee` and internal manifest 19/19; independent ZIP digest `23d5dd9c88dd6acd485dbf31f0f268747651d61dc56a9ace265f554839e89803` and internal manifest 14/14. Both run-metadata records identify commit `f502a3dc06aa5eb135fec676d45b02c8c724b088`.
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
@@ -30,14 +30,14 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [ ] Complete third-party license and data/model rights review. The checked-in source SPDX SBOM has 29 entries: 28 `NOASSERTION` and one Biopython-specific `LicenseRef`. The downloaded runtime SBOM has 1,310 entries, all `NOASSERTION` for declared/concluded license; 1,268 contain unverified metadata hints and 42 do not. This does not establish compatibility.
 - [ ] Review all bundled data, model weights, examples and external adapters.
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
-- [ ] Add contribution instructions and a changelog.
+- [x] Contribution instructions and a changelog are present.
 - [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
-- [ ] Add a versioned GitHub release and archive the exact tag in a DOI repository such as Zenodo.
+- [x] Add Zenodo deposit metadata (`.zenodo.json`) and a DOI deposit guide. [ ] Enable the Zenodo GitHub integration, publish the approved release and verify the minted DOI.
 - [ ] Add a software paper citation once the manuscript is public.
 
 ## D. Manuscript
 
-- [ ] Final citation audit. The draft has initial related-work references, but its own note states that primary citations for each algorithm, reference implementation and dataset still need to be added and verified against implementation versions.
+- [ ] Final citation-to-code audit. References [7–18] now add primary algorithm, software and PDB-record sources; exact implementation-to-reference mapping, dependency versions and NB2/Michaelis–Menten formulation checks still require final verification.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
 - [ ] Check all figures, tables, references and claims against the tagged release.
@@ -59,4 +59,4 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - P0 remains NOT ACCEPTED / OPEN.
 - Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
 - P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, archive checksum verification, post-tag CI, third-party license review, final citation audit and journal-specific eligibility checks remain pending. The independent second-environment rerun passed for the prior publication candidate; the latest documentation commits require a fresh CI and independent-runner pass. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Immutable version tag/release, persistent DOI archive, post-tag CI, third-party license/data/model rights review, final citation-to-code audit, author affiliation confirmation and journal-specific eligibility checks remain pending. The latest candidate's independent second-environment rerun and artifact internal checksums now pass. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.

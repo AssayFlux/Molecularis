@@ -89,3 +89,9 @@ All listed Actions artifacts expire 2027-03-03. Their retention is temporary; th
 - Reproducibility: commit-pinned historical CI evidence exists; current-head reruns, immutable release and DOI archive are outstanding.
 - Manuscript submission, peer review, journal acceptance and publication are not established by these software tests.
 
+
+## Latest publication-candidate verification addendum — 2026-12-03
+
+The latest publication branch candidate is `f502a3dc06aa5eb135fec676d45b02c8c724b088`. CI run [#942](https://github.com/AssayFlux/Molecularis/actions/runs/47129296414) completed successfully with all six jobs; the strict all-extras evaluator passed 1,032 tests with zero skips, 162 focused checks passed, and coverage was 83.34%. Independent Ubuntu 24.04 / Python 3.12 run [#33](https://github.com/AssayFlux/Molecularis/actions/runs/47129296442) passed on the same commit. The all-optional evidence artifact (ID 15734453280) has ZIP SHA-256 `8e87b2a732b3c91489e0e3f442d3e694b730f6cf0fe2e2840dbd469f443052ee` and 19/19 internal manifest entries verified. The independent artifact (ID 15733473132) has ZIP SHA-256 `23d5dd9c88dd6acd485dbf31f0f268747651d61dc56a9ace265f554839e89803` and 14/14 internal entries verified. Both run-metadata files set `scientific_validation: false`. The environment SBOM artifact (ID 15732967904) has ZIP SHA-256 `91bc78d5217c1f587de2552eb34c746d336a371d73a47d0666f4e6fdff19e32e` and lists 1,310 distributions with `NOASSERTION` for declared and concluded licenses. These CI artifacts expire 2027-03-03 and are not a permanent DOI archive.
+
+The publication branch now contains `.zenodo.json` and a DOI deposit guide. Immutable tagging, GitHub Release publication, Zenodo deposit, post-tag CI, third-party license/data/model rights review, author affiliation confirmation and journal-specific policy checks remain open. Stage 7 remains PARTIAL.
