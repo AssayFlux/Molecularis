@@ -586,3 +586,17 @@ The T0 hardware/runtime discovery probe is available at [`python/molecularis/har
 ## Current repository implementation audit
 
 The current branch-by-branch implementation inventory, evidence levels, service limitations, CI scope and publication gates are maintained in [Repository Implementation Audit](docs/REPOSITORY_IMPLEMENTATION_AUDIT.md). Publication preparation materials are indexed in [docs/publication](docs/publication/README.md). Read the audit before interpreting the fourteen domain service areas as scientifically accepted capabilities.
+
+
+## Comparative performance benchmark
+
+The chart below records the **completed pre-optimization CI baseline** for deterministic synthetic DNA global pairwise alignment (Needleman–Wunsch, linear-gap scoring). It compares the Molecularis implementation with Biopython PairwiseAligner under matched inputs and scoring.
+
+![Molecularis versus Biopython sequence-alignment benchmark](docs/publication/sequence-alignment-baseline-2026-12-03.svg)
+
+| Branch | 64 | 128 | 256 | 512 |
+|---|---:|---:|---:|---:|
+| CORE slowdown | 68.89× | 97.99× | 91.96× | 85.91× |
+| publication/software-paper-prep slowdown | 68.88× | 94.94× | 86.96× | 94.88× |
+
+A value above 1× means Molecularis took longer than Biopython for this task. These results show that the prior pure-Python implementation was **not performance-competitive** on this microbenchmark. They are not a product-wide ranking and do not establish scientific validity. On 2026-12-03, the alignment implementation was changed to rolling score rows and compact traceback storage; the post-change benchmark must complete before any speedup is claimed. The benchmark runner records median, quartiles/IQR, standard deviation, input metadata and memory-measurement limitations. See [the comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md).
