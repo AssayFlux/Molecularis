@@ -2,7 +2,7 @@
   "schema": "molecularis.seven-stage-test-strategy.v1",
   "strategy_document": "docs/publication/SEVEN_STAGE_TEST_STRATEGY.md",
   "claim_boundary": "Passing engineering tests do not establish general biological accuracy, clinical utility, or product-wide performance.",
-  "branch_policy": "Run both CORE and publication/software-paper-prep independently. Do not merge as part of verification.",
+  "branch_policy": "Run both CORE and Publication/Software/001 independently. Do not merge as part of verification.",
   "statuses": [
     "implemented",
     "partial",
@@ -26,7 +26,7 @@
         "scripts/validate_schemas.py",
         "scripts/generate_environment_sbom.py"
       ],
-      "assessment": "Verified by successful all-jobs branch-head CI on commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288); all six jobs completed successfully, including dependency audit, schema/registry, lint, compile, benchmark smoke, SBOM and optional scientific profile jobs."
+      "assessment": "Verified by successful all-jobs branch-head CI on commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146); all six jobs completed successfully, including dependency audit, schema/registry, lint, compile, benchmark smoke, SBOM and optional scientific profile jobs."
     },
     {
       "id": 2,
@@ -44,7 +44,7 @@
         "scripts/publication/run_domain_evaluation.py",
         "tests/test_publication_runner.py"
       ],
-      "assessment": "Verified on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): 1,033 full all-extras tests passed, zero skipped; focused A–N plus analytic/reference checks 162 passed, zero skipped; package coverage 83%. Four warnings were reported and are visible in the run logs."
+      "assessment": "Verified on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 1,030 full all-extras tests passed, zero skipped; focused A–N plus analytic/reference checks 162 passed, zero skipped; package coverage 83%. Four warnings were reported and are visible in the run logs."
     },
     {
       "id": 3,
@@ -61,7 +61,7 @@
         "scripts/publication/run_domain_evaluation.py",
         "docs/publication/DOMAIN_EVALUATION_PLAN.md"
       ],
-      "assessment": "PASS on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): all 14 A–N service suites, full all-extras suite with zero skips, clean-checkout Sequence and Kinetics demonstrations, and two typed provenance-preserving handoffs (G→B and B→E) passed."
+      "assessment": "PASS on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): all 14 A–N service suites, full all-extras suite with zero skips, clean-checkout Sequence and Kinetics demonstrations, and two typed provenance-preserving handoffs (G→B and B→E) passed."
     },
     {
       "id": 4,
@@ -81,7 +81,7 @@
         "validation/genetic_code_biopython_reference.py",
         "validation/requirements-reference.txt"
       ],
-      "assessment": "PASS for the declared paper claim scope on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): 17 analytic/reference checks and seven independent reference runners passed. This is not broad biological validation."
+      "assessment": "PASS for the declared paper claim scope on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 17 analytic/reference checks and seven independent reference runners passed. This is not broad biological validation."
     },
     {
       "id": 5,
@@ -104,7 +104,7 @@
         "tests/test_biological_truth_sets.py",
         "docs/publication/STAGE_4_5_REFERENCE_VALIDATION.md"
       ],
-      "assessment": "PASS for the declared paper claim scope only on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): two pinned PDB SEQRES protein records passed exact sequence/hash/length checks and Biopython molecular-mass comparison within 0.05 Da. Other domains remain not independently biologically validated."
+      "assessment": "PASS for the declared paper claim scope only on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): two pinned PDB SEQRES protein records passed exact sequence/hash/length checks and Biopython molecular-mass comparison within 0.05 Da. Other domains remain not independently biologically validated."
     },
     {
       "id": 6,
@@ -124,7 +124,7 @@
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
         "docs/publication/sequence-alignment-baseline-2026-12-03.svg"
       ],
-      "assessment": "PASS for bounded synthetic engineering-scaling evidence on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): 14 domains × 3 workload sizes × 3 timed fresh-process repetitions after warm-up; dispersion and per-child ru_maxrss reported; raw JSON/SVG generated with zero benchmark failures. Alignment remains substantially slower than Biopython; no superiority claim."
+      "assessment": "PASS for bounded synthetic engineering-scaling evidence on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): 14 domains × 3 workload sizes × 3 timed fresh-process repetitions after warm-up; dispersion and per-child ru_maxrss reported; raw JSON/SVG generated with zero benchmark failures. Alignment remains substantially slower than Biopython; no superiority claim."
     },
     {
       "id": 7,
@@ -144,7 +144,7 @@
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "artifacts/publication-evaluation/"
       ],
-      "assessment": "PARTIAL on exact branch-head commit cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3 (run 47094867288): commit-pinned metadata, clean tracked tree, Python/platform, dependency freeze, SBOM, raw reports and SHA-256 manifest were uploaded successfully. The GitHub Actions evidence and SBOM artifacts are temporary (expire 2027-03-03). No tag/release or DOI archive exists, post-tag verification has not run, and a second independent environment is not evidenced."
+      "assessment": "PARTIAL on exact branch-head commit dc19ee124035751c0a5e59fa2fb7965b44912f9d (run 47094888146): commit-pinned metadata, clean tracked tree, Python/platform, dependency freeze, SBOM, raw reports and SHA-256 manifest were uploaded successfully. The GitHub Actions evidence and SBOM artifacts are temporary (expire 2027-03-03). No tag/release or DOI archive exists, post-tag verification has not run, and a second independent environment is not evidenced."
     }
   ]
 }
