@@ -11,7 +11,7 @@ This document records the current branch-head successful CI evidence after citat
 
 Both runs completed all six jobs successfully. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks. The workflow logs retain four warning notices per full-suite run; they are not failures.
 
-The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters target both active branches. Latest fully audited runs: CORE #894 at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` (1,033 tests, zero skips, 83.35% coverage, 6/6 jobs); Publication/Software/001 #895 at `bd14e784fc31600ad01ed1f91a57bd48ef0074cf` (1,030 tests, zero skips, 83.34% coverage, 6/6 jobs). A subsequent publication evaluation-runner correction and tests are under CI verification. No merge has been performed.
+The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters target both active branches. Latest fully audited runs: CORE #894 at `6a0a295fc524d077ece4eb86125e0852ac9cf22e` (1,033 tests, zero skips, 83.35% coverage, 6/6 jobs); Publication/Software/001 #908 at `a7dd40168f489d705ab54294d9bd570228791eeb` (1,032 tests, zero skips, 83.34% coverage, 6/6 jobs). The independent Ubuntu 24.04 / Python 3.12.16 run #2 passed 1,032 tests, all 15 focused suites, seven references and three demos. No merge has been performed.
 
 ## Stage 3 — A–N integration and workflows
 
@@ -61,15 +61,16 @@ The current branch-head runs recorded clean GitHub checkouts, tracked-source-tre
 | Active branch | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
 |---|---:|---|---:|---|
 | CORE | 15719773365 | `967bdc79017e1af79c9451b702e11169a3c64bcc8da8d33c4fc6cd765edc6635` | 15718953772 | `ac1a6905fef7bb0be64f57a71f78ca1bce8066c9ea3c2afadbab1c4e223a8245` |
-| Publication/Software/001 | 15720894552 | `87dd34739ce173a69738519e157e7a684b44275421c8cc3732033d0817dd6fbc` | 15721083876 | `a916bf7e1d2ee03e69e0ab729c35b5e2a1556bb2992ef910d0cb3bd808f4caa2` |
+| Publication/Software/001 | 15723911143 | `eaed6770363206138ada567ad94da5a71dc211720232637da828704f3e8903d9` | 15721912706 | `a8f7ce4e27d9fc6e893046bde69d7ce30954b746057d2b146d7916b9da95b5ae` |
 
-The latest evidence ZIPs from runs #894/#895 were downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and each 14-domain benchmark reported zero failures across 14 domains. Both SBOM archives parse as SPDX-2.3 (1,311 packages on CORE; 1,310 on Publication/Software/001); all package license fields are `NOASSERTION`, so this is not a license-compatibility audit. The run metadata sets `scientific_validation: false`.
+The latest publication evidence ZIP from run #908 passed its 19-entry internal manifest, seven reference reports and 14-domain benchmark with zero failures; its ZIP digest matched GitHub metadata. Independent Python 3.12 run #2 passed its separate 14-entry manifest. The SPDX-2.3 SBOM has 1,310 packages but every license field is `NOASSERTION`, so this is not a license-compatibility audit. Run metadata sets `scientific_validation: false`.
 
 All listed Actions artifacts expire 2027-03-03. Their retention is temporary; they are not a persistent DOI archive.
 
 ### Outstanding release-freeze acceptance items
 
-1. Latest fully audited CI: PASS on both `CORE` and `Publication/Software/001` (runs #894 and #895). A later evaluation-runner correction is under verification.
+1. Latest all-extras CI: PASS on CORE run #894 and Publication/Software/001 run #908, 6/6 jobs each.
+2. Independent second environment: PASS on Ubuntu 24.04 / Python 3.12.16, run #2.
 2. Approved release-candidate commit and version number.
 3. Immutable version tag and GitHub release.
 4. Persistent archive / DOI and verification of every archived file against the internal SHA-256 manifest.
