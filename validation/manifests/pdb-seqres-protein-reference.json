@@ -1,0 +1,53 @@
+{
+  "schema": "molecularis.biological-truth-set-manifest.v1",
+  "manifest_id": "pdb-seqres-protein-reference-2026-12-03",
+  "retrieved_at": "2026-12-03",
+  "source": {
+    "organization": "Worldwide Protein Data Bank / RCSB PDB",
+    "canonical_url": "https://www.rcsb.org/",
+    "license": "CC0-1.0",
+    "license_url": "https://www.rcsb.org/pages/policies",
+    "redistribution": "Permitted under CC0 1.0; cite original PDB entries."
+  },
+  "fixture": {
+    "path": "validation/fixtures/protein/pdb-seqres-reference.fasta",
+    "format": "FASTA",
+    "records": [
+      {
+        "id": "1CRN_A",
+        "accession": "1CRN",
+        "chain": "A",
+        "molecule": "Crambin",
+        "sequence_length": 46,
+        "sequence_sha256": "6f284e8edba221b51718d8f6864cb976e35f7708dd5bccd0c144b6ebe307be6d",
+        "expected_source": "PDB SEQRES records for chain A"
+      },
+      {
+        "id": "1UBQ_A",
+        "accession": "1UBQ",
+        "chain": "A",
+        "molecule": "Human ubiquitin",
+        "sequence_length": 76,
+        "sequence_sha256": "233b4b0b8c4616095bc3249f9375fc345d32af7deaef07117d0383c51d6f19aa",
+        "expected_source": "PDB SEQRES records for chain A"
+      }
+    ]
+  },
+  "method": {
+    "primary": "Molecularis protein sequence parser and descriptor engine",
+    "independent": "Biopython Bio.SeqUtils.ProtParam.ProteinAnalysis",
+    "metric": "sequence exact match to pinned PDB SEQRES-derived sequence; protein molecular mass agreement",
+    "tolerance_da": 0.05,
+    "assumptions": "unmodified linear peptides, free termini, average residue masses; no post-translational modifications"
+  },
+  "exclusions": [
+    "Only protein sequence/length/molecular-mass agreement is validated.",
+    "Does not validate folding, function, binding, pathogenicity, clinical utility or all protein descriptors.",
+    "PDB SEQRES is the deposited polymer sequence; it may differ from unresolved coordinate residues."
+  ],
+  "citations": [
+    "https://www.rcsb.org/structure/1CRN",
+    "https://www.rcsb.org/structure/1UBQ",
+    "https://www.rcsb.org/pages/policies"
+  ]
+}
