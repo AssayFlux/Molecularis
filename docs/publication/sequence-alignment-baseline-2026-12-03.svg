@@ -1,29 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650" role="img" aria-labelledby="title desc">
-<title id="title">Molecularis versus Biopython sequence alignment benchmark after memory optimization</title>
-<desc id="desc">Slowdown factors measured in completed GitHub Actions CI runs on 2026-12-03. Molecularis is still slower than Biopython on this narrow synthetic sequence alignment workload.</desc>
-<rect width="1080" height="650" fill="#ffffff"/>
-<text x="44" y="45" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#20252b">Global alignment runtime — post-optimization CI results</text>
-<text x="44" y="74" font-family="Arial,sans-serif" font-size="14" fill="#4b5563">Slowdown factor = Molecularis median runtime ÷ Biopython median runtime · lower is better</text>
-<text x="44" y="112" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#20252b">CORE branch</text>
-<text x="560" y="112" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#20252b">publication/software-paper-prep branch</text>
-<g font-family="Arial,sans-serif" font-size="13" fill="#374151">
-<text x="44" y="153">64 × 64</text><text x="44" y="213">128 × 128</text><text x="44" y="273">256 × 256</text><text x="44" y="333">512 × 512</text>
-<text x="560" y="153">64 × 64</text><text x="560" y="213">128 × 128</text><text x="560" y="273">256 × 256</text><text x="560" y="333">512 × 512</text>
-</g>
-<g fill="#3267a8">
-<rect x="130" y="132" width="312" height="22" rx="3"/><rect x="130" y="192" width="392" height="22" rx="3"/><rect x="130" y="252" width="376" height="22" rx="3"/><rect x="130" y="312" width="397" height="22" rx="3"/>
-<rect x="650" y="132" width="290" height="22" rx="3"/><rect x="650" y="192" width="415" height="22" rx="3"/><rect x="650" y="252" width="402" height="22" rx="3"/><rect x="650" y="312" width="359" height="22" rx="3"/>
-</g>
-<g font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#20252b">
-<text x="450" y="149">59.91×</text><text x="530" y="209">75.33×</text><text x="514" y="269">72.22×</text><text x="535" y="329">76.37×</text>
-<text x="948" y="149">55.80×</text><text x="1074" y="209" text-anchor="end">79.80×</text><text x="1060" y="269" text-anchor="end">77.40×</text><text x="1017" y="329">69.15×</text>
-</g>
-<line x1="44" y1="370" x2="1036" y2="370" stroke="#d1d5db"/>
-<text x="44" y="405" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#20252b">Measured environment and interpretation</text>
-<text x="44" y="432" font-family="Arial,sans-serif" font-size="13" fill="#374151">CPython 3.11.18 · Ubuntu Linux x86_64 · Biopython 1.88 · 5 measured repetitions after warm-up · deterministic synthetic DNA.</text>
-<text x="44" y="456" font-family="Arial,sans-serif" font-size="13" fill="#374151">The rolling-row / bytearray implementation passed the complete CI test gates, but remains 55.8–79.8× slower than Biopython on this task.</text>
-<text x="44" y="480" font-family="Arial,sans-serif" font-size="13" fill="#374151">The change reduces score-matrix storage; this result does not establish a general product speed or scientific-accuracy claim.</text>
-<text x="44" y="545" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">CORE: CI run #47082702106 · commit 40295511aa24fb0f7c5eb163e9946b64f561e22b</text>
-<text x="44" y="568" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">Publication: CI run #47082718742 · commit 6c4e9f91e5e495a544b8d110b6a078dffe109126</text>
-<text x="44" y="602" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">Ratios use the median runtime of Molecularis divided by the median runtime of Biopython, separately for each sequence length.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="38" font-family="sans-serif" font-size="24" font-weight="bold">Molecularis vs Biopython — global sequence alignment</text>
+<text x="40" y="62" font-family="sans-serif" font-size="13" fill="#444">Median runtime in milliseconds · logarithmic y-axis · whiskers show Q1–Q3 · five timed repetitions per input size</text>
+<rect x="420" y="78" width="14" height="14" fill="#2563eb"/><text x="440" y="90" font-family="sans-serif" font-size="12">Molecularis</text>
+<rect x="540" y="78" width="14" height="14" fill="#16a34a"/><text x="560" y="90" font-family="sans-serif" font-size="12">Biopython PairwiseAligner</text>
+<text x="305" y="116" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">CORE · run 47091267027</text>
+<path d="M 97 460 H 547" stroke="#dddddd" stroke-width="1"/>
+<text x="87" y="464" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">0.01</text>
+<path d="M 97 377.5 H 547" stroke="#dddddd" stroke-width="1"/>
+<text x="87" y="381.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">0.1</text>
+<path d="M 97 295 H 547" stroke="#dddddd" stroke-width="1"/>
+<text x="87" y="299" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">1</text>
+<path d="M 97 212.5 H 547" stroke="#dddddd" stroke-width="1"/>
+<text x="87" y="216.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">10</text>
+<path d="M 97 130 H 547" stroke="#dddddd" stroke-width="1"/>
+<text x="87" y="134" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">100</text>
+<path d="M 97 130 V 460 H 547" stroke="#555" fill="none"/>
+<rect x="120.25" y="271.81812394393046" width="30" height="188.18187605606954" fill="#2563eb" opacity="0.9"/>
+<path d="M 135.25 271.8156851539927 V 271.88422205054826 M 129.25 271.8156851539927 H 141.25 M 129.25 271.88422205054826 H 141.25" stroke="#222" stroke-width="1.3"/>
+<rect x="156.25" y="416.6699022111071" width="30" height="43.330097788892886" fill="#16a34a" opacity="0.9"/>
+<path d="M 171.25 414.8898784904212 V 417.8137474720574 M 165.25 414.8898784904212 H 177.25 M 165.25 417.8137474720574 H 177.25" stroke="#222" stroke-width="1.3"/>
+<text x="153.25" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<rect x="232.75" y="236.48739763700135" width="30" height="223.51260236299865" fill="#2563eb" opacity="0.9"/>
+<path d="M 247.75 236.4015610115077 V 236.66890347341052 M 241.75 236.4015610115077 H 253.75 M 241.75 236.66890347341052 H 253.75" stroke="#222" stroke-width="1.3"/>
+<rect x="268.75" y="382.56304266592565" width="30" height="77.43695733407435" fill="#16a34a" opacity="0.9"/>
+<path d="M 283.75 380.96975732575413 V 392.4202122184114 M 277.75 380.96975732575413 H 289.75 M 277.75 392.4202122184114 H 289.75" stroke="#222" stroke-width="1.3"/>
+<text x="265.75" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<rect x="345.25" y="186.9504532910055" width="30" height="273.0495467089945" fill="#2563eb" opacity="0.9"/>
+<path d="M 360.25 186.89935240665443 V 186.96828204019135 M 354.25 186.89935240665443 H 366.25 M 354.25 186.96828204019135 H 366.25" stroke="#222" stroke-width="1.3"/>
+<rect x="381.25" y="341.17241503253655" width="30" height="118.82758496746345" fill="#16a34a" opacity="0.9"/>
+<path d="M 396.25 340.420577755683 V 342.324900263746 M 390.25 340.420577755683 H 402.25 M 390.25 342.324900263746 H 402.25" stroke="#222" stroke-width="1.3"/>
+<text x="378.25" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<rect x="457.75" y="134.9114497807688" width="30" height="325.0885502192312" fill="#2563eb" opacity="0.9"/>
+<path d="M 472.75 134.78185837149147 V 134.96748730583892 M 466.75 134.78185837149147 H 478.75 M 466.75 134.96748730583892 H 478.75" stroke="#222" stroke-width="1.3"/>
+<rect x="493.75" y="286.63933025588204" width="30" height="173.36066974411796" fill="#16a34a" opacity="0.9"/>
+<path d="M 508.75 276.3680776310624 V 290.3890491397974 M 502.75 276.3680776310624 H 514.75 M 502.75 290.3890491397974 H 514.75" stroke="#222" stroke-width="1.3"/>
+<text x="490.75" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">512</text>
+<text x="322" y="506" text-anchor="middle" font-family="sans-serif" font-size="12">Sequence length (bases)</text>
+<text x="895" y="116" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold">publication/software-paper-prep · run 47091286742</text>
+<path d="M 687 460 H 1137" stroke="#dddddd" stroke-width="1"/>
+<text x="677" y="464" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">0.01</text>
+<path d="M 687 377.5 H 1137" stroke="#dddddd" stroke-width="1"/>
+<text x="677" y="381.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">0.1</text>
+<path d="M 687 295 H 1137" stroke="#dddddd" stroke-width="1"/>
+<text x="677" y="299" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">1</text>
+<path d="M 687 212.5 H 1137" stroke="#dddddd" stroke-width="1"/>
+<text x="677" y="216.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">10</text>
+<path d="M 687 130 H 1137" stroke="#dddddd" stroke-width="1"/>
+<text x="677" y="134" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444">100</text>
+<path d="M 687 130 V 460 H 1137" stroke="#555" fill="none"/>
+<rect x="710.25" y="284.62874536468195" width="30" height="175.37125463531805" fill="#2563eb" opacity="0.9"/>
+<path d="M 725.25 284.3745514675401 V 284.64028160920446 M 719.25 284.3745514675401 H 731.25 M 719.25 284.64028160920446 H 731.25" stroke="#222" stroke-width="1.3"/>
+<rect x="746.25" y="429.7932291627718" width="30" height="30.20677083722819" fill="#16a34a" opacity="0.9"/>
+<path d="M 761.25 427.11266822558264 V 429.89360221232704 M 755.25 427.11266822558264 H 767.25 M 755.25 429.89360221232704 H 767.25" stroke="#222" stroke-width="1.3"/>
+<text x="743.25" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<rect x="822.75" y="246.32050095785868" width="30" height="213.67949904214132" fill="#2563eb" opacity="0.9"/>
+<path d="M 837.75 246.27412070204727 V 246.53477506526568 M 831.75 246.27412070204727 H 843.75 M 831.75 246.53477506526568 H 843.75" stroke="#222" stroke-width="1.3"/>
+<rect x="858.75" y="406.46443475819785" width="30" height="53.535565241802146" fill="#16a34a" opacity="0.9"/>
+<path d="M 873.75 401.5342471000607 V 407.1356931190493 M 867.75 401.5342471000607 H 879.75 M 867.75 407.1356931190493 H 879.75" stroke="#222" stroke-width="1.3"/>
+<text x="855.75" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<rect x="935.25" y="197.03035484239894" width="30" height="262.96964515760106" fill="#2563eb" opacity="0.9"/>
+<path d="M 950.25 196.99730866787417 V 197.12526736899247 M 944.25 196.99730866787417 H 956.25 M 944.25 197.12526736899247 H 956.25" stroke="#222" stroke-width="1.3"/>
+<rect x="971.25" y="354.1410871373683" width="30" height="105.85891286263171" fill="#16a34a" opacity="0.9"/>
+<path d="M 986.25 350.8623527193897 V 357.9960687611228 M 980.25 350.8623527193897 H 992.25 M 980.25 357.9960687611228 H 992.25" stroke="#222" stroke-width="1.3"/>
+<text x="968.25" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<rect x="1047.75" y="144.4410393151539" width="30" height="315.5589606848461" fill="#2563eb" opacity="0.9"/>
+<path d="M 1062.75 144.43471873914075 V 144.65939912145956 M 1056.75 144.43471873914075 H 1068.75 M 1056.75 144.65939912145956 H 1068.75" stroke="#222" stroke-width="1.3"/>
+<rect x="1083.75" y="298.23895592736613" width="30" height="161.76104407263387" fill="#16a34a" opacity="0.9"/>
+<path d="M 1098.75 297.52472500176856 V 298.3200744782429 M 1092.75 297.52472500176856 H 1104.75 M 1092.75 298.3200744782429 H 1104.75" stroke="#222" stroke-width="1.3"/>
+<text x="1080.75" y="482" text-anchor="middle" font-family="sans-serif" font-size="12">512</text>
+<text x="912" y="506" text-anchor="middle" font-family="sans-serif" font-size="12">Sequence length (bases)</text>
+<text x="40" y="555" font-family="sans-serif" font-size="12" fill="#444">Deterministic synthetic DNA; matched global-alignment scoring. This is one microbenchmark, not a product-wide speed comparison or scientific-validity test.</text>
 </svg>
