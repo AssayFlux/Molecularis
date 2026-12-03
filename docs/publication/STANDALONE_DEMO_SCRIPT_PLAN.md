@@ -1,8 +1,10 @@
 # Standalone demonstration script plan — Paper 01
 
-**Target branch:** `publication/software-paper-prep`  
+**Target branch:** `Publication/Software/001` (active branch name)
+
+**Status note:** This file is a historical planning record. The Sequence, Kinetics and cross-domain demonstration scripts have since been implemented and exercised; see `DEMONSTRATION_PROTOCOL.md` and `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md` for measured evidence.  
 **Source baseline:** `CORE` service implementations and tests inspected on 2026-12-03.  
-**Status:** plan only. No demonstration script has been run and no numerical result is being reported as newly measured.
+**Status (2026-12-03):** the Sequence standalone script is implemented and has been run by the repository owner in Termux. The Kinetics standalone script is now implemented on the publication branch; its local execution and measured convergence output are still pending. No Kinetics numerical result is reported as measured here.
 
 ## Design principles
 
@@ -16,7 +18,7 @@
 
 ## Script 1 — sequence service
 
-**Proposed path:** `scripts/publication/demo_sequence.py`
+**Implemented path:** `scripts/publication/demo_sequence.py`
 
 ### Input
 
@@ -57,7 +59,7 @@ Construct an invalid DNA record containing a non-DNA symbol and confirm validati
 
 ## Script 2 — first-order kinetics service
 
-**Proposed path:** `scripts/publication/demo_kinetics.py`
+**Implemented path:** `scripts/publication/demo_kinetics.py`
 
 ### Model
 
