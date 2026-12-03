@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "If you use Molecularis, cite this repository and the relevant upstream scientific methods and software."
+message: "If you use Molecularis, cite this software and the relevant upstream scientific methods and software."
 title: "Molecularis Engine"
 version: 0.1.0
 abstract: "A modular scientific-computing engine for computational biology, molecular science and reproducible research workflows."
 authors:
   - family-names: "Safarujjaman"
     given-names: "Md"
+    orcid: "https://orcid.org/0009-0003-0132-332X"
 repository-code: "https://github.com/AssayFlux/Molecularis"
 license: "Apache-2.0"
