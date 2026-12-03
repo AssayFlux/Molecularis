@@ -11,7 +11,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Select the exact tested publication evidence commit `dc19ee124035751c0a5e59fa2fb7965b44912f9d`; keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
 - [ ] Record commit SHA, tag, package version and date in the manuscript.
-- [x] Full all-extras CI passed on the exact evidence commit: [47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). CORE was independently tested in [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027).
+- [x] Full all-extras CI passed on the exact evidence commit: [47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146). CORE was independently tested in [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288).
 - [ ] Verify all links, schemas, optional dependencies and installation commands.
 
 ## B. Demonstrate research utility
