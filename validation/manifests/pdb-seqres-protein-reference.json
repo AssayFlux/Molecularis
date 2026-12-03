@@ -49,5 +49,15 @@
     "https://www.rcsb.org/structure/1CRN",
     "https://www.rcsb.org/structure/1UBQ",
     "https://www.rcsb.org/pages/policies"
-  ]
+  ],
+  "dataset_card": {
+    "intended_use": "Regression and reference validation of protein FASTA parsing, sequence identity, sequence length, and average molecular-mass descriptors for two pinned PDB SEQRES chain records.",
+    "not_intended_for": [
+      "Protein folding or structure prediction accuracy",
+      "Protein function, binding, pathogenicity, or therapeutic inference",
+      "Generalization to all protein families or all A–N Molecularis domains",
+      "Clinical or diagnostic use"
+    ],
+    "representativeness": "Two small public protein chains are a narrow software truth-set, not a statistically representative protein benchmark."
+  }
 }
