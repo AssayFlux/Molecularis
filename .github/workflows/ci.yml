@@ -116,6 +116,12 @@ jobs:
         run: |
           PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
             --lengths 64,128,256,512 --repetitions 5
+      - name: Smoke-test caller-supplied FASTA benchmark mode
+        run: |
+          PYTHONPATH=python python scripts/publication/benchmark_sequence_alignment.py \
+            --fasta validation/fixtures/sequence/synthetic-reference.fasta \
+            --dataset-label synthetic-reference-smoke --repetitions 3 \
+            --output-dir artifacts/publication-benchmarks/fasta-smoke
       - name: Upload optional-adapter test and benchmark evidence
         uses: actions/upload-artifact@v4
         with:
