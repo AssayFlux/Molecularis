@@ -29,7 +29,7 @@ The latest current-head all-extras runs both passed:
 - Stage 4: 17 analytic/reference checks and seven independent runners support only their declared algorithms, fixtures, semantics and tolerances.
 - Stage 5: biological truth-set evidence is limited to two PDB SEQRES protein records (1CRN chain A, 46 aa; 1UBQ chain A, 76 aa) and sequence/length/mass checks.
 - Stage 6: bounded synthetic scaling measurements exist; sequence alignment is substantially slower than Biopython in the tested workloads. No performance-superiority claim is supported.
-- Stage 7: **PARTIAL**. Current-head CI and temporary evidence verification passed; immutable tag/release, persistent archive/DOI, license clearance, independent second-environment rerun and post-tag CI remain outstanding.
+- Stage 7: **PARTIAL**. All-extras CI and independent Python 3.12 reproduction passed; immutable tag/release, persistent archive/DOI, license clearance and post-tag CI remain outstanding.
 
 The CI evidence metadata explicitly sets `scientific_validation: false`. Engineering success is not general biological validation, clinical validation, security certification or journal acceptance.
 
@@ -46,4 +46,4 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 
 ## Release gate
 
-Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review, independent second-environment run and post-tag CI evidence are all recorded. The manuscript remains a working draft; method-specific algorithm/dataset references, license/data review, final affiliation wording and target-journal eligibility checks are incomplete; an initial workflow/provenance bibliography is now included in the manuscript.
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review and post-tag CI evidence are all recorded. The independent Python 3.12 reproduction is complete. The manuscript remains a working draft; the method/data citations have been expanded, but final citation-to-implementation review, license/data review, final affiliation wording and target-journal eligibility checks remain.
