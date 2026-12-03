@@ -12,7 +12,11 @@ Added `tests/test_biological_truth_sets.py` checks:
 - global Needleman–Wunsch score parity against Biopython `PairwiseAligner`
   with explicitly matched global mode and linear gap penalties;
 - protein molecular-mass parity against Biopython `ProteinAnalysis` on pinned
-  PDB-derived sequences.
+  PDB-derived sequences;
+- Tanimoto similarity parity against RDKit bit-vector similarity with identical
+  bit membership and intersection/union semantics;
+- rigid-body superposition RMSD parity against Biotite on a fixed four-point
+  coordinate fixture, with coordinates and atom correspondence held constant.
 
 The independent package is installed by the existing all-extras sequence profile.
 These checks must run in that profile; core installations may skip them because
