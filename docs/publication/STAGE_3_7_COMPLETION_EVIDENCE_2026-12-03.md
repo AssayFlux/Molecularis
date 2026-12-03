@@ -1,6 +1,6 @@
 # Stage 3–7 verification evidence — 2026-12-03
 
-This document records the scope of the historical successful CI evidence. It is not a claim that the current branch heads have been re-tested after subsequent citation, workflow and documentation commits. See [Deep Audit](DEEP_AUDIT_2026-12-03.md) and [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md).
+This document records the current branch-head successful CI evidence after citation, workflow and documentation updates. See [Deep Audit](DEEP_AUDIT_2026-12-03.md) and [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md).
 
 ## Historical tested commits and runs
 
@@ -11,7 +11,7 @@ This document records the scope of the historical successful CI evidence. It is 
 
 Both runs completed all six jobs successfully. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks. The workflow logs retain four warning notices per full-suite run; they are not failures.
 
-The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters have been corrected on both active branches, but current-head reruns remain required. The historical publication evidence commit is an ancestor of the active `Publication/Software/001` branch (10 commits ahead, 0 behind). CORE is 9 commits ahead of its historical tested commit. These post-test commits still require CI; no merge has been performed.
+The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters now target both active branches, and both current heads passed CI. The historical publication evidence commit is an ancestor of the active `Publication/Software/001` branch (10 commits ahead, 0 behind). CORE is 9 commits ahead of its historical tested commit. These post-test commits still require CI; no merge has been performed.
 
 ## Stage 3 — A–N integration and workflows
 
@@ -52,24 +52,24 @@ The active branch names are `CORE` and `Publication/Software/001`. The lowercase
 
 ## Stage 7 — Reproducibility, provenance and release freeze
 
-**Historical reproducibility evidence is present; current-head release freeze is not complete.**
+**Current-head reproducibility evidence is present; immutable release freeze is not complete.**
 
-The historical runs recorded clean GitHub checkouts, tracked-source-tree cleanliness before evidence generation, exact commit/branch/run metadata, Python 3.11.18 on Linux, resolved dependency freezes, installed-environment SBOMs, focused/full test reports, coverage, demo outputs, seven reference reports, raw benchmark JSON/SVG and SHA-256 manifests.
+The current branch-head runs recorded clean GitHub checkouts, tracked-source-tree cleanliness before evidence generation, exact commit/branch/run metadata, Python 3.11.18 on Linux, resolved dependency freezes, installed-environment SBOMs, focused/full test reports, coverage, demo outputs, seven reference reports, raw benchmark JSON/SVG and SHA-256 manifests.
 
 ### Historical artifact identity and retention
 
-| Snapshot | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
+| Active branch | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
 |---|---:|---|---:|---|
-| CORE | 15713146068 | `b68c221ff37ebe26164fc0a00db97f7ed2399e503dfca0c9dbd7b3b9d8342461` | 15711228783 | `113952f9e40186fd2a00782d482844c28cdb28a4dd0b25a4eee1bf1f509b25a5` |
-| Publication-preparation historical snapshot | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` |
+| CORE | 15721200616 | `26decd9c7b8f9a783c0b3de7edb6debd829dc41b304396c516ca89db88d8bef5` | 15720730669 | `c654ccf0f61dda2c65fd0aa09d912db20f4655d459c6dadc694a25c1f4ff5df7` |
+| Publication/Software/001 | 15718852360 | `210597df63122bcb9c8f0a969e94c4c202c150e91f841a48625672a32d58191f` | 15721090464 | `5b78e8095b6495f7e0e7db448914caa65104d2128664e622c66e3834cc6d985f` |
 
-The four ZIPs were previously downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and the 14-domain benchmark JSON reported zero failures. Both SBOM archives parsed as SPDX-2.3 with 1,310 package records. The run metadata sets `scientific_validation: false`.
+The four current ZIPs were downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and each 14-domain benchmark reported 42 workload points and zero failures. Both SBOM archives parsed as SPDX-2.3 (1,311 packages on CORE; 1,310 on Publication/Software/001). The run metadata sets `scientific_validation: false`.
 
 All listed Actions artifacts expire 2027-03-03. Their retention is temporary; they are not a persistent DOI archive.
 
 ### Outstanding release-freeze acceptance items
 
-1. Current-head CI on both `CORE` and `Publication/Software/001` after the latest changes.
+1. Current-head CI: PASS on both `CORE` and `Publication/Software/001` (runs 47106095385 and 47106107763).
 2. Approved release-candidate commit and version number.
 3. Immutable version tag and GitHub release.
 4. Persistent archive / DOI and verification of every archived file against the internal SHA-256 manifest.
