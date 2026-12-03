@@ -30,7 +30,6 @@ Outputs:
 
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.json`
 - `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
-- `artifacts/publication-benchmarks/sequence-alignment-benchmark.svg`
 - `artifacts/publication-benchmarks/sequence-alignment-memory.svg`
 
 The SVG is a task-specific runtime chart, not a whole-product leaderboard. A second SVG reports Molecularis Python-managed peak allocations using tracemalloc; it excludes native C/C++ allocations and process baseline, so it is not total RSS or a fair native-library memory comparison. The JSON also records process `ru_maxrss` as a whole-process high-water mark (including interpreter baseline and all benchmark cases); it is not per-algorithm incremental RSS. For fair per-task RSS comparisons, run each workload in a fresh isolated process on the same OS and hardware.
