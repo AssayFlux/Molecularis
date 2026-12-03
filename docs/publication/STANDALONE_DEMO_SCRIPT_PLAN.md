@@ -1,6 +1,8 @@
 # Standalone demonstration script plan — Paper 01
 
-**Target branch:** `publication/software-paper-prep`  
+**Target branch:** `Publication/Software/001` (active branch name)
+
+**Status note:** This file is a historical planning record. The Sequence, Kinetics and cross-domain demonstration scripts have since been implemented and exercised; see `DEMONSTRATION_PROTOCOL.md` and `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md` for measured evidence.  
 **Source baseline:** `CORE` service implementations and tests inspected on 2026-12-03.  
 **Status (2026-12-03):** the Sequence standalone script is implemented and has been run by the repository owner in Termux. The Kinetics standalone script is now implemented on the publication branch; its local execution and measured convergence output are still pending. No Kinetics numerical result is reported as measured here.
 
