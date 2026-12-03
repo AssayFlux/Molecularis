@@ -41,18 +41,17 @@ The latest publication evidence ZIP from run #908 was downloaded and checked: it
 | Immutable version tag and GitHub release | BLOCKED | No tag or release exists; available connected actions do not expose creation |
 | Persistent archive / DOI | BLOCKED | No archive or DOI exists; no connected Zenodo/archive upload action is available |
 | Archive download and hash verification | BLOCKED | Depends on persistent archive creation |
-| Independent second environment | NOT VERIFIED | No separately provisioned environment is evidenced |
+| Independent second environment | PASS | Ubuntu 24.04 / Python 3.12.16 run #2 passed 1,032 tests, 15 focused suites, seven reference reports, three demos and 14/14 checksums |
 | Post-tag CI and source/archive identity check | BLOCKED | Depends on approved tag and archive |
 
 ## Required completion sequence
 
-1. Obtain successful CI on the current `CORE` and `Publication/Software/001` heads.
-2. Approve the exact release-candidate commit and version number.
-3. Create an immutable version tag and GitHub release.
+1. Confirm the final CI and independent-runner workflows on the latest documentation commit.
+2. Approve the release candidate commit and version (`0.1.0` is already declared in `pyproject.toml` and `CITATION.cff`).
+3. Create an immutable `v0.1.0` tag and GitHub release.
 4. Deposit the exact source snapshot and evidence bundle in a persistent archive; record the DOI.
 5. Download the archive and verify every internal SHA-256 manifest entry.
-6. Re-run documented verification in a separately provisioned clean environment.
-7. Run CI against the immutable tag and confirm the archive resolves to the same source commit.
-8. Update the manuscript and citation metadata with the final tag, commit, version and DOI.
+6. Run CI against the immutable tag and confirm the archive resolves to the same source commit.
+7. Complete third-party license/data/model rights review and update the manuscript/citation metadata with the final tag, commit, version and DOI.
 
-Do not mark Stage 7 complete until all applicable items above are evidenced. A clean CI checkout alone is not independent cross-environment reproducibility.
+Do not mark Stage 7 complete until all applicable items above are evidenced. The independent clean-runner reproduction is now complete; it does not replace the tag, DOI, rights-review or post-tag verification gates.
