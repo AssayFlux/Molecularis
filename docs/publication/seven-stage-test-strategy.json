@@ -107,7 +107,7 @@
       "status": "partial",
       "acceptance": [
         "At least three input sizes per scaling claim",
-        "Warmups, repetitions, median and dispersion reported",
+        "Warmups, repetitions, median, Q1, Q3, IQR and standard deviation reported",
         "Process peak RSS distinguished from tracemalloc",
         "Raw measurements and environment are archived",
         "Resource ceilings tested below/at/above limits",
@@ -117,7 +117,7 @@
         "services/*/benchmarks/",
         "scripts/publication/benchmark_sequence_alignment.py",
         "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md",
-        "docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md"
+        "docs/publication/sequence-alignment-baseline-2026-12-03.svg"
       ]
     },
     {
