@@ -1,19 +1,21 @@
-# Stage 3–7 verification and Stage 7 release-freeze audit — 2026-12-03
+# Stage 3–7 verification evidence — 2026-12-03
 
-This report records the latest independently executed branch-head CI evidence and the release-freeze audit. Branches are verified separately; no merge is implied.
+This document records the scope of the historical successful CI evidence. It is not a claim that the current branch heads have been re-tested after subsequent citation, workflow and documentation commits. See [Deep Audit](DEEP_AUDIT_2026-12-03.md) and [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md).
 
-## Exact branch-head evidence
+## Historical tested commits and runs
 
-| Branch | Tested commit | CI run | Full all-extras tests | Focused A–N + analytic/reference | Coverage |
+| Snapshot | Tested commit | CI run | Full all-extras tests | Focused A–N + analytic/reference | Coverage |
 |---|---|---|---:|---:|---:|
-| CORE | `cef8e8e7c5fd4f166da91bbebb832f0cb294f5f3` | [47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288) | 1,033 passed, 0 skipped | 162 passed, 0 skipped | 83% |
-| publication/software-paper-prep | `dc19ee124035751c0a5e59fa2fb7965b44912f9d` | [47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146) | 1,030 passed, 0 skipped | 162 passed, 0 skipped | 83% |
+| CORE | `40342a3e58444b168650945cfba3b46d75b0c1d4` | [47101409106](https://github.com/AssayFlux/Molecularis/actions/runs/47101409106) | 1,033 passed, 0 skipped | 162 passed, 0 skipped | 83.35% |
+| Publication-preparation historical snapshot | `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a` | [47101546985](https://github.com/AssayFlux/Molecularis/actions/runs/47101546985) | 1,030 passed, 0 skipped | 162 passed, 0 skipped | 83.34% |
 
-Both runs completed all six jobs successfully. The four warning notices in each full-suite run are retained in the workflow logs; they are not failures. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks.
+Both runs completed all six jobs successfully. The focused result consists of 145 A–N service checks plus 17 analytic/reference checks. The workflow logs retain four warning notices per full-suite run; they are not failures.
+
+The active branch names are `CORE` and `Publication/Software/001`. The lowercase branch name used in older documents is obsolete. The workflow filters have been corrected on both active branches, but current-head reruns remain required. The historical publication evidence commit and the then-current `Publication/Software/001` commit were found to have divergent histories (130 ahead / 153 behind); no merge has been performed.
 
 ## Stage 3 — A–N integration and workflows
 
-**Passed for the recorded engineering scope on both branch heads.**
+**Passed for the historical tested commits and declared engineering scope.**
 
 - All fourteen A–N service suites passed.
 - Full all-extras repository suites passed with zero skips.
@@ -43,58 +45,46 @@ Both runs completed all six jobs successfully. The four warning notices in each 
 **Passed as a bounded synthetic engineering-scaling profile.**
 
 - All 14 A–N services; three workload sizes per service (42 points).
-- One warm-up and three timed fresh-process repetitions per point (126 timed measurements per branch).
+- One warm-up and three timed fresh-process repetitions per point (126 timed measurements per historical tested branch).
 - Median, quartiles, IQR, standard deviation, min/max, per-child `ru_maxrss`, and separate Python `tracemalloc` reporting.
 - Raw JSON and SVG emitted; workload specification SHA-256: `33b135a1ffdbdd168ea7741f0e0f385ecb57d0b7182630b698ddeb9697c52769`.
 - The separate sequence-alignment comparison remains a negative result: Molecularis is substantially slower than Biopython on the tested synthetic task. No speed-superiority or product-wide performance claim is supported.
 
 ## Stage 7 — Reproducibility, provenance and release freeze
 
-**Reproducibility evidence is present; release freeze is not complete.**
+**Historical reproducibility evidence is present; current-head release freeze is not complete.**
 
-Verified on each exact branch-head CI run:
+The historical runs recorded clean GitHub checkouts, tracked-source-tree cleanliness before evidence generation, exact commit/branch/run metadata, Python 3.11.18 on Linux, resolved dependency freezes, installed-environment SBOMs, focused/full test reports, coverage, demo outputs, seven reference reports, raw benchmark JSON/SVG and SHA-256 manifests.
 
-- Clean GitHub checkout and tracked-source-tree cleanliness recorded before evidence generation.
-- Exact repository, branch, commit and workflow run ID recorded.
-- Python 3.11.18, Linux platform and resolved dependency freeze recorded.
-- Installed-environment SBOM generated and uploaded separately.
-- Focused/full test reports, coverage, demo outputs, seven reference reports, raw benchmark JSON/SVG and SHA-256 manifest generated.
-- Workflow logs confirm all evidence-generation and upload steps succeeded.
+### Historical artifact identity and retention
 
-### Artifact identity and retention
-
-| Branch | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
+| Snapshot | Evidence artifact ID | ZIP SHA-256 | SBOM artifact ID | SBOM ZIP SHA-256 |
 |---|---:|---|---:|---|
 | CORE | 15713146068 | `b68c221ff37ebe26164fc0a00db97f7ed2399e503dfca0c9dbd7b3b9d8342461` | 15711228783 | `113952f9e40186fd2a00782d482844c28cdb28a4dd0b25a4eee1bf1f509b25a5` |
-| publication/software-paper-prep | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` |
+| Publication-preparation historical snapshot | 15711149309 | `6e2cf8a621733348c226f7f4a6846c15c7b7fe9e961af686f309a647dc014379` | 15713425809 | `0bb309efbffde1380da3db73f76b9ea48c0e4b812242324a930258937de091a` |
 
-All listed Actions artifacts are currently unexpired and have an expiry date of **2027-03-03**. Their retention is temporary; these artifacts are not a permanent archive or DOI. The four downloaded ZIPs passed CRC checks and their SHA-256 digests matched GitHub metadata. Both evidence archives passed all 19 internal manifest entries with zero mismatches; all seven independent reference reports passed, and the 14-domain benchmark JSON recorded zero failures. Both SBOM archives parsed as SPDX-2.3 with 1,310 package records. The run metadata sets `scientific_validation: false`.
+The four ZIPs were previously downloaded and checked: ZIP CRC checks passed, GitHub ZIP SHA-256 digests matched, both evidence archives passed all 19 internal manifest entries with zero mismatches, all seven reference reports passed in each archive, and the 14-domain benchmark JSON reported zero failures. Both SBOM archives parsed as SPDX-2.3 with 1,310 package records. The run metadata sets `scientific_validation: false`.
+
+All listed Actions artifacts expire 2027-03-03. Their retention is temporary; they are not a persistent DOI archive.
 
 ### Outstanding release-freeze acceptance items
 
-1. **Immutable version tag / GitHub release:** not created. The connected GitHub action set available in this session supports branch/commit/file operations but exposes no create-tag or create-release operation. The repository currently has no tags and no releases.
-2. **Persistent archive / DOI:** not created. No DOI repository connection or archive upload operation is available in this session.
-3. **Post-tag verification:** cannot run until a tag/release exists.
-4. **Independent second-environment rerun:** the recorded CI runs are clean GitHub-hosted Linux/Python 3.11.18 checkouts; a separately provisioned second environment was not evidenced. Do not claim cross-environment reproducibility.
-5. **Release approval and citation metadata:** final version number, release date, archive DOI and manuscript citation must be fixed against the approved release.
+1. Current-head CI on both `CORE` and `Publication/Software/001` after the latest changes.
+2. Approved release-candidate commit and version number.
+3. Immutable version tag and GitHub release.
+4. Persistent archive / DOI and verification of every archived file against the internal SHA-256 manifest.
+5. Independent second-environment rerun; GitHub-hosted Linux/Python 3.11.18 alone does not establish cross-environment reproducibility.
+6. Post-tag CI and confirmation that the archive resolves to the exact tag commit.
+7. Final manuscript citation with the approved version, tag, commit and DOI.
 
-**Stage 7 status remains PARTIAL** until these items are satisfied. The repository is not yet a permanently archived, tagged software release.
+**Stage 7 remains PARTIAL.** The repository is not yet a permanently archived, tagged software release.
 
 ## Claim boundary and publication readiness
 
-- Engineering verification: strong, branch-head evidence for the defined tests and workflows.
+- Engineering verification: strong historical evidence for the defined tests and workflows.
 - Algorithmic agreement: limited to the explicit Stage 4 reference matrix.
 - Biological truth sets: limited to the two-record protein sequence/length/mass claim.
 - Performance: bounded synthetic scaling passed, but sequence alignment is not performance-competitive against Biopython.
-- Reproducibility: commit-pinned CI evidence exists; immutable release and DOI archive are outstanding.
+- Reproducibility: commit-pinned historical CI evidence exists; current-head reruns, immutable release and DOI archive are outstanding.
 - Manuscript submission, peer review, journal acceptance and publication are not established by these software tests.
 
-## Canonical links
-
-- [Stage 7 release-freeze audit](STAGE_7_RELEASE_FREEZE_AUDIT_2026-12-03.md)
-
-- [CORE CI run 47094867288](https://github.com/AssayFlux/Molecularis/actions/runs/47094867288)
-- [Publication CI run 47094888146](https://github.com/AssayFlux/Molecularis/actions/runs/47094888146)
-- [Seven-stage strategy](SEVEN_STAGE_TEST_STRATEGY.md)
-- [Scientific validation matrix](SCIENTIFIC_VALIDATION_MATRIX.md)
-- [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md)
