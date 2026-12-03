@@ -73,6 +73,8 @@ or biological accuracy outside these two protein sequences. PDB SEQRES is the
 deposited polymer sequence and can include residues absent from resolved atomic
 coordinates.
 
-Stage 5 therefore moves from pending to **partial / demonstrated for the protein
-sequence and molecular-mass sub-scope only**. Other domain truth sets remain
-pending and must not inherit this result.
+Stage 5 is **demonstrated for the protein sequence, length and molecular-mass
+sub-scope only**: the fixture manifest, checksums, independent method, tolerance
+and executable tests are present. The overall Stage 5 gate for the complete A–N
+workbench remains **partial** because other domain truth sets remain pending and
+must not inherit this result.
