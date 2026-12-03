@@ -40,3 +40,10 @@ The single architectural authority is [Agentics Molecularis Master Plan](AGENTIC
 7. [Acceptance](../services/ai/ACCEPTANCE.md) — evidence required to pass each phase.
 
 \n- [Molecularis Terminal](MOLECULARIS_TERMINAL.md) — local CLI for capability inventory, contract inspection and governed single-capability execution.\n
+
+## Current exact-commit audit
+
+- [Repository Implementation Audit](REPOSITORY_IMPLEMENTATION_AUDIT.md) — branch inventory, implementation footprint, service-by-service limits, current CI scope, platform blockers and publication gates (2026-12-03).
+- [Publication package](publication/README.md) — scope, manuscript, evidence matrix, demonstrations and release checklist.
+
+Older snapshot audits remain historical evidence; use the exact branch and commit recorded in the current audit for present status.
