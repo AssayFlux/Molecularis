@@ -107,13 +107,13 @@ def run_demo(commit: str) -> dict[str, Any]:
             try:
                 SequenceDocument(
                     identifier="invalid-sequence-demo",
-                    sequence="ATGBCT",
+                    sequence="ATGZCT",
                     sequence_type="DNA",
                     description="Intentional negative test.",
                 )
             except (ValueError, TypeError) as exc:
                 negative_test = {
-                    "case": "DNA alphabet rejects non-IUPAC symbol B",
+                    "case": "DNA alphabet rejects non-IUPAC symbol Z",
                     "rejected": True,
                     "exception_type": type(exc).__name__,
                     "message": str(exc),
