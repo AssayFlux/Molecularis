@@ -590,29 +590,36 @@ The current branch-by-branch implementation inventory, evidence levels, service 
 
 ## Comparative performance benchmark
 
-The following chart shows the **post-optimization CI comparison** for deterministic synthetic DNA global pairwise alignment (Needleman–Wunsch, linear-gap scoring), compared with Biopython PairwiseAligner under matched inputs and scoring.
+The chart below compares deterministic synthetic DNA global pairwise alignment (Needleman–Wunsch, linear-gap scoring) with Biopython PairwiseAligner under matched inputs and scoring. The y-axis is logarithmic; bars show medians and whiskers show Q1–Q3 from five timed repetitions.
 
 ![Molecularis versus Biopython sequence-alignment benchmark](docs/publication/sequence-alignment-baseline-2026-12-03.svg)
 
 | Branch | 64 × 64 | 128 × 128 | 256 × 256 | 512 × 512 |
 |---|---:|---:|---:|---:|
-| CORE slowdown | 59.91× | 75.33× | 72.22× | 76.37× |
-| publication/software-paper-prep slowdown | 55.80× | 79.80× | 77.40× | 69.15× |
+| CORE slowdown | 56.99× | 58.97× | 74.02× | 69.04× |
+| publication/software-paper-prep slowdown | 57.49× | 87.32× | 80.24× | 73.15× |
 
 Median runtimes (milliseconds):
 
 | Branch / engine | 64 | 128 | 256 | 512 |
 |---|---:|---:|---:|---:|
-| CORE · Molecularis | 1.202 | 4.745 | 18.965 | 82.928 |
-| CORE · Biopython | 0.0201 | 0.0630 | 0.2626 | 1.0859 |
-| Publication · Molecularis | 0.962 | 2.657 | 10.746 | 47.980 |
-| Publication · Biopython | 0.0172 | 0.0333 | 0.1388 | 0.6939 |
+| CORE · Molecularis | 1.910 | 5.120 | 20.403 | 87.190 |
+| CORE · Biopython | 0.0335 | 0.0868 | 0.2756 | 1.2628 |
+| Publication · Molecularis | 1.336 | 3.891 | 15.400 | 66.828 |
+| Publication · Biopython | 0.0232 | 0.0446 | 0.1919 | 0.9136 |
 
-**Performance conclusion:** the compact rolling-row / bytearray change reduces score-matrix storage and passed the current CI gates, but Molecularis remains substantially slower than Biopython for this alignment microbenchmark. It is therefore not accurate to call the alignment engine performance-competitive yet. Further optimization and isolated-process memory benchmarking are required. This is one synthetic workload, not a product-wide comparison or scientific-validity test.
+**Performance conclusion:** the rolling-row / compact-bytearray traceback implementation reduces storage, but Molecularis remains substantially slower than Biopython for this task. It is not performance-competitive on the tested alignment workload. This is one synthetic microbenchmark, not a product-wide comparison or scientific-validity test.
 
-- [CORE CI run #47082702106](https://github.com/AssayFlux/Molecularis/actions/runs/47082702106)
-- [Publication branch CI run #47082718742](https://github.com/AssayFlux/Molecularis/actions/runs/47082718742)
+- [CORE latest all-extras CI run #47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027)
+- [Publication latest all-extras CI run #47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)
 - [Comparative benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md)
+
+## A–N synthetic scaling profile
+
+The all-extras runs also measured all fourteen services at three deterministic workload sizes, with one warm-up and three timed fresh-process repetitions per size. The raw JSON and per-domain SVG (including Q1–Q3 ranges and independent axes) are included in each run's `molecularis-all-optional-evidence` artifact. See [CORE run 47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027) and [Publication run 47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742). These are bounded synthetic engineering workloads, not biological truth sets or a cross-domain performance ranking.
+
+Detailed stage status and claim boundaries: [Stage 3–7 completion evidence](docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
+
 
 
 ### Verification results for the measured commits
@@ -622,4 +629,4 @@ Median runtimes (milliseconds):
 | CORE | 1,033 passed · 0 skipped | 162 passed · 0 skipped | 83.35% | 6/6 passed |
 | publication/software-paper-prep | 1,030 passed · 0 skipped | 162 passed · 0 skipped | 83.34% | 6/6 passed |
 
-The strict all-extras run installed the declared scientific adapters and independent reference packages. These are engineering-test results for the exact commits linked above, not evidence that every scientific function is biologically validated. The evaluation JSON also reports a dirty working tree during CI artifact generation; a separate clean-tree release freeze remains required.
+The strict all-extras runs installed the declared scientific adapters and independent reference packages. Both began from clean GitHub checkouts; run metadata records tracked-source-tree cleanliness, exact commits, environment freezes, SBOMs, raw reports and SHA-256 manifests. These are engineering results, not evidence that every scientific function is biologically validated. The immutable release tag and persistent DOI/archive remain pending.

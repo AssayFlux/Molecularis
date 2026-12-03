@@ -72,11 +72,7 @@ Its manifest records CC0 1.0 licensing, source accession, expected sequence hash
 independent descriptor method, tolerance and exclusions. The test checks exact
 sequence, length, SHA-256 and molecular mass (absolute tolerance 0.05 Da).
 
-**Scope:** Stage 5 is partial and demonstrated only for these two protein sequence
-records and the molecular-mass descriptor. It is not a truth set for structure
-coordinates, folding, function, binding, genomics, RNA, chemistry, simulation,
-omics, phylogeny, pharmacogenomics or clinical outcomes. All other domains remain
-not independently biologically validated.
+**Scope:** Stage 5 is complete for the declared paper claim scope only: these two protein sequence records and the molecular-mass descriptor. It is not a truth set for structure coordinates, folding, function, binding, genomics, RNA, chemistry, simulation, omics, phylogeny, pharmacogenomics or clinical outcomes. All other domains remain not independently biologically validated; the full A–N biological truth-set matrix remains partial.
 
 ## Truth-set intake contract
 
