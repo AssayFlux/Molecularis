@@ -87,7 +87,7 @@ These measurements support the expected fourth-order convergence trend for this 
 
 ## 6. Evaluation
 
-**Results pending.** The final evaluation will report clean installation, complete test results on the immutable paper commit, contract validation, artifact integrity/lineage, selected independent reference comparisons and bounded performance measurements. All performance experiments will disclose hardware, operating system, software versions, repetitions and summary statistics.
+The two owner-run Termux demonstrations provide initial reproducible execution evidence and a narrow analytical comparison for the synthetic first-order model. They are not yet a complete paper-release evaluation: the JSON files have not been committed to an immutable evidence archive, the clean-install procedure and full test suite have not been rerun on a frozen paper release, and CI has not been confirmed on the exact publication commit. No performance conclusion is drawn from single-run runtime fields. The final evaluation must still report clean installation, complete tests on the exact release commit, contract validation, artifact integrity/lineage, appropriate independent references and bounded performance measurements with environment and repetitions.
 
 Existing CI evidence will be cited only when the run's commit SHA matches the paper release or when the difference is explicitly explained. Historical test counts must not be presented as results for a newer commit.
 
