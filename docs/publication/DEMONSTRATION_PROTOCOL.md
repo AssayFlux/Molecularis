@@ -1,6 +1,6 @@
 # Paper 01 — reproducible demonstration protocol
 
-**Status:** candidate workflows identified from source/tests; not yet executed as a clean paper-release demonstration.  
+**Status (2026-12-03):** both standalone demonstrations were executed by the repository owner in Termux and returned `status: passed`. Sequence was run with commit argument `dbe7ad21768224993bc96c345d795ab4c16d4424`; its output JSON SHA-256 is `20d0f151a38097dc74dc0ead9a42306ac48e72fa726f372c19142894e5ef54ba` and scientific-result SHA-256 is `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`. Kinetics was run with commit argument `fecf79f109aba4b2be78334e68e4cb530e868207`; its output JSON SHA-256 is `2bc5d545bb6e8ac5c4428220dda960e1005018a5c87fff841598b781a3968379` and scientific-result SHA-256 is `5075248fff92e4797627b9cacab25c693904ef54e834175266ae03ac4098c4bb`. The reported numerical values are recorded below. These are owner-provided Termux run records, not independently reproduced runs. The JSON output files have not yet been copied into the repository's immutable evidence archive. The clean paper-release demonstration and full test/CI evidence remain pending.  
 **Rule:** every reported output must be regenerated from the exact immutable paper commit.
 
 ## Demonstration A — sequence artifact and Rulebook operations
@@ -55,12 +55,22 @@ The existing test checks the numerical A concentration against exp(-1.4) with re
 **Scientific boundary**
 This is a synthetic, idealized first-order model. It does not validate a biochemical mechanism, experimental parameter, stiff system behaviour or broad solver accuracy. The kinetics acceptance record explicitly defers independent solver comparisons and kinetic benchmark/reference concordance.
 
+**Observed owner-run Termux results (2026-12-03)**
+
+| Step size (s) | Steps | Absolute error A | Absolute error B | Mass-balance residual |
+|---:|---:|---:|---:|---:|
+| 0.01 | 200 | 6.94799773271e-12 | 6.94866386652e-12 | 6.66133814775e-16 |
+| 0.005 | 400 | 4.32709423848e-13 | 4.34208224931e-13 | 1.44328993201e-15 |
+| 0.001 | 2000 | 3.05311331772e-16 | 6.66133814775e-16 | 3.33066907388e-16 |
+
+Maximum component-wise absolute error decreased by factors 16.003 and 651.833. Pairwise observed orders are approximately 4.000 and 4.026; the second estimate is influenced by floating-point round-off at the finest step. The invalid time-grid negative test was rejected with `ValueError` and the expected message. The script assertions all reported true, including mass balance within 1e-12 and error reduction at each refinement.
+
 **Paper evidence still required**
-1. Re-run the test and a standalone example on the frozen release.
-2. Record observed A and B values, absolute/relative error against the analytic solution and mass-balance residual.
-3. Include step-size convergence (at least three step sizes) and report how error changes.
-4. Record artifact digest, provenance and execution budget.
-5. Keep the result labelled as a mathematical reference demonstration, not experimental validation.
+1. Transfer the actual JSON reports into a versioned, immutable evidence archive and verify their checksums there.
+2. Re-run the focused tests and both scripts from a clean checkout of the frozen paper release.
+3. Record artifact digest, schema, provenance and exact environment from the JSON reports.
+4. Obtain an independent solver/reference comparison if making claims beyond this analytic first-order fixture.
+5. Keep the result labelled as a synthetic mathematical reference demonstration, not experimental or broad scientific validation.
 
 ## Why these two workflows
 
@@ -87,3 +97,16 @@ For each final run, record:
 - Observed result:
 - Error metric and tolerance:
 - Known limitations:
+
+
+## Clean-checkout CI execution record — 2026-12-03
+
+The following demonstrations were executed successfully in GitHub Actions from a clean checkout on both maintained branches:
+
+- `scripts/publication/demo_sequence.py` — Sequence artifact round-trip, five Rulebook operations, explicit CDS translation and invalid-symbol rejection.
+- `scripts/publication/demo_kinetics.py` — first-order A→B RK4 demonstration at three step sizes, analytic reference, mass balance, artifact round-trip, Rulebook execution and invalid time-grid rejection.
+- `scripts/publication/demo_domain_handoffs.py` — two typed, provenance-preserving synthetic handoffs: DNA/RNA (G) → Sequence (B) and Sequence (B) → Protein (E).
+
+Publication branch run: [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742), commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`. CORE run: [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027), commit `4d7c33dc1fae14eea959804380161a40c8d75fa1`.
+
+The raw demonstration reports and checksums are in each run's all-optional evidence artifact. All inputs are synthetic. The B→E protein payload is explicitly caller-supplied; the workflow demonstrates artifact contracts and lineage, not translation correctness or biological validation.

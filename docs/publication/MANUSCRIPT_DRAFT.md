@@ -3,18 +3,18 @@
 **Author:** Md Safarujjaman  
 **Affiliation:** Independent Researcher, AssayFlux, India (provisional; confirm journal policy)  
 **Software:** https://github.com/AssayFlux/Molecularis  
-**Version / commit:** To be inserted after the paper release is frozen  
+**Tested evidence snapshot:** publication branch commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (2026-12-03); no immutable release tag or DOI yet  
 **Manuscript status:** Working draft; not ready for submission
 
 ## Abstract
 
-Scientific computing frequently relies on heterogeneous domain-specific tools, each with its own data representations, execution interfaces and records of computational history. This can make it difficult to compose analyses across domains while retaining machine-checkable contracts and traceable evidence. Molecularis is a Python-first scientific-computing workbench designed to address this software-integration problem through a modular set of molecular and life-science services connected by a shared execution and artifact foundation.
+Scientific computing frequently relies on heterogeneous domain-specific tools, each with its own data representations, execution interfaces and records of computational history. Molecularis is a Python-first scientific-computing workbench designed to address this software-integration problem through modular molecular and life-science services connected by a shared execution and artifact foundation.
 
-The architecture organizes fourteen scientific service areas (A–N) around shared platform components, including typed contracts, capability registration, Rulebook-governed execution and provenance-bearing artifacts. Additional foundations provide structured scientific knowledge representations, deterministic reasoning primitives and a bounded orchestration layer. The implementation is distributed as a public Python repository under the Apache License, Version 2.0, with package metadata, automated tests and continuous integration.
+The architecture organizes fourteen scientific service areas (A–N) around shared platform components, including typed contracts, capability registration, Rulebook-governed execution and provenance-bearing artifacts. The implementation is distributed as a public Python repository under the Apache License, Version 2.0. In clean-checkout GitHub Actions runs on 2026-12-03, the publication branch passed 1,030 all-extras repository tests with zero skips and 162 focused A–N plus analytic/reference checks; measured package coverage was 83.34%. Three synthetic demonstrations exercised Sequence, first-order Kinetics and two cross-domain artifact handoffs. Seven additional independent reference runners passed for the specific genetic-code, structure, phylogeny, kinetics-fitting, NB2 omics, PK/PD and molecular-graph checks described below. A repeated synthetic scaling profile covered all fourteen services at three input sizes.
 
-This paper presents the software design, implementation boundaries and reproducible demonstrations of selected workflows. The evaluation will examine clean installation, automated test reproducibility, contract enforcement, artifact lineage and selected calculations against independent references. The current platform is an engineering workbench rather than a scientifically certified or clinical system: domain-level independent validation remains incomplete, and documented platform-acceptance gates remain open. The contribution is therefore the software architecture and its demonstrated computational contracts, not a claim of validated autonomous scientific discovery.
+The evaluation is engineering evidence, not general scientific validation. Biological truth-set evidence is restricted to two public PDB protein sequences and their length/molecular-mass sub-scope. In the tested global-alignment microbenchmark, Molecularis remained approximately 57–87 times slower than Biopython. The contribution is therefore the software architecture and its demonstrated computational contracts, not a claim of validated autonomous scientific discovery, clinical utility or performance superiority. The exact tested commit and evidence bundle are recorded in the repository; an immutable release tag and DOI archive remain pending.
 
-> **Author note:** Replace evaluation sentences with measured results only after running the final tagged release. Do not submit this abstract with unfilled or unverified claims.
+> **Author note:** This is a measured working draft, not a submission-ready manuscript. Complete related-work references, journal-specific requirements, final release tag/DOI, and final author/affiliation checks before submission.
 
 ## 1. Introduction
 
@@ -65,34 +65,93 @@ The paper will state the exact release version, commit, Python versions and depe
 
 ## 5. Reproducible demonstrations
 
-**Not yet populated.** Add two or three demonstrations after the source audit. Each demonstration must contain:
-- a short scientific/computational question;
-- a synthetic or explicitly public input with source and permission information;
-- exact commands and environment;
-- expected and observed outputs;
-- schema validation results;
-- artifact identifiers, hashes and lineage;
-- independent reference values where numerical correctness is assessed.
+Three synthetic demonstrations were executed from clean GitHub Actions checkouts on the exact publication evidence commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)). The raw JSON outputs, SHA-256 manifest and run metadata are included in the all-optional evidence artifact.
 
-Do not include restricted, confidential, patient or unreviewed data.
+### 5.1 Sequence artifact and Rulebook demonstration
+
+The synthetic DNA input was `ATGGCTTAA` (9 bases). The run verified artifact round-trip and digest integrity, DNA validation, sequence statistics (GC fraction 1/3), reverse complement (`TTAAGCCAT`), transcription (`AUGGCUUAA`), standard-table translation (`MA*`) and explicit CDS translation (`MA`). A negative test rejected the invalid symbol `Z`. All three declared assertions passed. The input is synthetic; no gene boundary, strand, organism or biological function was inferred.
+
+- Artifact SHA-256: `fd561d5b0ccf5cb077c6b82d88219f5217e88c2975498d488c598ca3862045dc`
+- Scientific-result SHA-256: `a55b351688100b0867b66a38ac345405a0195f6fb2c8381a16cabf77f7513d1a`
+- Evidence file SHA-256: `dfe67dc625339d3a57bf0364cbd16375b8a9b6550ee93878b6c8ddd56a2829f3`
+
+### 5.2 First-order kinetics demonstration
+
+The synthetic reaction was A → B with A(0)=1 mol/L, B(0)=0 mol/L, k=0.7 s⁻¹ and duration 2 s. The analytical reference is A(2)=exp(-1.4)=0.2465969639416065 and B(2)=1-exp(-1.4)=0.7534030360583935.
+
+| RK4 step h (s) | Steps | Absolute error A (mol/L) | Absolute error B (mol/L) | Mass-balance residual (mol/L) |
+|---:|---:|---:|---:|---:|
+| 0.01 | 200 | 6.94799773271 × 10⁻¹² | 6.94866386652 × 10⁻¹² | 6.66133814775 × 10⁻¹⁶ |
+| 0.005 | 400 | 4.32709423848 × 10⁻¹³ | 4.34208224931 × 10⁻¹³ | 1.44328993201 × 10⁻¹⁵ |
+| 0.001 | 2000 | 3.05311331772 × 10⁻¹⁶ | 6.66133814775 × 10⁻¹⁶ | 3.33066907388 × 10⁻¹⁶ |
+
+The maximum of the A/B absolute errors decreased at each refinement, consistent with fourth-order RK4 convergence for this smooth synthetic system. Mass-balance residuals remained below 1.5 × 10⁻¹⁵ mol/L. The demonstration also verified artifact round-trip, all Rulebook runs and rejection of a duration/step-size pair that was not an integer multiple.
+
+- Artifact SHA-256: `02b0f0da4c6c16a28504325bbbd907bbcb5a5d13986c441e2f382f1175d01e67`
+- Scientific-result SHA-256: `5075248fff92e4797627b9cacab25c693904ef54e834175266ae03ac4098c4bb`
+- Evidence file SHA-256: `ae5dac083ca6e8716f60ef7122f708b74bf61f5c82880a23e15e27b6a95753f6`
+
+This analytic comparison is a narrow mathematical reference check, not experimental biochemical validation. The solver remains fixed-step classical RK4 without adaptive error control or stiffness detection.
+
+### 5.3 Cross-domain artifact handoffs
+
+The clean-checkout cross-domain demonstration registered all fourteen services and executed two typed handoffs:
+
+1. DNA/RNA (G) → Sequence (B), using exact normalized-sequence equality.
+2. Sequence (B) → Protein (E), using a caller-supplied synthetic protein payload and explicit verification metadata.
+
+Both target artifacts passed round-trip checks; source and verification artifacts remained in parent lineage; the handoff metadata retained the caller-owned semantic-conversion boundary. The demonstration explicitly does not perform or validate translation in the B→E step and sets `scientific_validation: false`.
+
+Evidence file SHA-256: `602b0982adfd1bb3e6dd0f178f5e8cd7bc5f7ea7765f3522f742118ecc8b9dce`.
 
 ## 6. Evaluation
 
-**Results pending.** The final evaluation will report clean installation, complete test results on the immutable paper commit, contract validation, artifact integrity/lineage, selected independent reference comparisons and bounded performance measurements. All performance experiments will disclose hardware, operating system, software versions, repetitions and summary statistics.
+### 6.1 Engineering integration and reproducibility
 
-Existing CI evidence will be cited only when the run's commit SHA matches the paper release or when the difference is explicitly explained. Historical test counts must not be presented as results for a newer commit.
+The publication branch was evaluated from a clean GitHub Actions checkout at commit `089d47cca37aec72e58d1da505c1ddd1df28e03a` (run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742)). The full all-extras repository suite reported 1,030 passed, zero skipped; the focused evaluation reported 145 A–N service checks plus 17 analytic/reference checks (162 total), all passed. Package line coverage was 83.34%; coverage is descriptive and is not treated as a scientific-quality score. All six CI jobs passed.
+
+For comparison, the independently maintained CORE branch passed 1,033 full-suite tests with zero skips, the same 162 focused checks and 83.35% coverage in run [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027). Branches were not merged.
+
+### 6.2 Independent algorithmic references
+
+In addition to the 17 analytic/invariant checks, seven independent reference runners returned `overall_pass: true`:
+- Genetic-code translation tables against Biopython `CodonTable`.
+- Structure parsing, contact pairs and rigid-body RMSD against Bio.PDB and NumPy.
+- Neighbor-joining and patristic distances against Biopython.
+- Michaelis–Menten parameter fitting against SciPy `curve_fit`.
+- NB2 omics likelihood optimization against SciPy `optimize.minimize`.
+- One-compartment oral PK ODE against SciPy `solve_ivp`.
+- Molecular graph/SDF comparison against RDKit.
+
+These results apply only to the specific fixtures, definitions, parameters and tolerances in the corresponding validation scripts. Several inputs are synthetic mathematical fixtures; they are not seven independent biological datasets.
+
+### 6.3 Biological truth-set scope
+
+The only public biological truth-set claim is restricted to two pinned PDB SEQRES records: 1CRN chain A (46 residues) and 1UBQ chain A (76 residues). Exact sequence and fixture-hash checks pass; protein sequence length and molecular mass agree with Biopython ProteinAnalysis within the predeclared 0.05 Da tolerance. This does not validate all Protein capabilities or any other A–N domain. No general biological-accuracy or clinical claim is made.
+
+### 6.4 Performance and scaling
+
+The A–N synthetic scaling suite ran all fourteen services at three workload sizes each, with one warm-up and three timed fresh-process repetitions per size (42 workload points and 126 timed measurements per branch). The raw JSON records median, Q1, Q3, IQR, standard deviation, minimum/maximum, per-child-process `ru_maxrss`, environment and workload-spec hash. An SVG chart presents each domain on an independent axis with Q1–Q3 error bars. The process RSS figure includes interpreter/import baseline and is not incremental memory attributable solely to the operation.
+
+For global DNA pairwise alignment, the measured Molecularis/Biopython median-runtime ratios were 57.49×, 87.32×, 80.24× and 73.15× at lengths 64, 128, 256 and 512, respectively, on the publication branch. CORE ratios were 56.99×, 58.97×, 74.02× and 69.04×. Thus the storage optimization does not establish runtime competitiveness. The A–N synthetic workloads are not comparable to one another and must not be combined into a cross-domain leaderboard or product-wide speed claim.
+
+### 6.5 Evidence package
+
+The successful CI run uploaded test reports, coverage, demonstration JSON, seven independent-reference reports, raw benchmark JSON/SVG, environment freeze, run metadata and SHA-256 checksums; a separate SBOM artifact was also retained. GitHub Actions artifact retention is temporary (through 2027-03-03). The evidence report is `docs/publication/STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`.
 
 ## 7. Limitations and responsible-use boundaries
 
 The repository's P0 acceptance report records platform acceptance as NOT ACCEPTED / OPEN. The platform audit describes remaining limitations, including target-host runtime isolation, identity and network-egress controls, backup/recovery assurance and institutional gates. Execution handlers remain trusted in-process Python rather than a general OS-level sandbox.
 
-Scientific validation is also incomplete. The P5 learning foundation explicitly states that no dataset bytes have been acquired or ingested and no training run has been conducted; its bounded reference trainer is not a general scientific model-training system. Domain-specific independent reference comparisons and expert review remain necessary.
+Scientific validation is bounded. The public biological truth-set evidence covers only two protein sequences and the stated length/molecular-mass descriptors. The other A–N domains are not independently biologically validated. The independent algorithmic references support only the listed calculations and synthetic fixtures; they do not validate every advertised algorithm, all model assumptions, biological function or experimental outcomes.
 
-Accordingly, Molecularis should not be described as a production clinical platform, a certified secure multi-tenant environment, or an autonomously validated scientific-discovery system. No clinical, diagnostic, therapeutic or autonomous wet-lab use is claimed.
+The P5 learning foundation explicitly states that no dataset bytes have been acquired or ingested and no training run has been conducted; its bounded reference trainer is not a general scientific model-training system. P0 remains open, and P5 learning-performance claims are excluded.
+
+Accordingly, Molecularis should not be described as a production clinical platform, a certified secure multi-tenant environment, or an autonomously validated scientific-discovery system. No clinical, diagnostic, therapeutic or autonomous wet-lab use is claimed. The alignment benchmark is a negative performance result; no speed superiority is claimed.
 
 ## 8. Availability
 
-Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The final article will cite an immutable versioned release and its archive DOI. Installation and reproduction instructions will be linked to the exact release.
+Source code is publicly available at https://github.com/AssayFlux/Molecularis under the Apache License, Version 2.0. The tested publication evidence snapshot is commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`. This commit is not yet a tagged release. The final article must cite an immutable versioned release and its archive DOI; both the release tag and DOI archive remain pending. The CI evidence artifacts are temporary and should not be treated as a permanent research archive.
 
 ## 9. Conclusion
 

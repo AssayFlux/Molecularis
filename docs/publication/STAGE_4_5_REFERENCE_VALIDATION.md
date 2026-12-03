@@ -40,12 +40,7 @@ structure rigid-transform invariance, contig N50/GC, Jukes–Cantor distance,
 Newick patristic distances, CPM normalization, Shannon entropy, simulation
 energy statistics and molecular graph formula/connectivity.
 
-A Stage 4 result is scoped to the algorithms and parameter domains actually
-covered by these comparisons. It does not validate every advertised algorithm,
-a molecular-dynamics force field, docking accuracy, RNA folding, clinical
-interpretation, or all A–N domains. The paper must map every scientific
-algorithmic claim to one of these tests or add a dedicated reference test before
-claiming Stage 4 complete for that claim set.
+A Stage 4 result is scoped to the algorithms and parameter domains actually covered by these comparisons. It does not validate every advertised algorithm, a molecular-dynamics force field, docking accuracy, RNA folding, clinical interpretation, or all A–N domains. On 2026-12-03, seven independent reference runners passed in clean-checkout CI: genetic code (Biopython), structure (Bio.PDB/NumPy), phylogeny (Biopython), Michaelis–Menten fitting (SciPy), NB2 omics fitting (SciPy), oral PK ODE (SciPy) and molecular graph/SDF (RDKit). The exact claim-to-reference scope and limitations are mapped in `STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md`. Stage 4 is complete for that bounded paper claim set only; any additional algorithmic claim requires its own reference.
 
 ## Stage 5 — public biological sequence truth-set
 
@@ -73,8 +68,4 @@ or biological accuracy outside these two protein sequences. PDB SEQRES is the
 deposited polymer sequence and can include residues absent from resolved atomic
 coordinates.
 
-Stage 5 is **demonstrated for the protein sequence, length and molecular-mass
-sub-scope only**: the fixture manifest, checksums, independent method, tolerance
-and executable tests are present. The overall Stage 5 gate for the complete A–N
-workbench remains **partial** because other domain truth sets remain pending and
-must not inherit this result.
+Stage 5 is **complete for the declared paper claim scope only**: the fixture manifest, checksums, independent method, tolerance and executable tests are present for protein sequence, length and molecular mass on these two PDB records. The overall biological truth-set matrix for the complete A–N workbench remains **partial** because other domain truth sets remain pending and must not inherit this result.
