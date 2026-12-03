@@ -1,0 +1,4 @@
+# Exact independent reference versions used by the Stage 4 parity suite.
+-r requirements-biopython.txt
+biotite==1.6.0
+rdkit==2026.9.3
