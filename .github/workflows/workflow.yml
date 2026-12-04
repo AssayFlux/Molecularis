@@ -85,7 +85,7 @@ jobs:
               assert "Name: Molecularis" in metadata
               assert "Version: 0.1.0" in metadata
               assert "Description-Content-Type: text/markdown" in metadata
-              assert "\\n# Molecularis" in metadata
+              assert "\n# Molecularis" in metadata
               assert any(n.endswith(".dist-info/licenses/LICENSE") for n in names)
               assert any(n.endswith(".dist-info/licenses/THIRD_PARTY_NOTICES.md") for n in names)
           with tar_open(sdists[0], "r:gz") as t:
