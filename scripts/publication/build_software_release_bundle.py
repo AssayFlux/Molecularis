@@ -81,14 +81,15 @@ def main() -> int:
             local = parsed.path.split("#", 1)[0]
             if local and local not in names:
                 raise SystemExit(f"Archive README has a broken relative link: {target}")
-        for name in names:
-            if name == "SHA256SUMS":
-                continue
-            # All content files must be represented and match the manifest.
         expected = {line.split("  ", 1)[1]: line.split("  ", 1)[0]
                     for line in archive.read("SHA256SUMS").decode("utf-8").splitlines() if line}
-        if expected != names - {"SHA256SUMS"}:
-            raise SystemExit("Checksum manifest does not cover exactly the archive payload.")
+        if set(expected) != names - {"SHA256SUMS"}:
+            missing = sorted((names - {"SHA256SUMS"}) - set(expected))
+            extra = sorted(set(expected) - (names - {"SHA256SUMS"}))
+            raise SystemExit(
+                "Checksum manifest does not cover exactly the archive payload. "
+                f"Missing={missing}; extra={extra}"
+            )
         for name, digest in expected.items():
             if sha256(archive.read(name)) != digest:
                 raise SystemExit(f"Checksum verification failed: {name}")

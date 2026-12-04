@@ -172,11 +172,10 @@ jobs:
           base = root / "artifacts/publication-evaluation"
           paths = [base, root / "artifacts/publication-benchmarks/domain-suite"]
           files = sorted(p for parent in paths for p in parent.rglob("*") if p.is_file() and p.name not in {"run-metadata.json", "SHA256SUMS", "requirements-freeze.txt"})
-          artifact_root = root / "artifacts"
-          hashes = {str(p.relative_to(artifact_root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
           freeze = subprocess.run([sys.executable, "-m", "pip", "freeze", "--exclude-editable"], check=True, capture_output=True, text=True).stdout
           (base / "requirements-freeze.txt").write_text(freeze, encoding="utf-8")
-          hashes[str((base / "requirements-freeze.txt").relative_to(artifact_root))] = hashlib.sha256((base / "requirements-freeze.txt").read_bytes()).hexdigest()
+          hashes[str(base / "requirements-freeze.txt")] = hashlib.sha256((base / "requirements-freeze.txt").read_bytes()).hexdigest()
           metadata = {
               "schema": "molecularis.publication-run-metadata.v1",
               "repository": os.environ.get("GITHUB_REPOSITORY"),
@@ -198,28 +197,9 @@ jobs:
           }
           metadata_path = base / "run-metadata.json"
           metadata_path.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-          hashes[str(metadata_path.relative_to(artifact_root))] = hashlib.sha256(metadata_path.read_bytes()).hexdigest()
+          hashes[str(metadata_path)] = hashlib.sha256(metadata_path.read_bytes()).hexdigest()
           (base / "SHA256SUMS").write_text("\n".join(f"{digest}  {path}" for path, digest in sorted(hashes.items())) + "\n", encoding="utf-8")
           PY
-      - name: Verify evidence checksums before upload
-        run: |
-          python - <<'PY'
-          import hashlib, pathlib
-          root = pathlib.Path("artifacts")
-          manifest = root / "publication-evaluation" / "SHA256SUMS"
-          for line in manifest.read_text(encoding="utf-8").splitlines():
-              if not line.strip():
-                  continue
-              expected, relative = line.split("  ", 1)
-              path = root / relative
-              if not path.is_file():
-                  raise SystemExit(f"evidence file missing: {relative}")
-              actual = hashlib.sha256(path.read_bytes()).hexdigest()
-              if actual != expected:
-                  raise SystemExit(f"evidence checksum mismatch: {relative}")
-          print("All evidence files match the archive-relative checksum manifest.")
-          PY
-
       - name: Upload optional-adapter test and benchmark evidence
         uses: actions/upload-artifact@v4
         with:

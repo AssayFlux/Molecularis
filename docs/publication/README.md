@@ -1,71 +1,62 @@
 # Molecularis software release preparation
 
-**Scope:** software-only release of the Python workbench. No manuscript, preprint or journal submission is included. Scientific validation, clinical evaluation and domain-specific papers are separate future work.
+**Scope:** software-only release. The deliverable is a versioned Python software package, installation/user documentation, provenance and reproducibility evidence, and an immutable software archive. No research paper, preprint or journal submission is included. Scientific validation and papers will be handled separately.
 
-## Release identity
+## Identity
 
 - Project: Molecularis
 - Repository: https://github.com/AssayFlux/Molecularis
 - Author: Md Safarujjaman
 - ORCID: https://orcid.org/0009-0003-0132-332X
 - Affiliation: Independent Researcher
-- Package version: 0.1.0
+- Package version metadata: 0.1.0
 - Python requirement: >=3.10
 - Core runtime dependencies: none declared
 - Optional extras: agentics, model, docking, md, sequence, genomics and chemistry
-- License: Apache-2.0 for project-authored material, subject to the rights boundaries documented below
 
-## Latest code verification
+## Latest engineering verification
 
-The latest verified code checkpoint before this documentation revision is `5c6d0338992b456f98eb6bd79305611ff5e425d3`.
+**Engineering checks passed.**
 
-- [Engine CI #47266668512](https://github.com/AssayFlux/Molecularis/actions/runs/47266668512): 13/13 jobs successful.
-- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47266668578](https://github.com/AssayFlux/Molecularis/actions/runs/47266668578): successful on the same commit.
-- All-extras repository suite: 1,032 passed, zero skipped; four Biotite warnings.
-- Focused A–N and analytic/reference evaluation: 162 passed (145 domain checks and 17 analytic/reference checks).
-- Coverage: 83.34%.
-- Seven optional-profile install/test and strict vulnerability-audit jobs passed.
+The current verified branch checkpoint is `ed091785edc4fd2c39e92ba581fceac8f9fb5d17`.
+
+- Engine CI [#47262221823](https://github.com/AssayFlux/Molecularis/actions/runs/47262221823): 13/13 jobs passed.
+- Independent Ubuntu 24.04 / Python 3.12 reproduction [#47262221872](https://github.com/AssayFlux/Molecularis/actions/runs/47262221872): passed on the same commit.
+- Strict all-extras evaluator: 1,032 repository tests, zero skips; 162 focused A–N/reference checks; 83% reported coverage.
+- Independent reproduction: 1,032 tests, 17 analytic/reference checks, seven independent reference scripts and three clean-checkout demonstrations.
+- All seven optional-extra profiles passed, including vulnerability audit; no known vulnerabilities were reported.
 - Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12.
-- Wheel, sdist and curated archive were built. The wheel/sdist contain LICENSE and THIRD_PARTY_NOTICES; the archive's 12-entry checksum manifest verified. The previous archive README was found to reference excluded artwork; the builder is being corrected to use a dedicated archive README and to validate its links/checksums.
+- Wheel and sdist built; isolated wheel installation, import and CLI help passed. LICENSE and THIRD_PARTY_NOTICES are included in both distributions.
+- Per-extra environment inventory artifacts were generated. Their SPDX license conclusions remain NOASSERTION and are not legal clearance.
 
-These are engineering results only. CI records `scientific_validation: false`.
+## Release status
 
-## Release blockers
-
-**NOT RELEASE-READY.** The following are still open:
-
-1. Complete exact-version and transitive dependency notice review. CI environment SPDX records have `NOASSERTION` license conclusions and are not legal clearance.
-2. Resolve provenance for the checked-in prepared 1IEP PDBQT test fixtures. Their underlying PDB entry is CC0, but the conversion/protonation toolchain and settings were not recoverable.
-3. Update the GitHub repository description to remove unsupported medical/clinical wording. The connected GitHub actions do not expose repository-description editing.
-4. Rebuild and inspect the curated archive after the documentation/builder fix.
-5. Freeze an exact release commit, create the immutable tag and GitHub Release, and run post-tag CI.
-6. Manually create and verify the Zenodo software deposit and DOI.
-
-No tag, GitHub Release, Zenodo deposit or DOI has been created.
+**NOT RELEASE-READY.** No immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Remaining blockers are the full-repository artwork/asset rights review, correction of the GitHub repository description, immutable release creation and manual Zenodo deposit/DOI verification.
 
 ## Evidence boundaries
 
-The latest full test report is a software engineering evaluation. It does not establish broad biological truth, clinical validity, diagnostic performance, security certification or superiority to specialist tools. The narrow public PDB comparisons and synthetic fixtures must be described only within their documented methods and limitations.
+The biological truth-set evidence remains limited to two public PDB protein records and narrow sequence/length/mass comparisons. Synthetic workloads and benchmark measurements are not biological validation. CI evidence explicitly records `scientific_validation: false`.
+
+Do not claim general biological validity, clinical readiness, medical use, security certification, journal acceptance or performance superiority. Service registration and successful execution do not establish scientific correctness.
 
 ## Dependency and license policy
 
-The core package declares no mandatory runtime dependencies. Optional scientific packages are installed separately and are not intentionally bundled in the core wheel/sdist. Each optional package retains its own license and notices. Environment inventories and package metadata are technical evidence, not legal opinions.
+The core package declares no mandatory runtime dependencies. Scientific libraries are installed through optional extras and are not bundled into the core wheel/sdist. Each third-party package retains its own license and notices; Molecularis does not relicense those components under Apache-2.0.
 
-See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and [DEPENDENCY_LICENSE_REVIEW.md](DEPENDENCY_LICENSE_REVIEW.md).
+See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and the [dependency license review](DEPENDENCY_LICENSE_REVIEW.md). Per-extra inventories record exact environment closures but use `NOASSERTION` license conclusions; they are not legal opinions.
 
-## Release documents
+## Key documents
 
 1. [Software-only release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md)
 2. [Dependency license review](DEPENDENCY_LICENSE_REVIEW.md)
 3. [Zenodo software archive guide](ZENODO_DOI_DEPOSIT_GUIDE.md)
-4. [Fixture provenance](../../validation/fixtures/README.md)
-5. [Archive README source](SOFTWARE_ARCHIVE_README.md)
+4. [Seven-stage engineering verification strategy](SEVEN_STAGE_TEST_STRATEGY.md)
+5. [Stage 3–7 evidence and limitations](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md)
+6. [Deferred research manuscript draft](MANUSCRIPT_DRAFT.md)
+7. [Curated software-only release bundle builder](../../scripts/publication/build_software_release_bundle.py)
 
-## Sequence
+## Publication sequence
 
-1. Close rights/provenance and dependency-license review.
-2. Update the repository description and complete the final README/archive review.
-3. Freeze the reviewed software commit and create the immutable version tag.
-4. Run post-tag CI; attach the exact wheel, sdist and curated ZIP to the GitHub Release.
-5. Manually deposit the curated software archive in Zenodo, verify the public archive and checksum, then record the real DOI.
-6. Update citation metadata only after the DOI resolves.
+1. **Now:** freeze the reviewed software release, correct repository-facing metadata and complete full-repository rights review.
+2. **Then:** create the immutable tag/GitHub Release, run post-tag CI and manually deposit the curated software archive in Zenodo.
+3. **Later:** complete scientific validation in explicit stages and prepare separate papers for validated contributions. The software release itself is not peer-reviewed scientific validation.
