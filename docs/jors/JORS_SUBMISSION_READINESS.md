@@ -25,15 +25,17 @@
 - [x] Generate an editable DOCX draft and PDF proof copy from the current manuscript; both files were checked for successful creation and PDF text extraction.
 - [ ] Rebuild and visually inspect the submission file using the journal's exact downloadable Word or LaTeX template. The generated DOCX/PDF are clean A4 proof copies, not verified official-template exports.
 - [x] Author confirmed **Independent Researcher** as the intended affiliation; manuscript and cover letter now use this affiliation. Verify Zenodo metadata is still consistent before submission; no Zenodo metadata edit is claimed.
-- [ ] Confirm the corresponding-author email address; it has not been supplied.
+- [x] Corresponding-author email supplied: `assayflux@gmail.com`.
 - [x] Add explicit funding and competing-interest declaration sections to the manuscript.
-- [ ] Author confirms the actual funding statement (including any external support) and competing-interest declaration; the APC-waiver request is separate from research funding.
+- [x] Author confirms no external funding for Molecularis development or manuscript preparation.
+- [x] Author confirms no competing interests.
 - [x] Research five provisional reviewer candidates and record expertise, current publicly listed institutional contact details and profile sources in `JORS_REVIEWER_CANDIDATES.md`; email/affiliation corrections were checked against current institutional or research-software community pages.
 - [ ] Author verifies no conflicts of interest, confirms journal eligibility, and selects the final five. Public contact details do not establish independence or availability.
 - [x] Inspect the Apache-2.0 project licence, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, optional dependency groups and identified fixture provenance. The technical inventory is documented; it explicitly does not claim legal clearance.
 - [ ] Complete exact-version third-party licence/notice review and author confirmation for all reused fixtures, datasets, bundled components and manuscript material. No figures are currently included.
 - [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
 - [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
+- [ ] Author confirms the originality / not-under-consideration declaration before submission.
 
 ## Journal requirements checked
 
