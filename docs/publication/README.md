@@ -40,10 +40,11 @@ See [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and the [dependency l
 4. [Seven-stage engineering verification strategy](SEVEN_STAGE_TEST_STRATEGY.md)
 5. [Stage 3–7 evidence and limitations](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md)
 6. [Deferred research manuscript draft](MANUSCRIPT_DRAFT.md)
+7. [Curated software-only release bundle builder](../../scripts/publication/build_software_release_bundle.py)
 
 ## Release gates
 
-A release candidate must pass all seven optional-extra install/test profiles, a clean core installation, sdist/wheel build and archive inspection, source/asset rights review, release-specific SBOM generation, user-facing installation checks, immutable tag CI, GitHub Release inspection and persistent Zenodo archive/DOI verification.
+A release candidate must pass all seven optional-extra install/test profiles, a clean core installation, sdist/wheel build and archive inspection, source/asset rights review, release-specific SBOM generation, user-facing installation checks, immutable tag CI, GitHub Release inspection and manual Zenodo deposit of the curated software-only bundle.
 
 ## Publication sequence
 

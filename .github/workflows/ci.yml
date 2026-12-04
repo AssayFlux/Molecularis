@@ -255,6 +255,14 @@ jobs:
           /tmp/molecularis-wheel-test/bin/python -m pip install --no-deps dist/*.whl
           /tmp/molecularis-wheel-test/bin/python -c "import molecularis; print('Molecularis package import: PASS')"
           /tmp/molecularis-wheel-test/bin/molecularis --help
+      - name: Build curated software-only archival bundle
+        run: python scripts/publication/build_software_release_bundle.py
+      - name: Upload curated software-only archival bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-software-release-bundle
+          path: dist/molecularis-software-release-*.zip
+          if-no-files-found: error
       - name: Upload release-candidate package artifacts
         uses: actions/upload-artifact@v4
         with:

@@ -17,7 +17,7 @@
 - [x] Latest documentation checkpoint before this remediation: `f3a4c17f8b7692765baca66f99e30b5b85ea161f`; Engine CI #968 (6/6 jobs) and independent reproduction #59 both passed.
 - [x] CI matrix expanded to test the declared `agentics`, `docking` and `md` extras individually in addition to `model`, `sequence`, `genomics` and `chemistry`. This change requires its own successful CI run.
 - [ ] Confirm all seven extra-profile jobs pass on the final release candidate.
-- [ ] Build sdist and wheel from the exact candidate; inspect file lists and install the built wheel in a clean environment.
+- [x] CI package job builds sdist and wheel and installs the built wheel in an isolated environment; inspect the tagged build artifact and verify LICENSE plus THIRD_PARTY_NOTICES are included.
 - [ ] Run core-only clean install and CLI smoke test from a fresh Python 3.10+ environment.
 - [ ] Run installation tests for each advertised optional extra and record exact resolved versions/platforms.
 
