@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24818428"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24818428.svg" alt="DOI"></a>
   <a href="https://github.com/AssayFlux/Molecularis/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=Publication%2FSoftware%2F001&style=flat-square&label=CI" alt="CI"></a>
   <a href="https://github.com/AssayFlux/Molecularis/blob/Publication%2FSoftware%2F001/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
   <a href="https://github.com/AssayFlux/Molecularis/commits/Publication%2FSoftware%2F001"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/Publication%2FSoftware%2F001?style=flat-square" alt="Last commit"></a>
@@ -139,6 +140,7 @@ Engineering evidence for that exact commit:
 A release archive refresh release, **0.1.0**, is being prepared on `Publication/Software/001`. It updates post-release status documentation and adds tag-triggered CI; it does not claim new scientific validation. Do not use its archive until the new candidate's CI and checksum checks pass.
 
 These results are engineering evidence, not broad scientific validation. CI metadata records `scientific_validation: false`. The SBOM license fields `NOASSERTION` are not legal clearance.
+
 ## Performance and limitations
 
 A documented synthetic DNA global-alignment comparison found Molecularis slower than Biopython PairwiseAligner on the tested workload. The benchmark is deliberately retained as a limitation, not a speed claim. See the [benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md) and [measured chart](docs/publication/sequence-alignment-baseline-2026-12-03.svg).
@@ -147,16 +149,15 @@ Successful execution, a passing test, a generated candidate or a service registr
 
 ## Software release status
 
-- **Target version:** Molecularis 0.1.0 — refreshed software-only archive candidate.
-- **Replacement release:** pending removal of the superseded GitHub release/tag, creation of the replacement `Software-v0.1.0` tag, and successful tagged CI.
-- **Archive status:** candidate; calculate a new SHA-256 from the rebuilt ZIP. The historical checksum is not valid for this refreshed archive.
-- **Zenodo:** no deposit or DOI is claimed.
-- **Legacy tag:** `v0.1.0` points to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`; it is distinct from the software publication tag.
+- **Version:** Molecularis 0.1.0.
+- **GitHub release:** [Software-v0.1.0](https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0).
+- **Zenodo DOI:** [10.5281/zenodo.24818428](https://doi.org/10.5281/zenodo.24818428) — record DOI supplied for this release.
+- **Zenodo record:** https://zenodo.org/records/24818428
+- The repository default remains `CORE`; `Publication/Software/001` remains separate and is not merged into CORE. See the [publication preparation index](docs/publication/README.md), [release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md), [Zenodo deposit guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md), and [dependency review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md). No manuscript, preprint or journal submission is part of this software-only release.
 
-The repository default remains `CORE`; `Publication/Software/001` remains separate and is not merged into CORE. See the [publication preparation index](docs/publication/README.md), [release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md), [Zenodo deposit guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md), and [dependency review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md). No manuscript, preprint or journal submission is part of this software-only release.
 ## Citation
 
-Please cite the software using [CITATION.cff](CITATION.cff). Cite the upstream methods, libraries and reference datasets used by your particular workflow as well.
+Please cite the software using [CITATION.cff](CITATION.cff) and the DOI above. Cite the upstream methods, libraries and reference datasets used by your particular workflow as well.
 
 ## License
 
