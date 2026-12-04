@@ -1,0 +1,45 @@
+{
+  "upload_type": "software",
+  "publication_date": "2026-12-04",
+  "title": "Molecularis: A Modular Foundation for Reproducible Scientific Computing",
+  "creators": [
+    {
+      "name": "Safarujjaman, Md",
+      "orcid": "0009-0003-0132-332X",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas use shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available through GitHub and PyPI under Apache-2.0. Automated tests and clean-runner demonstrations provide engineering evidence for selected operations, not broad scientific, biological, clinical or security validation. Molecularis offers a reusable foundation for inspectable computational workflows.",
+  "version": "0.1.0",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "research software",
+    "reproducible computing",
+    "computational biology",
+    "scientific workflows",
+    "software provenance",
+    "Python",
+    "modular architecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://pypi.org/project/Molecularis/0.1.0/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes_for_depositor": {
+    "file_to_upload": "molecularis-software-release-0.1.0.zip",
+    "file_size_bytes": 790598,
+    "expected_sha256": "c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34",
+    "source": "https://github.com/AssayFlux/Molecularis/releases/download/Software-v0.1.0/molecularis-software-release-0.1.0.zip",
+    "doi": "Do not reuse the provisional DOI in older manuscript metadata unless Zenodo confirms it belongs to this deposit. Let Zenodo assign a DOI or reserve one in the authenticated draft deposit.",
+    "publish": "Do not publish until the uploaded file checksum matches expected_sha256 and all metadata has been checked by the author."
+  }
+}
