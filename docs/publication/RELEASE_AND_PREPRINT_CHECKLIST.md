@@ -11,9 +11,9 @@
 - [ ] User removes the superseded GitHub release and old software tag, if required.
 - [ ] Create replacement tag `Software-v0.1.0` at the final refreshed candidate commit.
 - [ ] Rebuild the 0.1.0 ZIP, wheel and sdist; verify all SHA256SUMS entries and record the new archive checksum.
-- [x] Engine CI [#47279275127](https://github.com/AssayFlux/Molecularis/actions/runs/47279275127): 14/14 jobs successful on the tagged commit.
-- [x] Independent Ubuntu 24.04 / Python 3.12 reproduction [#47279275075](https://github.com/AssayFlux/Molecularis/actions/runs/47279275075): successful on the same tagged commit.
-- [x] ZIP's 13 payload checksum entries verified; no optional dependency code/native binaries are bundled in the core archive.
+- [ ] Engine CI must pass on the final refreshed 0.1.0 candidate commit and replacement tag.
+- [ ] Independent Ubuntu 24.04 / Python 3.12 reproduction must pass on the final refreshed 0.1.0 candidate commit and replacement tag.
+- [ ] Verify every payload checksum in the newly rebuilt ZIP; no optional dependency code/native binaries are bundled in the core archive.
 
 ## Engineering evidence boundaries
 
@@ -27,13 +27,13 @@
 
 - [x] Bump package/citation/deposit metadata to 0.1.0.
 - [x] Correct outdated pre-release wording in root README, publication index, checklist, archive README and Zenodo guide.
-- [x] Clarify that `Software-v0.1.0` is the published software tag and the legacy `v0.1.0` tag points to CORE.
+- [x] Clarify that `Software-v0.1.0` is the intended software publication tag and the legacy `v0.1.0` tag points to CORE.
 - [x] Add tag push triggers for `Software-v*` to Engine CI and independent reproducibility workflows.
 - [ ] Confirm the 0.1.0 candidate commit and both branch CI workflows pass.
 - [ ] Verify the 0.1.0 curated ZIP, wheel, sdist and all checksum manifests from that exact CI run.
-- [ ] Create immutable `Software-v0.1.0` tag at the exact passing candidate commit; do not move 0.1.0.
+- [ ] After the superseded release/tag is removed, create `Software-v0.1.0` at the exact passing candidate commit.
 - [ ] Verify Engine CI and independent reproduction both run and pass on the 0.1.0 tag.
-- [ ] Publish a separate GitHub Release for 0.1.0 with the exact tagged-run ZIP, wheel and sdist.
+- [ ] Publish the replacement GitHub Release for 0.1.0 with the exact tagged-run ZIP, wheel and sdist.
 - [ ] Make and verify the manual Zenodo deposit; record the actual public DOI only after it resolves.
 
 ## Rights, provenance and dependency review
@@ -46,10 +46,10 @@
 
 ## Legacy tag
 
-The old `v0.1.0` ref resolves to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`. It is not the software release tag. The published software tag is `Software-v0.1.0`. Leave the legacy ref untouched until downstream dependencies have been checked and a deliberate owner decision is made.
+The old `v0.1.0` ref resolves to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`. It is not the software release tag. The intended software publication tag is `Software-v0.1.0`. Leave the legacy CORE ref untouched until downstream dependencies have been checked and a deliberate owner decision is made.
 
 ## Explicitly deferred — not software-release blockers
 
 Broad biological/clinical validation, P0 platform/security acceptance, additional truth sets, P5 model training, manuscript formulation, journal eligibility and preprint policy are separate future work. Do not represent them as complete or as part of this software-only release.
 
-**Current state:** 0.1.0 is published. 0.1.0 is a documentation-refreshed archive candidate, not yet released. Zenodo deposit and DOI remain outstanding.
+**Current state:** refreshed 0.1.0 archive is a candidate. Replacement GitHub release/tag, tagged CI and Zenodo deposit/DOI remain outstanding.
