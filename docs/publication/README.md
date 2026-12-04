@@ -16,7 +16,7 @@
 
 ## Latest engineering verification
 
-<badge color="success">Engineering checks passed</badge>
+**Engineering checks passed.**
 
 The current verified branch checkpoint is `ed091785edc4fd2c39e92ba581fceac8f9fb5d17`.
 
