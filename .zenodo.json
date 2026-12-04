@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Molecularis: A Modular Foundation for Reproducible Scientific Computing",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Molecularis is a Python-first scientific-computing workbench organized around typed service contracts, governed execution and provenance-bearing artifacts. This is a software-only release. The available evidence is limited to engineering tests, bounded analytic/reference checks, synthetic demonstrations and two narrow public PDB sequence comparisons. It does not establish general biological, clinical or security validation; run metadata explicitly records scientific_validation=false. Optional scientific dependencies are installed separately and are not bundled in the core package. Third-party components retain their own licenses and notices.",
   "creators": [
     {

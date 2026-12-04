@@ -3,8 +3,10 @@ name: Molecularis Independent Reproducibility
 on:
   push:
     branches: ["Publication/Software/001"]
+    tags: ["Software-v*"]
   pull_request:
     branches: ["Publication/Software/001"]
+  workflow_dispatch:
 
 permissions:
   contents: read

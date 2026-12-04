@@ -127,39 +127,33 @@ The required input fields are capability-specific; inspect the capability contra
 
 ## Engineering verification
 
-The publication-branch release candidate is the exact commit pinned by the linked CI runs on `Publication/Software/001`:
+The published **0.1.0** software release is available from the [GitHub release page](https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0). Its immutable tag `Software-v0.1.0` points to commit `7451ef55952a44852fda24bd7cc43568948c7b7f`; the release includes the curated ZIP with SHA-256 `bc62f7f738aed72e35f542ea99beb7669aa035e72aa7a31c93db93c1c9d0c01e`.
 
-- [Engine CI run #47276975942](https://github.com/AssayFlux/Molecularis/actions/runs/47276975942): **14/14 jobs passed**, including package build, seven optional profiles, Python 3.10–3.12 compatibility and Node 22 worker tests.
-- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47276975981](https://github.com/AssayFlux/Molecularis/actions/runs/47276975981): passed on the same commit.
-- The code-level evaluation at checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c`: 1,032 repository tests passed, zero skipped; 162 focused A–N/reference checks passed; measured coverage 83.34%.
-- All seven optional-profile installation/test jobs and strict vulnerability-audit steps passed on the documentation-frozen commit.
+Engineering evidence for that exact commit:
+- [Engine CI #47279275127](https://github.com/AssayFlux/Molecularis/actions/runs/47279275127): **14/14 jobs successful**.
+- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47279275075](https://github.com/AssayFlux/Molecularis/actions/runs/47279275075): successful.
+- Earlier code checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c`: 1,032 repository tests passed with zero skips; 162 focused A–N/reference checks passed; measured coverage 83.34%. These metrics belong to that code checkpoint, not the later documentation-only commit.
+- All seven optional-profile install/test jobs and strict vulnerability-audit steps passed in the final Engine CI.
 - Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12; Node 22 remote worker contract tests passed.
-- The latest CI run built the wheel, sdist and curated software-only archive. Its archive is retained as a temporary Actions artifact, not yet an immutable release attachment.
-- The declared-dependency SPDX artifact contains 27 package records; license fields are `NOASSERTION`, not legal clearance.
 
-The latest documentation-frozen commit reran CI and independent reproduction after the branch-policy edits. Earlier code-level test counts and coverage are explicitly tied to their tested code checkpoint; do not present them as newly measured at the documentation-only commit.
+A documentation-correction patch release, **0.1.1**, is being prepared on `Publication/Software/001`. It updates post-release status documentation and adds tag-triggered CI; it does not claim new scientific validation. Do not use its archive until the new candidate's CI and checksum checks pass.
 
-These results are engineering evidence, not broad scientific validation. The independent runner and synthetic/reference tests establish only their stated software behaviours, fixtures and tolerances. CI metadata records `scientific_validation: false`. GitHub Actions artifacts are temporary evidence, not a persistent DOI archive.
-
+These results are engineering evidence, not broad scientific validation. CI metadata records `scientific_validation: false`. The SBOM license fields `NOASSERTION` are not legal clearance.
 ## Performance and limitations
 
 A documented synthetic DNA global-alignment comparison found Molecularis slower than Biopython PairwiseAligner on the tested workload. The benchmark is deliberately retained as a limitation, not a speed claim. See the [benchmark protocol](docs/publication/COMPARATIVE_BENCHMARK_PROTOCOL.md) and [measured chart](docs/publication/sequence-alignment-baseline-2026-12-03.svg).
 
 Successful execution, a passing test, a generated candidate or a service registration does not establish that a biological interpretation is correct, a molecule is stable, a prediction is experimentally reproducible or a workflow is suitable for medical use. P0 platform/security acceptance and broad scientific validation remain separate future work.
 
-## Software release preparation
+## Software release status
 
-This branch is being prepared for a **software-only** release. No manuscript, preprint or journal submission is part of this release. The repository default remains `CORE`; this publication branch is intentionally separate and will not be merged as part of this release preparation. See:
+- **Published:** Molecularis 0.1.0 — [GitHub Release](https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0), tag `Software-v0.1.0`, commit `7451ef55952a44852fda24bd7cc43568948c7b7f`.
+- **Published asset:** `molecularis-software-release-0.1.0.zip`; SHA-256 `bc62f7f738aed72e35f542ea99beb7669aa035e72aa7a31c93db93c1c9d0c01e`.
+- **In preparation:** 0.1.1 documentation-correction patch. It must receive its own successful CI run, immutable `Software-v0.1.1` tag and separate GitHub Release. Do not overwrite or move the 0.1.0 tag.
+- **Not yet completed:** Zenodo deposit and DOI. No DOI is claimed.
+- **Legacy tag:** `v0.1.0` still points to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`; it is not the software publication tag.
 
-- [Software release preparation index](docs/publication/README.md)
-- [Deep audit — 2026-12-04](docs/publication/DEEP_AUDIT_2026-12-04.md)
-- [Release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md)
-- [Dependency and third-party license review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md)
-- [Zenodo software archive guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md)
-- [Fixture provenance](validation/fixtures/README.md)
-
-No immutable `v0.1.0` tag, GitHub Release, Zenodo deposit or DOI is claimed until those steps are completed and independently verified.
-
+The repository default remains `CORE`; `Publication/Software/001` remains separate and is not merged into CORE. See the [publication preparation index](docs/publication/README.md), [release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md), [Zenodo deposit guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md), and [dependency review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md). No manuscript, preprint or journal submission is part of this software-only release.
 ## Citation
 
 Please cite the software using [CITATION.cff](CITATION.cff). Cite the upstream methods, libraries and reference datasets used by your particular workflow as well.
