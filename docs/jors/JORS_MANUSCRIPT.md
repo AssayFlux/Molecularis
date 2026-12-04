@@ -33,7 +33,7 @@ molecularis doctor
 molecularis services
 ```
 
-The version-specific source archive is available from the immutable `Software-v0.1.0` GitHub release. The Zenodo deposit must be published and confirmed to contain the matching version 0.1.0 archive before this manuscript is submitted.
+The version-specific source archive is available from the immutable `Software-v0.1.0` GitHub release and is identified by the author-confirmed Zenodo DOI https://doi.org/10.5281/zenodo.24818428. The public deposited file's exact identity and checksum should be matched to the GitHub release asset as a final archive-integrity check before submission.
 
 Development installation and tests are documented in the repository README. Optional extras are provided for Agentics/schema validation, machine-learning integration, docking, molecular dynamics, sequence analysis, genomics and chemistry. These extras are installed separately; they are not mandatory components of the core package. External executables, reference datasets and model weights may require separate installation and licensing.
 
@@ -94,7 +94,7 @@ Important limitations remain. The service implementations have not all undergone
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
 **List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
-The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo record is identified by DOI 10.5281/zenodo.24818428. The author confirms the DOI is verified; the deposited file checksum should be recorded alongside the release identity as a final archive-integrity check.
+The GitHub release and PyPI distribution identify version 0.1.0. The author confirms that the Zenodo record is identified by DOI 10.5281/zenodo.24818428. The deposited file checksum should be recorded alongside the release identity as a final archive-integrity check.
 
 ## (3) Reuse Potential
 
