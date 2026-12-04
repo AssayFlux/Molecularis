@@ -25,9 +25,11 @@ jobs:
     steps:
       - name: Validate release tag
         shell: bash
+        env:
+          RELEASE_REF: ${{ inputs.release_ref }}
         run: |
           set -euo pipefail
-          case "${{ inputs.release_ref }}" in
+          case "$RELEASE_REF" in
             Software-v0.1.0) ;;
             *) echo "Only the reviewed Software-v0.1.0 tag is allowed by this release workflow." >&2; exit 1 ;;
           esac
