@@ -1,98 +1,53 @@
-# Software-only release readiness checklist
+# Molecularis software-only release checklist
 
-**Scope decision (2026-12-04):** The immediate publication is the Molecularis software itself (source/package + documentation + versioned archive). No software paper, preprint or journal manuscript is being submitted in this release. Scientific validation, P0 acceptance, domain-specific studies and manuscripts are explicitly deferred to separate future work and future papers. This checklist does not certify scientific validity.
+**Scope (author decision, 2026-12-04):** publish the software only. No manuscript, preprint or journal submission is part of this release. Scientific validation, P0 acceptance, broad biological truth sets, P5 training research and domain-specific papers are deferred to later, separately scoped work. Preserve `scientific_validation: false`; do not imply biological, clinical, security or performance superiority.
 
-## A. Freeze the evidence
+## Release identity
 
-- [x] Review all seven stages in [SEVEN_STAGE_TEST_STRATEGY.md](SEVEN_STAGE_TEST_STRATEGY.md); record implemented/partial scope and exact evidence links in [Stage 3–7 completion evidence](STAGE_3_7_COMPLETION_EVIDENCE_2026-12-03.md).
-- [x] Biological claims are restricted to the two PDB protein sequence/length/molecular-mass records; all other A–N domains remain explicitly unvalidated.
-- [x] Bounded 14-domain synthetic scaling measurements, raw JSON, SVG, environment and dispersion statistics are archived in the CI evidence artifacts; no speed-superiority claim is made.
+- [x] Author: Md Safarujjaman; ORCID: 0009-0003-0132-332X; affiliation: Independent Researcher.
+- [x] Project-authored source permission under intended Apache-2.0 terms confirmed by author.
+- [x] Package metadata declares Python >=3.10 and no mandatory runtime dependencies; scientific integrations are optional extras.
+- [x] Citation title and Zenodo title aligned to the same software title; version metadata currently 0.1.0.
+- [ ] Confirm release version and freeze one exact commit; create immutable tag only after every gate below passes.
+- [ ] Update GitHub repository description to neutral software wording (repository metadata action is not available through the connected GitHub tool in this session).
 
-- [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
-- [ ] Create a separate release branch and immutable version tag after tests pass.
-- [ ] Record commit SHA, immutable tag, package version and date in release metadata and the software citation record.
-- [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
-- [x] Latest publication candidate commit `26a0768a303bb5a1e0d95712b8eee294294124b7` passed CI [#943](https://github.com/AssayFlux/Molecularis/actions/runs/47133629792) and independent Ubuntu 24.04 / Python 3.12 reproduction [#34](https://github.com/AssayFlux/Molecularis/actions/runs/47133629751); both identify the same exact commit.
-- [x] Later branch head `8b2cd15007029493dceedbbc999f7da80cc3fb6a` was compared with the code-evidence candidate: five commits ahead, four files changed, all documentation/metadata (`.zenodo.json`, `CITATION.cff`, manuscript and checklist). CI [#948](https://github.com/AssayFlux/Molecularis/actions/runs/47136712577) passed all 6 jobs; independent Ubuntu 24.04 / Python 3.12 reproduction [#39](https://github.com/AssayFlux/Molecularis/actions/runs/47136712593) passed.
-- [x] Earlier branch-head artifacts for commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a` were verified (19/19 and 14/14 entries); superseded by the newest run below.
-- [x] Download and verify latest evidence artifacts: publication ZIP digest `6028e77e8a430c433e1d136f11541899d158610fb0207054f681aa0e3ea49c83` and internal manifest 19/19; independent ZIP digest `3ddba3ccf260b528d700aa3ac2600a613a33256d0a51e7166e87b8d00ba72a1e` and internal manifest 14/14. Both run-metadata records identify commit `26a0768a303bb5a1e0d95712b8eee294294124b7`.
-- [ ] Verify all links, schemas, optional dependencies and installation commands from a clean user environment; current workflow success is not a substitute for this user-facing check.
+## Engineering verification
 
-## B. Demonstrate research utility
+- [x] Previous verified code/evidence checkpoint: `df56ef54bb8ee1abb99c8489b4326fac82d76df8`; CI #960 and independent reproduction #51 passed. These runs are historical and are not proof for later commits.
+- [x] Latest documentation checkpoint before this remediation: `f3a4c17f8b7692765baca66f99e30b5b85ea161f`; Engine CI #968 (6/6 jobs) and independent reproduction #59 both passed.
+- [x] CI matrix expanded to test the declared `agentics`, `docking` and `md` extras individually in addition to `model`, `sequence`, `genomics` and `chemistry`. This change requires its own successful CI run.
+- [ ] Confirm all seven extra-profile jobs pass on the final release candidate.
+- [ ] Build sdist and wheel from the exact candidate; inspect file lists and install the built wheel in a clean environment.
+- [ ] Run core-only clean install and CLI smoke test from a fresh Python 3.10+ environment.
+- [ ] Run installation tests for each advertised optional extra and record exact resolved versions/platforms.
 
-- [x] Three clean-checkout demonstrations run: Sequence, first-order Kinetics and two cross-domain artifact handoffs.
-- [ ] Use only synthetic or explicitly public, permission-cleared data.
-- [x] Inputs, commands, outputs, schemas, artifact lineage and SHA-256 checksums are included in CI evidence artifacts.
-- [x] Seventeen analytic checks and seven independent reference runners pass for the bounded paper claim set.
-- [x] Repeated 14-domain synthetic scaling suite and matched sequence comparator run with environment, dispersion and raw JSON/SVG.
-- [x] Manuscript and evidence reports explicitly separate engineering, algorithmic reference checks and the narrow biological truth-set scope.
+## Rights, provenance and package contents
 
-## C. Improve repository metadata
+- [x] Add `THIRD_PARTY_NOTICES.md` to identify optional third-party components and make clear they retain their own licenses.
+- [ ] Inspect exact installed wheel/sdist contents and transitive dependency notices for each optional extra, especially PyTorch, Biopython, pysam/HTSlib, RDKit, Vina and OpenMM.
+- [ ] Generate release-specific SBOMs for source archive, core install and each extra. Do not treat the 1,310-entry CI runner SBOM or its NOASSERTION fields as license clearance.
+- [ ] Inventory all bundled fixtures, datasets, structures, examples, model files, copied snippets, logos and external adapters. Record source, version, license, attribution and redistribution permission; exclude anything unclear.
+- [ ] Confirm the release archive contains no secrets, private data, local paths, caches, build residue or unintended files.
+- [ ] Confirm the Apache-2.0 license applies only to project-authored material; preserve upstream licenses and notices. Obtain qualified legal review if compatibility remains uncertain.
 
-- [x] Author confirmed on 2026-12-04 that they own or have permission to publish Molecularis source contributions and included materials under the intended Apache-2.0 terms; this confirmation does not cover third-party materials.
-- [ ] Complete third-party license and data/model rights review using the [preliminary dependency inventory](DEPENDENCY_LICENSE_REVIEW.md); the report identifies direct optional extras and the exact remaining checks, but is not legal clearance. The checked-in source SPDX SBOM has 29 entries: 28 `NOASSERTION` and one Biopython-specific `LicenseRef`. The latest environment SBOM has 1,310 packages, all with `NOASSERTION` for declared and concluded licenses; metadata hints are not validated SPDX conclusions and are not legal clearance. It includes operating-system packages as well as Python distributions, so it is not a pure application dependency bill of materials. Biopython reports `LicenseRef-Biopython-License-Agreement`; review its exact terms and all included/transitive dependencies before release.
-- [ ] Review all bundled data, model weights, examples and external adapters; confirm provenance, redistribution rights and attribution for each.
-- [ ] Ensure README installation and quick-start steps work from a clean environment.
-- [x] Contribution instructions and a changelog are present.
-- [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
-- [x] Add Zenodo deposit metadata (`.zenodo.json`) and a step-by-step DOI deposit procedure ([ZENODO_DOI_DEPOSIT_GUIDE.md](ZENODO_DOI_DEPOSIT_GUIDE.md)). [ ] Enable the Zenodo GitHub integration, publish the approved release and verify the minted DOI.
-- [ ] Add a software paper citation only when a separate paper is eventually published.
+## User-facing documentation
 
-## D. Future manuscript (deferred; not a gate for this software-only release)
+- [x] Document software-only scope and explicit non-claims in publication metadata.
+- [ ] Verify README quick-start and installation commands from a clean environment.
+- [ ] Document which extras are optional, supported Python/platform combinations and known limitations.
+- [ ] Check all release links, version strings, citation instructions and examples against the exact candidate.
 
-- [x] Confirm author affiliation: Independent Researcher (author-approved on 2026-12-03).
+## Immutable release and archive
 
-- [ ] Future paper task: final citation-to-code audit, primary-source review, PDB fixture provenance and NB2/Michaelis–Menten formulation verification. Deferred; not a software archive gate.
-- [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
-- [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
-- [ ] Check all figures, tables, references and claims against the tagged release.
-- [x] Include P0/P5 limitations and responsible-use boundaries in the working draft; re-check the exact release candidate before submission.
-- [ ] Future paper task: check target journal scope, review process, author eligibility, fees and preprint policy.
+- [ ] Freeze the final source commit and record its SHA-256 evidence manifest.
+- [ ] Create immutable version tag and GitHub Release; attach only reviewed release assets.
+- [ ] Run post-tag CI against the tag and retain exact workflow URLs and artifacts.
+- [ ] Enable the GitHub–Zenodo integration and inspect the software-only draft deposit.
+- [ ] Verify the actual Zenodo archive, metadata, version, license and checksum before publication.
+- [ ] Publish and verify the real version DOI; update citation metadata only after DOI resolution is confirmed.
 
-## E. Preprint and journal route (deferred; not a gate for this software-only release)
+## Explicitly deferred — not software-release blockers
 
-- [ ] Future paper task: confirm the selected preprint server accepts the eventual manuscript and license.
-- [ ] Future paper task: check preprint/journal prior-publication compatibility.
-- [ ] Future paper task: cite the exact archived software release in the manuscript.
-- [ ] Future paper task: submit to a peer-reviewed journal only when eligibility criteria are met.
-- [ ] Do not describe a preprint DOI as peer-reviewed publication or journal acceptance.
+P0 acceptance, broad biological/clinical validation, additional truth sets, scientific domain acceptance, P5 model training, manuscript formulation/citation review, journal eligibility and preprint policy are future research/paper tasks. They must not be represented as complete, but they do not block a carefully scoped software release.
 
-## Software-only release blockers
-
-- Third-party dependency/source license review and redistribution rights for any included data, models, examples and assets remain hard blockers. If an item is not cleared, exclude it from the release and document it as an optional external integration.
-- Verify installation, quick-start, optional extras and supported platform instructions from a clean user environment.
-- Inspect the exact release archive for secrets, private/local data, generated caches and unintended files.
-- Create an immutable version tag/GitHub Release, run post-tag CI, archive the exact release persistently (e.g. Zenodo) and verify the DOI/archive checksum.
-
-**Explicitly deferred, not blockers for the software-only release:** P0 acceptance, broad biological truth sets, domain-specific scientific validation, P5 training research, NB2/Michaelis–Menten manuscript formulation review, final paper citation-to-code audit, journal eligibility and preprint policy. Do not make scientific, clinical or performance-superiority claims in the software description. Keep `scientific_validation: false` and the documented limitations visible.
-
-
-## Verification after documentation refresh
-
-The manuscript and checklist were updated after CI #948 / independent reproduction #39 to record those results and their verified artifacts. A Zenodo deposit procedure was added afterward. These subsequent documentation commits have not yet been confirmed by a new CI run; do not label the current branch head as freshly tested until that run is available.
-
-
-## Latest retest and authorization record (2026-12-04)
-
-- [x] Author ownership/permission confirmation received for project-authored Molecularis source and included materials under the intended Apache-2.0 terms. This is not a substitute for reviewing third-party dependencies, datasets, model weights, examples or bundled assets.
-- [x] Documentation-updated branch commit `7fb2594431c7a13cbd867e36211cf6e9af3e0760` passed publication CI [#955](https://github.com/AssayFlux/Molecularis/actions/runs/47148649237), all 6/6 jobs, and independent Ubuntu 24.04 / Python 3.12 reproduction [#46](https://github.com/AssayFlux/Molecularis/actions/runs/47148649076).
-- [x] Downloaded and verified the current run archives against GitHub's advertised SHA-256: publication evidence ZIP `9af36f65d2bae878b58e1276b81d58d27f48084ef92395eeab562881c7fab364` (19/19 internal manifest entries); independent reproduction ZIP `924068b024d974325abc213f1cd4122dc471b5f967edf18d87aa03fb2464bd2f` (14/14 internal manifest entries). Both metadata records identify commit `7fb2594431c7a13cbd867e36211cf6e9af3e0760` and state `scientific_validation: false`.
-- [x] Downloaded the environment SPDX archive; GitHub SHA-256 `627fed9730325cbd7ead34e02c286f005c4e30027842e6fae1398d5b8bfd5604`. It contains 1,310 package records, each with `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`; package metadata hints are explicitly unverified. This is evidence for further review, not a license compatibility decision.
-- [x] Re-ran publication CI and independent reproduction after the documentation update; latest evidence is recorded below. The release is still blocked by rights, scientific-review, manuscript and archive gates.
-
-
-## Latest consolidated verification (2026-12-04)
-
-- [x] Final documentation checkpoint `df56ef54bb8ee1abb99c8489b4326fac82d76df8` passed publication Engine CI [#960](https://github.com/AssayFlux/Molecularis/actions/runs/47254144957) with all 6/6 jobs successful, and independent Ubuntu 24.04 / Python 3.12 reproduction [#51](https://github.com/AssayFlux/Molecularis/actions/runs/47254145071) with its clean-runner job successful.
-- [x] CI #960 all-extras evaluator: 1,032 repository tests passed with strict no-skip policy; 14 A–N service suites plus 17 analytic/reference checks passed (162 focused checks total); coverage 83.3414% (12,027/14,431 statements/lines as reported by coverage.py).
-- [x] Independent #51: 1,032 repository tests passed; 15/15 focused suites, seven reference checks and three clean-checkout demonstrations passed. Evidence metadata identifies the same exact commit and explicitly records `scientific_validation: false`.
-- [x] Downloaded latest artifacts and verified GitHub SHA-256 plus every internal manifest entry: all-extras evidence ZIP `7c5fb7ff84646d1949add9c404ce30c1fa1d1104a3a11fdc6150ed29e33f56b5` (19/19); independent reproduction ZIP `e2abf52f96afaca5ed6b08c157ba9bcde9a2bdb95269051d71031db959b47635` (14/14). Both evidence packages identify commit `df56ef54bb8ee1abb99c8489b4326fac82d76df8`.
-- [x] Latest environment SPDX archive SHA-256: `aee406b662c498190015dc813963b183a1a1f7c08872b5c7dc1f151e80b9d7ac`. It contains 1,310 package records; every record has `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. It is a CI runner environment inventory, not a release-specific SBOM or license clearance.
-- [ ] Re-run CI and independent reproduction on the final documentation commit created by this consolidated update before freezing any release candidate.
-
-The passing engineering checks do not close third-party license/data/model rights review, clean-install verification, archive inspection, immutable release tagging or Zenodo archiving. Scientific validation and manuscript/journal work are deferred by the author's software-only publication scope. No release or DOI is claimed.
-
-
-## Author's publication scope decision (2026-12-04)
-
-The author has clarified that this first publication is **software only**. The current deliverable is a versioned Molecularis software release with clear license, installation instructions, citation metadata, release archive and reproducibility evidence. No research paper, preprint or journal submission is part of this step. Scientific validation, P0 closure and domain-specific research will be completed incrementally and reported in separate future papers. These deferred research tasks must not be represented as completed, but they do not block a carefully scoped software release. Third-party rights clearance, clean-install verification, archive inspection, post-tag CI and persistent archive/DOI verification remain mandatory.
+**Current decision:** NOT RELEASE-READY. The remaining software gates are exact dependency/asset rights review, clean installation and package inspection, final CI for the expanded extras matrix, immutable release and persistent archive/DOI verification. No tag, GitHub Release or DOI is claimed.
