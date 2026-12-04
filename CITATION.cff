@@ -9,7 +9,4 @@ authors:
     orcid: "https://orcid.org/0009-0003-0132-332X"
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/AssayFlux/Molecularis"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24818428"
 license: "Apache-2.0"
