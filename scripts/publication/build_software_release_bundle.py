@@ -39,7 +39,7 @@ def main() -> int:
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "docs/publication/DEPENDENCY_LICENSE_REVIEW.md",
         "docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md",
-        "docs/publication/GITHUB_RELEASE_NOTES_0.1.1.md",
+        f"docs/publication/GITHUB_RELEASE_NOTES_{version}.md",
         "validation/fixtures/README.md",
     ]
     payload: dict[str, bytes] = {}
