@@ -1,7 +1,7 @@
 name: Molecularis Engine CI
 on:
   push:
-    branches: [CORE, "Publication/Software/001"]
+    branches: [CORE, "Publication/Software/001", "Publication/Journal/JORS/001"]
     tags: ["Software-v*"]
   pull_request:
     branches: [CORE, "Publication/Software/001"]
