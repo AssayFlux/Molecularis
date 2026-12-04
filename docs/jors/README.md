@@ -12,6 +12,6 @@ Article type: Software Metapaper
 Software version: 0.1.0  
 Software DOI: https://doi.org/10.5281/zenodo.24818428
 
-The manuscript is a draft for author review. It is not a submitted or accepted journal article. Before submission, confirm the exact template export, author affiliation and email, five independent reviewer suggestions, latest JORS-branch CI/reproduction results, permissions, and APC/waiver choice.
+The manuscript is a draft for author review. It is not a submitted or accepted journal article. Latest verified JORS-branch software evidence: Engine CI run 1123 (14/14 jobs successful) and independent Ubuntu 24.04 / Python 3.12 reproduction run 181 passed on preparation commit `e488fb0ce9ea7188a51c209bc63bebd1ddff9974`; subsequent commits update submission documentation only. Before submission, obtain and use the exact current JORS Word/LaTeX template, visually inspect the final export, complete the third-party rights review, and obtain author confirmation of originality, reviewer independence, final manuscript/cover-letter approval, author permission and APC/waiver choice.
 
 Official author instructions: https://openresearchsoftware.metajnl.com/about/submissions
