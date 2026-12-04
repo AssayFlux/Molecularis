@@ -35,7 +35,7 @@ These are engineering results only. CI records `scientific_validation: false`.
 **NOT RELEASE-READY.** The following are still open:
 
 1. Complete exact-version and transitive dependency notice review. CI environment SPDX records have `NOASSERTION` license conclusions and are not legal clearance.
-2. Resolve provenance for the checked-in prepared 1IEP PDBQT test fixtures. Their underlying PDB entry is CC0, but the conversion/protonation toolchain and settings were not recoverable.
+2. Complete the remaining exact-version dependency-license and full-repository asset review. The 1IEP PDBQT fixtures' byte-for-byte upstream AutoDock Vina v1.2.7 provenance and Apache-2.0 license are now recorded.
 3. Update the GitHub repository description to remove unsupported medical/clinical wording. The connected GitHub actions do not expose repository-description editing.
 4. Rebuild and inspect the curated archive after the documentation/builder fix.
 5. Freeze an exact release commit, create the immutable tag and GitHub Release, and run post-tag CI.

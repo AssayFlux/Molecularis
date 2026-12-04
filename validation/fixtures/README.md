@@ -8,15 +8,25 @@
 
 The source records are from the Protein Data Bank (PDB). RCSB PDB states that archive data files are made available under the CC0 1.0 Universal Public Domain Dedication. Original structure authors and PDB identifiers should still be cited where applicable.
 
-## AutoDock Vina 1IEP fixture
+## AutoDock Vina 1IEP fixtures
 
-`vina/1iep_receptor.pdbqt` and `vina/1iep_ligand.pdbqt` are prepared PDBQT-format test inputs representing the 1IEP C-Abl kinase domain / STI-571 complex. The underlying PDB entry is available at https://www.rcsb.org/structure/1IEP. The PDB archive data is CC0 1.0 under the RCSB/wwPDB usage policy.
+`vina/1iep_receptor.pdbqt` and `vina/1iep_ligand.pdbqt` are byte-for-byte copies of the AutoDock Vina v1.2.7 example fixtures from the exact upstream commit below:
 
-These are prepared/derived test representations, not untouched PDB archive files. The exact conversion/protonation toolchain and parameter settings were not recoverable from the current repository metadata during this audit. Therefore, the fixture files are retained as test inputs with their upstream structural provenance recorded, but their preparation reproducibility is not claimed. A future regenerated fixture should record tool names, exact versions, commands, source-file checksum and output checksum.
+- Upstream repository: https://github.com/forlilab/AutoDock-Vina
+- Tag: `v1.2.7`
+- Commit: `8eb40404f4f45608acb3b01427587ac049f27c1f`
+- Receptor source: `example/basic_docking/solution/1iep_receptor.pdbqt`
+- Ligand source: `example/basic_docking/solution/1iep_ligand.pdbqt`
+- Upstream Git blob SHA-1 (receptor): `aa63f0da2ab4ca2772dc011241e451ded256d2d2`
+- Upstream Git blob SHA-1 (ligand): `e3f73c0e6ed9a5c5ddda3e7df271b2351cfda0f3`
+
+The Molecularis fixture files have the same Git blob IDs and byte sizes as those exact upstream files, confirming byte-for-byte identity. The upstream AutoDock Vina repository's `LICENSE` at that commit is Apache License 2.0. See [the pinned upstream license](https://github.com/forlilab/AutoDock-Vina/blob/8eb40404f4f45608acb3b01427587ac049f27c1f/LICENSE) and the attribution entry in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
+
+The underlying 1IEP structural entry is the C-Abl kinase domain / STI-571 complex: https://www.rcsb.org/structure/1IEP. RCSB PDB archive data is CC0 1.0 under its usage policy. The fixture files are upstream-prepared PDBQT examples, not raw PDB archive files. Molecularis does not claim to have independently reproduced their preparation.
 
 ## Synthetic examples
 
-Sequence and structure examples under `sequence/` and `services/*/data/` are project test/example material unless their individual file says otherwise. They are not approved biological reference datasets merely because they use scientific file formats.
+Sequence and structure examples under `sequence/` and `services/*/data/` are project test/example material unless their individual file says otherwise. In particular, the sequence service examples and synthetic structure fixture explicitly identify themselves as synthetic and make no biological-reference claim.
 
 ## Data license and citation
 

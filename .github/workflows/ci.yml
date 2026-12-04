@@ -28,6 +28,14 @@ jobs:
         run: python -m pip freeze --exclude-editable > requirements-audit.txt
       - name: Audit resolved Python dependencies for known vulnerabilities
         run: pip-audit --strict -r requirements-audit.txt
+      - name: Generate declared source-dependency SPDX inventory
+        run: python scripts/generate_source_sbom.py --output source-dependencies.spdx.json
+      - name: Upload declared source-dependency SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-declared-source-sbom
+          path: source-dependencies.spdx.json
+          if-no-files-found: error
       - name: Generate installed-environment SPDX inventory
         run: python scripts/generate_environment_sbom.py --output environment.spdx.json
       - name: Upload installed-environment SBOM
@@ -309,6 +317,18 @@ jobs:
         run: |
           python -c "import molecularis; print('Core import: PASS')"
           molecularis --help
+
+  remote-node-tests:
+    name: Remote Node worker contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run remote worker tests
+        run: npm test --prefix remote-node
 
   scientific-optional-profiles:
     runs-on: ubuntu-latest

@@ -121,6 +121,7 @@ The required input fields are capability-specific; inspect the capability contra
 - [Testing and CI strategy](docs/TEST_AND_CI_STRATEGY.md)
 - [Operations and recovery](docs/OPERATIONS_AND_RECOVERY.md)
 - [Security policy](SECURITY.md)
+- [SBOM generation and limits](sbom/README.md)
 - [Changelog](CHANGELOG.md)
 - [Contribution guide](CONTRIBUTING.md)
 

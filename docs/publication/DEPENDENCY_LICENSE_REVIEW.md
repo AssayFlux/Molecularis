@@ -10,7 +10,7 @@
 - Seven optional profiles are declared: `agentics`, `model`, `docking`, `md`, `sequence`, `genomics` and `chemistry`.
 - The current CI package-build job successfully built a 116-entry wheel and a 233-entry sdist. Both include `LICENSE` and `THIRD_PARTY_NOTICES.md`.
 - The wheel contains the Molecularis and Kinetics Python packages plus distribution metadata; it does not vendor the optional dependencies.
-- The sdist inspected from CI did not contain the raw PDB/PDBQT/FASTA validation fixtures or the repository `Assets/` directory.
+- The inspected sdist did not contain raw PDB/PDBQT/FASTA validation fixtures or the repository `Assets/` directory.
 - Optional packages are resolved and installed separately by pip. Their presence in CI does not mean their code is redistributed in the Molecularis wheel or sdist.
 
 The core distribution boundary is therefore clearer than the repository-wide license inventory: third-party optional packages are not intentionally bundled in the core wheel/sdist. This does not remove the need to document optional dependency license boundaries or audit material retained in the public Git repository.
@@ -37,7 +37,8 @@ These are preliminary pointers, not normalized legal determinations. No optional
 
 - Engine CI [#47266668512](https://github.com/AssayFlux/Molecularis/actions/runs/47266668512) passed all seven optional-profile install/test jobs. Each profile's `pip-audit --strict` step passed with no known vulnerability finding reported by that tool at run time.
 - Per-profile freeze and SPDX environment inventories were generated. They include Python distributions and runner/native packages; their SPDX `licenseDeclared` / `licenseConcluded` values remain `NOASSERTION`.
-- The checked-in source SBOM is a technical inventory and does not establish complete file-level license conclusions.
+- The previously checked-in `sbom/source-dependencies.spdx.json` was found to contain a stale Android/Gradle/Kotlin toolchain inventory unrelated to the current Python software package. It has been removed from the publication branch. CI now generates a fresh declared-dependency SPDX inventory from the current `pyproject.toml` and validation requirements.
+- The generated source inventory records declared dependency constraints, not resolved transitive packages, exact artifact hashes, native binaries or legal license conclusions.
 - `pip-audit` is a vulnerability audit, not a license audit.
 - A source/environment SBOM is not a substitute for examining exact package archives, native libraries, copyright notices and redistribution conditions.
 
@@ -46,22 +47,21 @@ These are preliminary pointers, not normalized legal determinations. No optional
 ### PDB-derived fixtures
 
 - `validation/fixtures/protein/pdb-seqres-reference.fasta` contains 1CRN and 1UBQ SEQRES references. The provenance note records RCSB PDB's CC0 1.0 data policy and recommends attribution to the original structures.
-- `validation/fixtures/vina/1iep_receptor.pdbqt` and `1iep_ligand.pdbqt` are prepared/derived 1IEP inputs. The source PDB entry is CC0, but the conversion/protonation tools, exact settings and source/output checksum chain were not recoverable. Their preparation reproducibility is not established. They are excluded from the curated ZIP and the inspected sdist, but remain in the public Git repository.
-- Synthetic examples under `services/*/data/` and `validation/fixtures/sequence/` are identified as project example/test material in the current provenance notes. They are not biological truth sets.
+- `validation/fixtures/vina/1iep_receptor.pdbqt` and `1iep_ligand.pdbqt` are byte-for-byte copies of AutoDock Vina v1.2.7 files under `example/basic_docking/solution/` at commit `8eb40404f4f45608acb3b01427587ac049f27c1f`. The upstream Git blob IDs were independently matched against the Molecularis files. The upstream repository's LICENSE at that commit is Apache-2.0. The underlying 1IEP PDB entry is CC0 1.0. These fixtures are excluded from the curated ZIP and inspected sdist, but remain in the public Git repository for the Vina engine smoke test.
+- Synthetic examples under `services/*/data/` and `validation/fixtures/sequence/` are project test/example material. The sequence and structure fixtures explicitly identify themselves as synthetic and do not claim biological-reference status.
 
 ### Artwork and other repository material
 
-The repository currently retains one file under `Assets/`: `Molecularis Guilloche Logo.svg`. The other prior asset files were removed from the publication branch. The project owner has confirmed rights for project-authored Molecularis contributions; any external font, image, copied code or trademark embedded in the logo or elsewhere still needs its own source/permission check.
+The repository currently retains one file under `Assets/`: `Molecularis Guilloche Logo.svg`. The other prior asset files were removed from the publication branch. The project owner confirmed rights for project-authored Molecularis contributions. The SVG is a vector path illustration with no embedded raster images, fonts or external linked assets; any external mark or trademark embedded in the design still requires its own source/permission check.
 
-The public source tree also contains service manifests, catalogs, schemas, tests, adapter wrappers and benchmark scripts. Their project authorship is covered by the owner's permission confirmation where they are original work. If any file includes copied upstream code, third-party data, model weights, non-project artwork or externally sourced snippets, record the source, exact version, license and attribution or exclude it.
+The public source tree also contains service manifests, catalogs, schemas, tests, adapter wrappers and benchmark scripts. Their project authorship is covered by the owner's permission confirmation where they are original work. Candidate dataset catalogs are metadata-only and currently contain no acquired data entries; their source terms are marked for verification before any future intake. If any file includes copied upstream code, third-party data, model weights, non-project artwork or externally sourced snippets, record the source, exact version, license and attribution or exclude it.
 
 ## Required closure actions
 
-1. Resolve the 1IEP PDBQT preparation provenance or remove the two derived fixtures from the public repository and adapt their tests.
-2. Inspect exact-version archives and notices for all direct and transitive optional dependencies; prioritize PyTorch, OpenMM, Biopython, pysam/HTSlib and RDKit native components.
-3. Review the Molecularis logo and all repository examples/catalogs/adapters for embedded third-party material.
-4. Generate release-specific file inventories/SBOMs for the exact source, wheel, sdist and supported optional profiles; do not mark `NOASSERTION` as cleared.
-5. Add or retain required third-party notices and attribution in every distribution that actually redistributes the component.
-6. Obtain qualified legal review if compatibility or attribution obligations remain uncertain.
+1. Inspect exact-version archives and notices for all direct and transitive optional dependencies; prioritize PyTorch, OpenMM, Biopython, pysam/HTSlib and RDKit native components.
+2. Review the Molecularis logo and all repository examples/catalogs/adapters for embedded third-party material.
+3. Generate release-specific file inventories/SBOMs for the exact source, wheel, sdist and supported optional profiles; do not mark `NOASSERTION` as cleared.
+4. Add or retain required third-party notices and attribution in every distribution that actually redistributes the component.
+5. Obtain qualified legal review if compatibility or attribution obligations remain uncertain.
 
 **Release gate: OPEN.** This file is an engineering/provenance inventory, not a legal opinion. Do not claim blanket Apache-2.0 coverage for third-party software or data.
