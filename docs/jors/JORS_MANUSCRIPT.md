@@ -68,7 +68,7 @@ Important limitations remain. The service implementations have not all undergone
 **Software location:**  
 - Source repository: https://github.com/AssayFlux/Molecularis  
 - Versioned software release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0  
-- Archived software record: https://doi.org/10.5281/zenodo.24818428  
+- Archived software record: https://doi.org/10.5281/zenodo.24818428 (5)  
 - License: Apache License 2.0 for project-authored software, with third-party components retaining their own terms and notices.
 
 **Version:** 0.1.0  
