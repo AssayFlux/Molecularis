@@ -14,7 +14,7 @@ def test_source_sbom_tracks_current_molecularis_dependencies() -> None:
         assert name in packages
 
     assert document["spdxVersion"] == "SPDX-2.3"
-    assert document["name"] == "molecularis-workbench declared source dependencies"
+    assert document["name"] == "Molecularis declared source dependencies"
     assert "Molecularis/sbom/" in document["documentNamespace"]
     assert all("android" not in package["name"].casefold() for package in packages.values())
     assert all("gradle" not in package["name"].casefold() for package in packages.values())
