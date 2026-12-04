@@ -6,7 +6,10 @@ This directory contains the JORS-specific Software Metapaper preparation for Mol
 - [Cover letter](JORS_COVER_LETTER.md)
 - [Readiness checklist](JORS_SUBMISSION_READINESS.md)
 - [Provisional reviewer candidates](JORS_REVIEWER_CANDIDATES.md)
-- [PyPI release procedure](PYPI_RELEASE_PROCEDURE.md)\n- [Zenodo deposit metadata](ZENODO_DEPOSIT_METADATA.json)\n- [Zenodo deposit and checksum checklist](ZENODO_DEPOSIT.md)\n- [Third-party rights review](JORS_RIGHTS_REVIEW.md)
+- [PyPI release procedure](PYPI_RELEASE_PROCEDURE.md)
+- [Zenodo deposit metadata](ZENODO_DEPOSIT_METADATA.json)
+- [Zenodo deposit and checksum checklist](ZENODO_DEPOSIT.md)
+- [Third-party rights review](JORS_RIGHTS_REVIEW.md)
 
 Target journal: Journal of Open Research Software (JORS)  
 Article type: Software Metapaper  
