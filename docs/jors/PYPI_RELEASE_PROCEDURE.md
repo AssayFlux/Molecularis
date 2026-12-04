@@ -1,30 +1,43 @@
-# PyPI release procedure — Molecularis 0.1.0
+# PyPI release procedure — Molecularis 0.1.1
 
-**Distribution:** `molecularis-workbench`  
-**Version:** `0.1.0`  
-**Source:** immutable tag `Software-v0.1.0`  
-**Workflow:** `.github/workflows/publish-pypi.yml`  
-**Status:** prepared; not uploaded to PyPI.
+**PyPI distribution:** `Molecularis` (normalized project URL: `molecularis`)  
+**Python import / CLI:** `molecularis`  
+**Version:** `0.1.1`  
+**Source branch prepared:** `Publication/Software/002`  
+**Required immutable release tag:** `Software-v0.1.1`  
+**Workflow:** `.github/workflows/workflow.yml`  
+**Status:** release metadata and workflow prepared; tag creation, CI verification, PyPI account configuration and upload remain pending.
 
-## What is already in place
+## Identity and versioning
 
-- The project metadata declares the distribution name and version in `pyproject.toml`.
-- The existing CI package-build job builds a wheel and source distribution, checks that both contain the Apache-2.0 license and third-party notices, installs the wheel in a clean virtual environment, imports `molecularis`, and invokes the CLI help.
-- The dedicated publication workflow is restricted to the immutable `Software-v0.1.0` tag. It builds both distributions, runs `twine check --strict`, verifies metadata and license files, and publishes with PyPI Trusted Publishing (OIDC), not a long-lived API token.
-- Upload requires an explicit manual workflow dispatch with `confirm_publish=publish`.
+The original Zenodo archive and Git tag `Software-v0.1.0` remain unchanged. That historical release's package metadata used the distribution name `molecularis-workbench`. To preserve its immutability and avoid attempting to reuse an already-published version, the corrected PyPI distribution name `Molecularis` is prepared as version `0.1.1`.
 
-## One-time PyPI account setup
+The new source-preparation branch `Publication/Software/002` changes the distribution metadata to:
 
-1. Sign in to the PyPI account that will own the project.
-2. Open **Publishing** under account management and add a pending trusted publisher:
+```toml
+[project]
+name = "Molecularis"
+version = "0.1.1"
+```
+
+The import package and console command remain `molecularis`. PyPI normalizes the distribution name to lowercase, so the project URL is https://pypi.org/project/molecularis/ and the install command will be `python -m pip install molecularis==0.1.1`.
+
+## Release gates
+
+1. Run the repository's package build, test and clean-environment install checks on `Publication/Software/002`.
+2. Review the resulting source and wheel metadata. Confirm the wheel imports `molecularis`, the `molecularis` CLI works, and both distributions include the project licence and third-party notices.
+3. After those checks pass, create the immutable tag `Software-v0.1.1` at the verified source-preparation commit. Do not point the tag at the JORS documentation branch.
+4. Configure a pending PyPI Trusted Publisher for:
    - Owner: `AssayFlux`
    - Repository: `Molecularis`
-   - Workflow filename: `publish-pypi.yml`
-   - Environment name: `pypi`
-3. If the project name is not yet registered, use PyPI's pending-publisher flow for a new project. If the name is already owned by another account, stop; do not attempt to claim or rename it without resolving the name conflict.
-4. In GitHub Actions, select **Publish Molecularis to PyPI**, choose the JORS preparation branch so this workflow definition is loaded, keep `release_ref=Software-v0.1.0`, and type `publish` only when ready to upload.
-5. After the workflow succeeds, verify the project page and uploaded file hashes directly on PyPI. Then update the JORS manuscript Availability section and readiness checklist with the real project URL and verified upload date.
+   - Workflow filename: `workflow.yml`
+   - GitHub environment: `pypi`
+5. Create the GitHub environment `pypi` if it does not exist. Optional required reviewers can provide a final manual gate.
+6. In GitHub Actions, select **Publish Molecularis to PyPI**, run it from `Publication/Journal/JORS/001`, keep `release_ref=Software-v0.1.1`, and enter `publish` only when ready to upload.
+7. Verify the published project page, version, wheel and source distribution on PyPI. Only then update the manuscript to state that PyPI installation is available.
 
-## Safety
+## Workflow safeguards
 
-The workflow is tag-pinned and OIDC-based. It does not publish from the moving JORS branch, does not accept arbitrary tags, and does not require a PyPI token in GitHub secrets. A successful build job alone is not a publication. Do not claim PyPI availability until the publish job succeeds and the project page lists version 0.1.0.
+The workflow is manually dispatched, accepts only the exact tag `Software-v0.1.1`, verifies the package name and version from `pyproject.toml`, builds a wheel and source distribution, runs `twine check --strict`, checks the built metadata and licence files, and publishes through PyPI Trusted Publishing (OIDC). It does not require a long-lived PyPI API token in GitHub secrets.
+
+A successful build job is not a publication. Do not claim PyPI availability until the publish job succeeds and https://pypi.org/project/molecularis/ lists version 0.1.1.
