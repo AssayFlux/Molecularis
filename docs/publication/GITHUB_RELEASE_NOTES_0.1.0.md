@@ -11,14 +11,14 @@ This is a software-only release. It provides a Python package with a dependency-
 Python 3.10 or newer:
 
 ```bash
-python -m pip install molecularis-workbench==0.1.0
+python -m pip install ./molecularis_workbench-0.1.0-py3-none-any.whl
 molecularis doctor
 ```
 
 Install optional integrations only as needed:
 
 ```bash
-python -m pip install "molecularis-workbench[sequence]==0.1.0"
+python -m pip install "./molecularis_workbench-0.1.0-py3-none-any.whl[sequence]"
 ```
 
 Available extras: `agentics`, `model`, `docking`, `md`, `sequence`, `genomics`, and `chemistry`. Optional packages retain their own licenses and notices; they are not relicensed by Molecularis.
