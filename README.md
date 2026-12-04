@@ -1,7 +1,7 @@
 <!-- MOLECULARIS · BY ASSAYFLUX -->
 
 <p align="center">
-  <img src="Assets/Molecularis%20Guilloche%20Logo.svg" alt="Molecularis — AssayFlux" width="360">
+  <img src="Assets/Molecularis%20Guilloche%20Logo.svg" alt="Molecularis — AssayFlux" width="500">
 </p>
 
 <p align="center">
