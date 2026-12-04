@@ -1,4 +1,4 @@
-<!-- Molecularis | AssayFlux -->
+<!-- MOLECULARIS · BY ASSAYFLUX -->
 
 <p align="center">
   <img src="Assets/Molecularis%20Guilloche%20Logo.svg" alt="Molecularis — AssayFlux" width="360">
@@ -8,12 +8,33 @@
   <strong>MOLECULAR SCIENCE · COMPUTATIONAL SYSTEMS · REPRODUCIBLE RESEARCH</strong>
 </p>
 
+<!-- ═══════════════ PUBLICATION & REPOSITORY STATUS ═══════════════ -->
 <p align="center">
-  <a href="https://github.com/AssayFlux/Molecularis/actions"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=CORE&style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/blob/CORE/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/commits/CORE"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square" alt="Last commit"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/issues"><img src="https://img.shields.io/github/issues/AssayFlux/Molecularis?style=flat-square" alt="Issues"></a>
+  <a href="https://doi.org/10.5281/zenodo.24818428"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24818428-7B5AA6?style=flat-square&labelColor=302A35" alt="Zenodo DOI"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0"><img src="https://img.shields.io/badge/SOFTWARE- v0.1.0-527D75?style=flat-square&labelColor=302A35" alt="Software release 0.1.0"></a>
+  <a href="https://orcid.org/0009-0003-0132-332X"><img src="https://img.shields.io/badge/ORCID-0009--0003--0132--332X-A6CE39?style=flat-square&logo=orcid&logoColor=white&labelColor=302A35" alt="Author ORCID"></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/AssayFlux/Molecularis/actions/workflows/ci.yml?query=branch%3ACORE"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=CORE&style=flat-square&label=CI&labelColor=263B38&color=739B83" alt="CORE CI"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/blob/CORE/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square&label=LICENSE&labelColor=302A35&color=9B6A7A" alt="License"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/stargazers"><img src="https://img.shields.io/github/stars/AssayFlux/Molecularis?style=flat-square&label=STARS&labelColor=45372D&color=C69B58" alt="Stars"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/forks"><img src="https://img.shields.io/github/forks/AssayFlux/Molecularis?style=flat-square&label=FORKS&labelColor=263C50&color=7399B5" alt="Forks"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/issues"><img src="https://img.shields.io/github/issues/AssayFlux/Molecularis?style=flat-square&label=ISSUES&labelColor=49344B&color=A98AB8" alt="Issues"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/pulls"><img src="https://img.shields.io/github/issues-pr/AssayFlux/Molecularis?style=flat-square&label=PULL%20REQUESTS&labelColor=354A48&color=78AFA5" alt="Pull requests"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/commits/CORE"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square&label=LAST%20COMMIT&labelColor=493B32&color=B88C72" alt="Last commit on CORE"></a>
+</p>
+
+<!-- ═══════════════ SCIENTIFIC PLATFORM IDENTITY ═══════════════ -->
+<p align="center">
+  <img src="https://img.shields.io/badge/SCIENTIFIC%20COMPUTING-Molecularis-456D78?style=flat-square" alt="Scientific computing">
+  <img src="https://img.shields.io/badge/ARCHITECTURE-14%20Domain%20Services-78649A?style=flat-square" alt="Fourteen domain services">
+  <img src="https://img.shields.io/badge/EXECUTION-Rulebook%20Governed-527C72?style=flat-square" alt="Rulebook governed execution">
+  <img src="https://img.shields.io/badge/PROVENANCE-Traceable%20Artifacts-9B7955?style=flat-square" alt="Traceable artifacts">
+  <img src="https://img.shields.io/badge/LICENSE-Apache--2.0-658B79?style=flat-square" alt="Apache 2.0 license">
+</p>
+
+<!-- Software DOI: https://doi.org/10.5281/zenodo.24818428 -->
 
 ---
 
