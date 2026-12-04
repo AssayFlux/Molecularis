@@ -113,8 +113,12 @@ The author declares no competing interests.
 
 ## References
 
-1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. 2014. Best practices for scientific computing. *PLoS Biology*, 12(1), e1001745. DOI: https://doi.org/10.1371/journal.pbio.1001745
-2. Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. 2016. The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*, 3, 160018. DOI: https://doi.org/10.1038/sdata.2016.18
-3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. 2009. Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25(11), 1422–1423. DOI: https://doi.org/10.1093/bioinformatics/btp163
-4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. 2020. SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
-5. Safarujjaman, M. 2026. *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
+[1] Wilson, G., Aruliah, D.A., Brown, C.T., Chue Hong, N.P., Davis, M. and Guy, R.T. (2014) 'Best practices for scientific computing', *PLoS Biology*, 12(1), e1001745. DOI: https://doi.org/10.1371/journal.pbio.1001745
+
+[2] Wilkinson, M.D., Dumontier, M., Aalbersberg, I.J.J., Appleton, G., Axton, M. and Baak, A. (2016) 'The FAIR Guiding Principles for scientific data management and stewardship', *Scientific Data*, 3, 160018. DOI: https://doi.org/10.1038/sdata.2016.18
+
+[3] Cock, P.J.A., Antao, T., Chang, J.T., Chapman, B.A., Cox, C.J. and Dalke, A. (2009) 'Biopython: freely available Python tools for computational molecular biology and bioinformatics', *Bioinformatics*, 25(11), pp. 1422–1423. DOI: https://doi.org/10.1093/bioinformatics/btp163
+
+[4] Virtanen, P., Gommers, R., Oliphant, T.E., Haberland, M., Reddy, T. and Cournapeau, D. (2020) 'SciPy 1.0: fundamental algorithms for scientific computing in Python', *Nature Methods*, 17, pp. 261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
+
+[5] Safarujjaman, M. (2026) *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
