@@ -24,7 +24,8 @@
 - [ ] Review the manuscript against the official JORS DOCX or LaTeX template and export the required submission file (DOCX, or PDF plus source files).
 - [ ] Confirm the journal submission metadata and software archive agree on author affiliation. The currently published software metadata records **Independent Researcher**; the manuscript draft uses **AssayFlux, India** to reflect the author's stated preference. The Zenodo record metadata must be edited by its owner if the affiliation is to be changed; do not imply it has already changed.
 - [ ] Confirm the corresponding-author email address.
-- [ ] Supply five suitable potential peer reviewers and their institutional email addresses. They must be independent, have relevant expertise, and have no conflicts of interest. Do not invent names or email addresses.
+- [x] Research five provisional reviewer candidates and record publicly listed institutional contact details and expertise in `JORS_REVIEWER_CANDIDATES.md`.
+- [ ] Author verifies no conflicts of interest, confirms journal eligibility, and selects the final five. Public contact details do not establish independence or availability.
 - [ ] Confirm any third-party permissions/attributions required for figures, datasets, code or other material. The dependency review is a technical inventory, not legal clearance.
 - [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
 - [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
