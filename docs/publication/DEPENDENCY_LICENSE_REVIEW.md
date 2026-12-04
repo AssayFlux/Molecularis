@@ -10,7 +10,7 @@ The project declares no mandatory core runtime dependencies (`dependencies = []`
 
 ## Direct optional dependencies
 
-| Package | Declared extra | Version in CI #955 freeze | Preliminary upstream license evidence | Follow-up |
+| Package | Declared extra | Version in CI #960 freeze | Preliminary upstream license evidence | Follow-up |
 |---|---|---:|---|---|
 | PyTorch (`torch`) | model | 2.15.0 | PyPI reports a multi-license expression including Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, ISC, MIT and Zlib. | Inspect exact wheel/source distribution license files and bundled third-party notices for the selected platform. |
 | jsonschema (+ format extras) | agentics, dev | 4.26.0 | CI metadata indicates MIT; verify the tagged upstream source and the extra-format dependencies. | Record all transitive packages introduced by `[format]`. |
@@ -26,7 +26,7 @@ The project declares no mandatory core runtime dependencies (`dependencies = []`
 
 - The current project metadata declares `dependencies = []`; all listed scientific dependencies are optional extras, with development/test tools in `dev`.
 - The CI #955 all-extras freeze records PyTorch 2.15.0, jsonschema 4.26.0, Biopython 1.88, Biotite 1.6.0, Parasail 1.3.4, pysam 0.24.1 and RDKit 2026.9.3. Vina 1.2.7 and OpenMM 8.6.1 are declared but were not present in that captured freeze.
-- The downloaded environment SPDX document contains 1,310 package records. All records have `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. Some package `sourceInfo` fields contain unverified distribution metadata; they are not SPDX conclusions and must not be treated as legal clearance.
+- The latest downloaded environment SPDX document from CI #960 contains 1,310 package records. All records have `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. Some package `sourceInfo` fields contain unverified distribution metadata; they are not SPDX conclusions and must not be treated as legal clearance.
 - The separate checked-in source SBOM has 29 entries, 28 `NOASSERTION` and one Biopython-specific `LicenseRef`.
 - The publication CI environment includes system packages and build/test tools that are not necessarily distributed with Molecularis. A release-specific SBOM must be generated from the actual release archive and each supported installation profile, not inferred from the whole runner image.
 - The author confirmed ownership or permission for Molecularis-authored source contributions and included materials under the intended Apache-2.0 terms on 2026-12-04. This does not grant rights to third-party software, datasets, models, examples, logos, trademarks or other external materials.
@@ -42,3 +42,8 @@ The project declares no mandatory core runtime dependencies (`dependencies = []`
 7. Obtain qualified legal review if there is uncertainty about compatibility or obligations before declaring the Apache-2.0 release cleared.
 
 **Release gate:** remains OPEN. Do not create or publish the immutable release until these actions are completed and the release-specific inventory is reviewed.
+
+
+## Latest environment inventory (CI #960)
+
+The CI #960 environment SPDX archive has SHA-256 `aee406b662c498190015dc813963b183a1a1f7c08872b5c7dc1f151e80b9d7ac`. It contains 1,310 package records, all with `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. This confirms the inventory is still not a legal license determination. The runner image includes OS/runtime and Python distributions; release-specific SBOMs and exact package/source/license inspection remain required.
