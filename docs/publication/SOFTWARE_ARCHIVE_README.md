@@ -44,7 +44,7 @@ The manifest does not hash itself. Verify the outer download checksum separately
 
 ## Engineering evidence and limitations
 
-The software checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` passed Engine CI (14/14 jobs) and an independent Ubuntu 24.04 / Python 3.12 reproduction. The all-extras test report recorded 1,032 repository tests passed with zero skips, 162 focused A–N/reference checks, 83.34% coverage and passing Node 22 worker contract tests. The evidence archives' 25-file and 14-file checksum manifests both verify completely. These are engineering results, not broad scientific validation. CI metadata explicitly records `scientific_validation: false`.
+The documentation-frozen release candidate is `0a244a6ffbe458f2fe9a8481037fb58162fb11c3` on `Publication/Software/001`. It passed Engine CI #47276975942 (14/14 jobs) and independent Ubuntu 24.04 / Python 3.12 reproduction #47276975981. The detailed code-level test counts and coverage below belong to code checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c`, not a newly measured run at the documentation-only candidate. The all-extras test report recorded 1,032 repository tests passed with zero skips, 162 focused A–N/reference checks, 83.34% coverage and passing Node 22 worker contract tests. The evidence archives' 25-file and 14-file checksum manifests both verify completely. These are engineering results, not broad scientific validation. CI metadata explicitly records `scientific_validation: false`.
 
 The software does not claim general biological or clinical validity, diagnostic capability, medical readiness, security certification or performance superiority. One documented synthetic sequence-alignment benchmark found Molecularis slower than Biopython on the tested workload.
 
@@ -55,4 +55,4 @@ The software does not claim general biological or clinical validity, diagnostic 
 - License: see `LICENSE` in this archive.
 - Citation: see `CITATION.cff` in this archive.
 
-No immutable tag, GitHub Release, Zenodo record or DOI is included or claimed by this pre-release archive.
+The repository default remains `CORE`; this publication branch is intentionally separate and is not merged. No immutable tag, GitHub Release, Zenodo record or DOI is included or claimed by this pre-release archive. The owner should tag the approved publication-branch commit only after final review.
