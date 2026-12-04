@@ -9,9 +9,9 @@ Please consider the enclosed Software Metapaper describing Molecularis, an open-
 
 The software is publicly available under the Apache License 2.0 at https://github.com/AssayFlux/Molecularis. The version described in the manuscript is 0.1.0, archived on Zenodo at https://doi.org/10.5281/zenodo.24818428. The manuscript describes the architecture, implementation, quality-control evidence, availability and potential reuse of the software. It distinguishes engineering verification and synthetic demonstrations from scientific validation and explicitly documents the project's current limitations.
 
-The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. [Author confirmation required before submission: This manuscript is original, has not been published previously, and is not under consideration by another journal.]
+The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. I confirm that this manuscript is original, has not been published previously, and is not under consideration by another journal. The Molecularis software release (version 0.1.0) is publicly archived on Zenodo; this is a software release and not prior publication of this manuscript.
 
-I respectfully request a full waiver of the article processing charge. I do not have publication funding available to pay the APC. I would be grateful if the journal could consider the manuscript for a full waiver. I understand that a waiver is subject to the journal's policy and editorial approval.
+I respectfully request that the journal consider a full waiver of the article processing charge, if eligible under its policy. I understand that a waiver is subject to the journal's policy and written editorial approval. If a waiver is not granted, I accept the applicable APC payment obligation should the manuscript be accepted, subject to confirmation of the journal's final fee and payment terms.
 
 Five potential reviewers, with institutional contact details, will be entered in the submission system only after their expertise, eligibility, independence and absence of conflicts of interest have been checked.
 
