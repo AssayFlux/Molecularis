@@ -25,7 +25,7 @@
 - [ ] Confirm the corresponding-author email address.
 - [ ] Supply five suitable potential peer reviewers and their institutional email addresses. They must be independent, have relevant expertise, and have no conflicts of interest. Do not invent names or email addresses.
 - [ ] Confirm any third-party permissions/attributions required for figures, datasets, code or other material. The dependency review is a technical inventory, not legal clearance.
-- [ ] Confirm whether to request an APC waiver or accept the journal's fee terms. Current JORS guidelines list £824 for Software Metapapers, with waiver requests to be made in the cover letter at submission.
+- [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
 - [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
 
 ## Journal requirements checked
