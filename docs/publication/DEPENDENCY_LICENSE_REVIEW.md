@@ -47,3 +47,18 @@ The project declares no mandatory core runtime dependencies (`dependencies = []`
 ## Latest environment inventory (CI #960)
 
 The CI #960 environment SPDX archive has SHA-256 `aee406b662c498190015dc813963b183a1a1f7c08872b5c7dc1f151e80b9d7ac`. It contains 1,310 package records, all with `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. This confirms the inventory is still not a legal license determination. The runner image includes OS/runtime and Python distributions; release-specific SBOMs and exact package/source/license inspection remain required.
+
+
+## Upstream source references reviewed (2026-12-04)
+
+- AutoDock Vina upstream license page: https://vina.scripps.edu/license/ — Apache-2.0 terms are published upstream. The exact 1.2.7 distribution and its dependency closure still need inspection.
+- OpenMM upstream license inventory: https://github.com/openmm/openmm/blob/master/docs-source/licenses/Licenses.txt — API/reference/CPU portions use MIT; CUDA/OpenCL platform portions use LGPL. The selected wheel/platform and exact included components must be checked.
+- Biopython upstream license: https://github.com/biopython/biopython/blob/master/LICENSE.rst — default Biopython License Agreement, with some files dual-licensed under BSD-3-Clause. File-level module review remains necessary.
+- PyTorch distribution metadata exposes a multi-license expression; inspect the exact platform wheel's license files and bundled third-party notices rather than assuming a single project-wide license.
+- RDKit, pysam, Biotite and Parasail require exact-version archive and native-library notice inspection before any redistribution claim.
+
+## Distribution boundary clarified
+
+The intended Molecularis core source/wheel contains project-authored Python package code and metadata; optional scientific dependencies are declared as install extras and are resolved/installed separately by the package installer. The project does not intentionally vendor those dependencies into the core wheel. This statement must be verified against the actual built sdist and wheel file lists before release. If the archive includes copied fixtures, third-party code, native binaries, model files or datasets, those items need a separate rights decision and appropriate notices.
+
+**Status remains OPEN:** this technical inventory and `THIRD_PARTY_NOTICES.md` do not constitute legal clearance. A release-specific archive/SBOM and exact optional-extra resolution review are still required.
