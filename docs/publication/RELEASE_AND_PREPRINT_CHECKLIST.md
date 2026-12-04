@@ -1,6 +1,6 @@
-# Software release and preprint readiness checklist
+# Software-only release readiness checklist
 
-This checklist is for the first Molecularis software paper. It does not certify journal acceptance or scientific validity.
+**Scope decision (2026-12-04):** The immediate publication is the Molecularis software itself (source/package + documentation + versioned archive). No software paper, preprint or journal manuscript is being submitted in this release. Scientific validation, P0 acceptance, domain-specific studies and manuscripts are explicitly deferred to separate future work and future papers. This checklist does not certify scientific validity.
 
 ## A. Freeze the evidence
 
@@ -10,7 +10,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 - [x] Record the historical publication-preparation evidence commit `1cfa21f2153614a1599b32ecf3acc2fb3dd3890a`; it is not the current `Publication/Software/001` branch head. Keep CORE independently maintained.
 - [ ] Create a separate release branch and immutable version tag after tests pass.
-- [ ] Record commit SHA, tag, package version and date in the manuscript.
+- [ ] Record commit SHA, immutable tag, package version and date in release metadata and the software citation record.
 - [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
 - [x] Latest publication candidate commit `26a0768a303bb5a1e0d95712b8eee294294124b7` passed CI [#943](https://github.com/AssayFlux/Molecularis/actions/runs/47133629792) and independent Ubuntu 24.04 / Python 3.12 reproduction [#34](https://github.com/AssayFlux/Molecularis/actions/runs/47133629751); both identify the same exact commit.
 - [x] Later branch head `8b2cd15007029493dceedbbc999f7da80cc3fb6a` was compared with the code-evidence candidate: five commits ahead, four files changed, all documentation/metadata (`.zenodo.json`, `CITATION.cff`, manuscript and checklist). CI [#948](https://github.com/AssayFlux/Molecularis/actions/runs/47136712577) passed all 6 jobs; independent Ubuntu 24.04 / Python 3.12 reproduction [#39](https://github.com/AssayFlux/Molecularis/actions/runs/47136712593) passed.
@@ -36,35 +36,35 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Contribution instructions and a changelog are present.
 - [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
 - [x] Add Zenodo deposit metadata (`.zenodo.json`) and a step-by-step DOI deposit procedure ([ZENODO_DOI_DEPOSIT_GUIDE.md](ZENODO_DOI_DEPOSIT_GUIDE.md)). [ ] Enable the Zenodo GitHub integration, publish the approved release and verify the minted DOI.
-- [ ] Add a software paper citation once the manuscript is public.
+- [ ] Add a software paper citation only when a separate paper is eventually published.
 
-## D. Manuscript
+## D. Future manuscript (deferred; not a gate for this software-only release)
 
 - [x] Confirm author affiliation: Independent Researcher (author-approved on 2026-12-03).
 
-- [ ] Final citation-to-code audit. References [7–18] now add primary algorithm, software and PDB-record sources. CI #948's captured all-extras freeze records Biopython 1.88, SciPy 1.17.1, NumPy 2.4.6, Biotite 1.6.0 and RDKit 2026.9.3 (Python 3.11.18); the independent runner used Python 3.12.16. The line-by-line implementation mapping, independent-runner package versions, PDB fixture provenance and NB2/Michaelis–Menten formulation checks remain to be verified.
+- [ ] Future paper task: final citation-to-code audit, primary-source review, PDB fixture provenance and NB2/Michaelis–Menten formulation verification. Deferred; not a software archive gate.
 - [x] Contribution-to-evidence matrix exists and maps claims to evidence and limitations; re-check against the final tagged release before submission.
 - [x] Replace the identified future-tense placeholders in the architecture sections with the implemented and evaluated scope. Final tagged-release tables, figures and journal-specific formatting remain pending.
 - [ ] Check all figures, tables, references and claims against the tagged release.
 - [x] Include P0/P5 limitations and responsible-use boundaries in the working draft; re-check the exact release candidate before submission.
-- [ ] Check target journal's current scope, review process, author eligibility, fees and preprint policy.
+- [ ] Future paper task: check target journal scope, review process, author eligibility, fees and preprint policy.
 
-## E. Preprint and journal route
+## E. Preprint and journal route (deferred; not a gate for this software-only release)
 
-- [ ] Confirm the selected preprint server accepts software-methods manuscripts and the relevant license.
-- [ ] Check whether a preprint is compatible with the target journal's prior-publication policy.
-- [ ] Upload the exact manuscript and cite the archived software release.
-- [ ] Submit to a peer-reviewed journal only when its eligibility criteria are met.
+- [ ] Future paper task: confirm the selected preprint server accepts the eventual manuscript and license.
+- [ ] Future paper task: check preprint/journal prior-publication compatibility.
+- [ ] Future paper task: cite the exact archived software release in the manuscript.
+- [ ] Future paper task: submit to a peer-reviewed journal only when eligibility criteria are met.
 - [ ] Do not describe a preprint DOI as peer-reviewed publication or journal acceptance.
 
-## Current known blockers
+## Software-only release blockers
 
-- JOSS eligibility requires a sustained public development history and evidence of research use; check the current official criteria immediately before submission.
-- Current visible public commit history is too recent to assume that any minimum history requirement is met.
-- P0 remains NOT ACCEPTED / OPEN.
-- Broader independent biological truth sets and expert review remain pending for domains outside the two-record protein scope.
-- P5 remains outside Paper 01 claims: no dataset bytes have been acquired/ingested and no real training run is claimed. The P5 engineering tests pass as part of CI.
-- Immutable version tag/release, persistent DOI archive, post-tag CI, third-party license/data/model rights review, final citation-to-code audit, journal-specific eligibility checks remain pending. The code-evidence candidate's independent second-environment rerun and artifact internal checksums pass; the later documentation/metadata branch head also passed CI and independent reproduction with freshly downloaded and checksum-verified artifacts. Stage 7 is partial, not release-complete. No journal acceptance or publication date can be guaranteed.
+- Third-party dependency/source license review and redistribution rights for any included data, models, examples and assets remain hard blockers. If an item is not cleared, exclude it from the release and document it as an optional external integration.
+- Verify installation, quick-start, optional extras and supported platform instructions from a clean user environment.
+- Inspect the exact release archive for secrets, private/local data, generated caches and unintended files.
+- Create an immutable version tag/GitHub Release, run post-tag CI, archive the exact release persistently (e.g. Zenodo) and verify the DOI/archive checksum.
+
+**Explicitly deferred, not blockers for the software-only release:** P0 acceptance, broad biological truth sets, domain-specific scientific validation, P5 training research, NB2/Michaelis–Menten manuscript formulation review, final paper citation-to-code audit, journal eligibility and preprint policy. Do not make scientific, clinical or performance-superiority claims in the software description. Keep `scientific_validation: false` and the documented limitations visible.
 
 
 ## Verification after documentation refresh
@@ -90,4 +90,9 @@ The manuscript and checklist were updated after CI #948 / independent reproducti
 - [x] Latest environment SPDX archive SHA-256: `aee406b662c498190015dc813963b183a1a1f7c08872b5c7dc1f151e80b9d7ac`. It contains 1,310 package records; every record has `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. It is a CI runner environment inventory, not a release-specific SBOM or license clearance.
 - [ ] Re-run CI and independent reproduction on the final documentation commit created by this consolidated update before freezing any release candidate.
 
-The passing engineering checks do not close third-party license/data/model rights review, P0 acceptance, broad scientific validation, manuscript formulation/citation audit, journal/preprint policy checks, immutable release tagging or Zenodo archiving. No release, preprint, journal submission or DOI is claimed.
+The passing engineering checks do not close third-party license/data/model rights review, clean-install verification, archive inspection, immutable release tagging or Zenodo archiving. Scientific validation and manuscript/journal work are deferred by the author's software-only publication scope. No release or DOI is claimed.
+
+
+## Author's publication scope decision (2026-12-04)
+
+The author has clarified that this first publication is **software only**. The current deliverable is a versioned Molecularis software release with clear license, installation instructions, citation metadata, release archive and reproducibility evidence. No research paper, preprint or journal submission is part of this step. Scientific validation, P0 closure and domain-specific research will be completed incrementally and reported in separate future papers. These deferred research tasks must not be represented as completed, but they do not block a carefully scoped software release. Third-party rights clearance, clean-install verification, archive inspection, post-tag CI and persistent archive/DOI verification remain mandatory.
