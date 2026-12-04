@@ -4,7 +4,7 @@
 **Preparation branch:** `Publication/Journal/JORS/001`  
 **Software version described:** 0.1.0  
 **Software DOI:** https://doi.org/10.5281/zenodo.24818428  
-**Status:** Manuscript content and latest JORS-branch CI/reproducibility verified; official-template file export and author-only declarations/approvals remain; not submitted.
+**Status:** Checklist assessed against the exact author-provided JORS submission checklist (4 December 2026). Software evidence is strong, but package-registry distribution, exact-template export, final rights review and author-only declarations/approvals remain. Not submitted.
 
 ## Completed in this branch
 
@@ -41,6 +41,30 @@
 - [ ] Author gives final permission to submit the manuscript and confirms all author/contributor attribution and all included material are accurate.
 - [ ] Author confirms the final five reviewer suggestions are independent, eligible and conflict-free under current JORS policy.
 - [ ] Author confirms the APC/waiver choice at submission; the drafted full-waiver request is not an approval or guarantee.
+
+## Official JORS submission checklist — item-by-item assessment
+
+This section records the checklist text supplied by the author on 4 December 2026. A tick means there is evidence in the repository or release; it does not mean the journal has accepted the item.
+
+| JORS requirement | Current assessment | Evidence / remaining action |
+|---|---|---|
+| Code is a substantive intellectual contribution | **Editorial decision** | Manuscript describes typed service contracts, capability registry, Rulebook-governed execution and provenance-bearing artifacts. Substantiveness is for JORS editors to assess; do not mark as guaranteed. |
+| Easy installation and versioning; preferably package registry | **Partially met** | Version 0.1.0 is tagged and archived; the documented Git-tag install is reproducible. The package is not yet published to PyPI, conda or another package registry. Publishing requires a registry account/authorization and a verified release upload. |
+| Conforms to article template; DOCX acceptable | **Not yet verified** | Current Markdown and earlier A4 proof are not an export from the current official template. Obtain the template, convert, and inspect the DOCX/PDF before submission. |
+| Original, not previously published or under consideration elsewhere | **Author confirmation required** | Cover letter still contains an explicit placeholder. Author must confirm truthfully before submission. |
+| Tables/figures referenced; tables in text; figure files supplementary | **No figures or tables currently included** | Manuscript currently contains neither a numbered table nor a figure. No supplementary figure upload is therefore indicated. If any are added, cite each in the body and follow placement/file rules. |
+| Figure resolution and file size/format | **Not applicable at present** | No figure files are included. Any later figure must be at least 150 dpi (300 dpi preferred), no more than 20 MB, and in an accepted format; retain the original editable source. |
+| Author Guidelines style and bibliography | **Partially met** | Numbered Vancouver-style references and DOI URLs are present. Final formatting still needs comparison against the current template and author guidelines after template conversion. |
+| Competing interests declared | **Completed, subject to author reconfirmation** | Manuscript states no competing interests, as previously confirmed by the author. |
+| URLs for references where relevant | **Completed in draft** | References include DOI URLs. Check final rendered hyperlinks during template proofing. |
+| Five potential peer reviewers in Comments for the Editor | **Candidates prepared; author clearance outstanding** | Five names and institutional email addresses are recorded in docs/jors/JORS_REVIEWER_CANDIDATES.md. Author must verify eligibility and conflicts, then enter the final five in the portal's Comments for the Editor field. |
+| Cover letter in Comments to the Editor | **Draft prepared; portal placement outstanding** | docs/jors/JORS_COVER_LETTER.md is drafted. It must be pasted/uploaded in the portal's Comments to the Editor area as the system requires; the originality placeholder must first be resolved. |
+| All authors gave permission and meet authorship guidelines | **Author confirmation required** | One author is listed. The author must confirm the author/contributor attribution and permission statement at submission. |
+| Agree to APC payment terms; waiver request at submission | **Author decision required** | Full-waiver request drafted. The author must read and decide whether to accept the journal's payment terms if no waiver is granted. No acceptance of payment terms is recorded or made on the author's behalf. The waiver is not guaranteed unless granted in writing. |
+
+### Release and package-installation follow-up
+
+The current installation command installs the immutable Git tag directly from GitHub, so it is versioned and reproducible, but this does not satisfy the strongest package-registry interpretation of the JORS checklist. Do not claim PyPI/conda availability until a real registry release exists. Before attempting publication, verify the normalized distribution name, build wheel and source distribution from the tagged source, test installation in a clean environment, inspect package contents and metadata, and obtain the author's explicit authorization to publish to the selected registry.
 
 ## Journal requirements checked
 
