@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas use shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available through GitHub and PyPI under Apache-2.0. A Zenodo deposit for the version 0.1.0 release is prepared but has not yet been published; its public record and archived-file integrity must be verified before submission. Automated tests and clean-runner demonstrations provide engineering evidence for selected operations, not broad scientific, biological, clinical or security validation. Molecularis offers a reusable foundation for inspectable computational workflows.
+Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas use shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available through GitHub and PyPI under Apache-2.0. The version 0.1.0 software release is archived in Zenodo under DOI 10.5281/zenodo.24818428; the author confirms that this DOI has been verified. The deposited archive's exact file identity and checksum should be cross-checked against the cited release before submission. Automated tests and clean-runner demonstrations provide engineering evidence for selected operations, not broad scientific, biological, clinical or security validation. Molecularis offers a reusable foundation for inspectable computational workflows.
 
 **Keywords:** research software; reproducible computing; computational biology; scientific workflows; software provenance; Python; modular architecture
 
@@ -67,7 +67,7 @@ Important limitations remain. The service implementations have not all undergone
 
 **Archive**
 - Name: Zenodo
-- Persistent identifier: pending Zenodo publication; insert the public DOI after the record is published and the deposited archive checksum is verified.
+- Persistent identifier: https://doi.org/10.5281/zenodo.24818428
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Publisher: Md Safarujjaman (planned depositor; deposit not yet published)
 - Version published: 0.1.0
@@ -94,7 +94,7 @@ Important limitations remain. The service implementations have not all undergone
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
 **List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
-The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo record is not yet published. Do not describe the software as archived in Zenodo or supply a DOI until the record is public and the deposited file hash has been independently matched.
+The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo record is identified by DOI 10.5281/zenodo.24818428. The author confirms the DOI is verified; the deposited file checksum should be recorded alongside the release identity as a final archive-integrity check.
 
 ## (3) Reuse Potential
 
