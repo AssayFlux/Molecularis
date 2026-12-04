@@ -20,12 +20,14 @@
 
 - [x] Confirm the JORS preparation commit `3f9f8cc1a783747b3fac0bfed98d62d8c27717e6` passed Engine CI: run 1098 (`47314489923`), 14/14 jobs successful.
 - [x] Confirm the same preparation commit passed independent clean-runner reproduction: run 156 (`47314490091`), Ubuntu 24.04 / Python 3.12 successful.
-- [ ] Re-run/verify CI and reproduction against the final documentation commit after the latest manuscript, reviewer and demonstration-protocol edits; earlier passing evidence is tied to the exact commits stated above.
+- [ ] Await and verify Engine CI and independent reproduction for final manuscript commit `818fe7d94730a8800960a8f2c281c9a4fe5b7c66` (runs `47318066821` and `47318067096` were pending at last check).
 - [x] Align the manuscript's main sections and Availability metadata fields with the published JORS Software Metapaper template (Overview, Availability, Reuse Potential; archive and code-repository metadata).
-- [ ] Compile and visually inspect the final submission file using the journal's downloadable Word or LaTeX template; retain the editable source and final DOCX/PDF. The repository currently contains the editable Markdown manuscript, not a compiled submission file.
+- [x] Generate an editable DOCX draft and PDF proof copy from the current manuscript; both files were checked for successful creation and PDF text extraction.
+- [ ] Rebuild and visually inspect the submission file using the journal's exact downloadable Word or LaTeX template. The legacy DOCX template download was inaccessible during this preparation, so the generated files use a clean A4 journal-style layout and are not represented as exact official-template output.
 - [ ] Confirm the journal submission metadata and software archive agree on author affiliation. The currently published software metadata records **Independent Researcher**; the manuscript draft uses **AssayFlux, India** to reflect the author's stated preference. The Zenodo record metadata must be edited by its owner if the affiliation is to be changed; do not imply it has already changed.
 - [ ] Confirm the corresponding-author email address.
-- [ ] Confirm the manuscript funding statement (including whether any external funding supported development); the APC-waiver request is separate from research funding.
+- [x] Add explicit funding and competing-interest declaration sections to the manuscript.
+- [ ] Author confirms the actual funding statement (including any external support) and competing-interest declaration; the APC-waiver request is separate from research funding.
 - [x] Research five provisional reviewer candidates and record publicly listed institutional contact details and expertise in `JORS_REVIEWER_CANDIDATES.md`.
 - [ ] Author verifies no conflicts of interest, confirms journal eligibility, and selects the final five. Public contact details do not establish independence or availability.
 - [x] Inspect the Apache-2.0 project licence, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, optional dependency groups and identified fixture provenance. The technical inventory is documented; it explicitly does not claim legal clearance.
