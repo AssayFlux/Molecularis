@@ -1,5 +1,7 @@
 # Molecularis: A Modular Foundation for Reproducible Scientific Computing
 
+> **Latest verification update (2026-12-04):** The documentation branch head `df56ef54bb8ee1abb99c8489b4326fac82d76df8` passed publication CI [#960](https://github.com/AssayFlux/Molecularis/actions/runs/47254144957) (6/6 jobs) and independent Ubuntu 24.04 / Python 3.12 reproduction [#51](https://github.com/AssayFlux/Molecularis/actions/runs/47254145071). CI #960 passed 1,032 repository tests with no skips, 162 focused A–N/reference checks, and 83.3414% coverage. Independent #51 passed 1,032 tests, 15/15 focused suites, seven reference checks and three demonstrations. Both evidence archives were downloaded; their GitHub SHA-256 digests and internal manifests verified (19/19 and 14/14). These are engineering/reproducibility checks only; evidence metadata continues to state `scientific_validation: false`. This newer documentation checkpoint does not replace the pinned code-evidence candidate `26a0768a303bb5a1e0d95712b8eee294294124b7` or complete the outstanding scientific, rights, manuscript, release and DOI gates.
+
 **Author:** Md Safarujjaman  
 **ORCID:** https://orcid.org/0009-0003-0132-332X  
 **Affiliation:** Independent Researcher  
@@ -15,7 +17,7 @@ The architecture organizes fourteen scientific service areas (A–N) around shar
 
 The evaluation is engineering evidence, not general scientific validation. Biological truth-set evidence is restricted to two public PDB protein sequences and their length/molecular-mass sub-scope. In the tested global-alignment microbenchmark, Molecularis remained approximately 57–87 times slower than Biopython. The contribution is therefore the software architecture and its demonstrated computational contracts, not a claim of validated autonomous scientific discovery, clinical utility or performance superiority. The code-evidence candidate remains `26a0768a303bb5a1e0d95712b8eee294124b7`; the later documentation/metadata branch head `8b2cd15007029493dceedbbc999f7da80cc3fb6a` also passed CI and independent reproduction. An immutable release tag and DOI archive remain pending.
 
-> **Author note:** This remains a working draft, not a submission-ready manuscript. The initial software and method references are included. The latest captured all-extras environment (CI #955, Python 3.11.18) records Biopython 1.88, SciPy 1.17.1, NumPy 2.4.6, Biotite 1.6.0 and RDKit 2026.9.3; the final line-by-line algorithm-to-implementation mapping, dataset/PDB provenance and NB2/Michaelis–Menten formulation review still require completion. Add the approved release tag/DOI, target-journal formatting and submission-policy checks before submission; the author-approved affiliation is Independent Researcher.
+> **Author note:** This remains a working draft, not a submission-ready manuscript. The initial software and method references are included. The latest captured all-extras environment (CI #960, Python 3.11.18) records Biopython 1.88, SciPy 1.17.1, NumPy 2.4.6, Biotite 1.6.0 and RDKit 2026.9.3; the final line-by-line algorithm-to-implementation mapping, dataset/PDB provenance and NB2/Michaelis–Menten formulation review still require completion. Add the approved release tag/DOI, target-journal formatting and submission-policy checks before submission; the author-approved affiliation is Independent Researcher.
 
 ## 1. Introduction
 
