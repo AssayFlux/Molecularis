@@ -84,7 +84,7 @@ jobs:
           import hashlib, json, pathlib, platform, subprocess, sys
           base = pathlib.Path("artifacts/independent-repro")
           files = sorted(p for p in base.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
-          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+          hashes = {str(p.relative_to(base)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
           metadata = {
               "schema": "molecularis.independent-reproducibility.v1",
               "repository": "AssayFlux/Molecularis",
@@ -97,9 +97,27 @@ jobs:
               "checksums": hashes,
           }
           (base / "run-metadata.json").write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-          hashes["artifacts/independent-repro/run-metadata.json"] = hashlib.sha256((base / "run-metadata.json").read_bytes()).hexdigest()
+          hashes["run-metadata.json"] = hashlib.sha256((base / "run-metadata.json").read_bytes()).hexdigest()
           (base / "SHA256SUMS").write_text("\n".join(f"{digest}  {name}" for name, digest in sorted(hashes.items())) + "\n", encoding="utf-8")
           PY
+      - name: Verify independent reproduction checksums before upload
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib
+          base = pathlib.Path("artifacts/independent-repro")
+          manifest = base / "SHA256SUMS"
+          for line in manifest.read_text(encoding="utf-8").splitlines():
+              if not line.strip():
+                  continue
+              expected, relative = line.split("  ", 1)
+              path = base / relative
+              if not path.is_file():
+                  raise SystemExit(f"independent evidence file missing: {relative}")
+              if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                  raise SystemExit(f"independent evidence checksum mismatch: {relative}")
+          print("All independent reproduction files match the archive-relative manifest.")
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: molecularis-independent-reproducibility-python312

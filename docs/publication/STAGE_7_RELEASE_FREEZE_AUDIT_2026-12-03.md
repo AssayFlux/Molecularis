@@ -1,3 +1,5 @@
+> **Historical / deferred research note.** This document is retained for context and is not authoritative for the current software-only release. No manuscript, preprint or journal submission is in scope now. Use [the current software release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) and [release preparation index](README.md) for current status.
+
 # Stage 7 release-freeze audit — 2026-12-03
 
 ## Result

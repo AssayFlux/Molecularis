@@ -1,3 +1,5 @@
+> **Historical / deferred research note.** This document is retained for context and is not authoritative for the current software-only release. No manuscript, preprint or journal submission is in scope now. Use [the current software release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) and [release preparation index](README.md) for current status.
+
 # Paper 01 — scope and manuscript plan
 
 ## Working title

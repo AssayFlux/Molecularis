@@ -1,3 +1,5 @@
+> **Historical / deferred research note.** This document is retained for context and is not authoritative for the current software-only release. No manuscript, preprint or journal submission is in scope now. Use [the current software release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) and [release preparation index](README.md) for current status.
+
 # Molecularis: A Modular Foundation for Reproducible Scientific Computing
 
 > **DEFERRED — not part of the current software-only publication.** The author intends to release the software first. This manuscript is retained as a working research-paper draft for a later stage, after additional scientific validation and claim-specific review. It is not being submitted with the software release and must not be described as published or peer-reviewed.

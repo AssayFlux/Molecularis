@@ -1,3 +1,5 @@
+> **Historical / deferred research note.** This document is retained for context and is not authoritative for the current software-only release. No manuscript, preprint or journal submission is in scope now. Use [the current software release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md) and [release preparation index](README.md) for current status.
+
 # Molecularis software paper — contribution and evidence matrix
 
 **Current measured evidence snapshots:** publication branch `Publication/Software/001` commit `a192455a18e76d993bc11a5c6daba944ad5430ce` (run 47106107763) and CORE commit `b2a28d993154241782827ee5f75ef47e42fc989e` (run 47106095385). Both passed their all-extras suites with zero skips and 162 focused checks.  
