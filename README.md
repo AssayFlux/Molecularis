@@ -147,6 +147,10 @@ A documented synthetic DNA global-alignment comparison found Molecularis slower 
 
 Successful execution, a passing test, a generated candidate or a service registration does not establish that a biological interpretation is correct, a molecule is stable, a prediction is experimentally reproducible or a workflow is suitable for medical use. P0 platform/security acceptance and broad scientific validation remain separate future work.
 
+## Journal submission preparation
+
+A JORS Software Metapaper draft and submission checklist are maintained separately in [`docs/jors/`](docs/jors/README.md). This is preparation material only; no journal submission or acceptance is claimed.
+
 ## Software release status
 
 - **Version:** Molecularis 0.1.0.
