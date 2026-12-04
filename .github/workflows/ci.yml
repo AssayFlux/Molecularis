@@ -234,6 +234,21 @@ jobs:
           python -m build
           python -m zipfile -l dist/*.whl
           tar -tzf dist/*.tar.gz
+          python - <<'PY'
+          import glob, tarfile, zipfile
+          wheel = glob.glob("dist/*.whl")
+          source = glob.glob("dist/*.tar.gz")
+          assert len(wheel) == 1 and len(source) == 1, "expected one wheel and one sdist"
+          with zipfile.ZipFile(wheel[0]) as archive:
+              names = archive.namelist()
+              assert any(name.endswith(".dist-info/licenses/LICENSE") for name in names)
+              assert any(name.endswith(".dist-info/licenses/THIRD_PARTY_NOTICES.md") for name in names)
+          with tarfile.open(source[0], "r:gz") as archive:
+              names = archive.getnames()
+              assert any(name.endswith("/LICENSE") for name in names)
+              assert any(name.endswith("/THIRD_PARTY_NOTICES.md") for name in names)
+          print("LICENSE and THIRD_PARTY_NOTICES are present in wheel and sdist.")
+          PY
       - name: Install built wheel into an isolated environment
         run: |
           python -m venv /tmp/molecularis-wheel-test
