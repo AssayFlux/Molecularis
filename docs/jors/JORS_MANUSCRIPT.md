@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas use shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available through GitHub and PyPI under Apache-2.0. A Zenodo DOI is listed in project metadata, pending verification of its public record and archived-file integrity. Automated tests and clean-runner demonstrations provide engineering evidence for selected operations, not broad scientific, biological, clinical or security validation. Molecularis offers a reusable foundation for inspectable computational workflows.
+Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas use shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available through GitHub and PyPI under Apache-2.0. A Zenodo deposit for the version 0.1.0 release is prepared but has not yet been published; its public record and archived-file integrity must be verified before submission. Automated tests and clean-runner demonstrations provide engineering evidence for selected operations, not broad scientific, biological, clinical or security validation. Molecularis offers a reusable foundation for inspectable computational workflows.
 
 **Keywords:** research software; reproducible computing; computational biology; scientific workflows; software provenance; Python; modular architecture
 
@@ -33,7 +33,7 @@ molecularis doctor
 molecularis services
 ```
 
-The version-specific source archive is available from the immutable `Software-v0.1.0` GitHub release. The Zenodo DOI listed in the project metadata must be confirmed as a public record containing the matching version 0.1.0 archive before this manuscript is submitted.
+The version-specific source archive is available from the immutable `Software-v0.1.0` GitHub release. The Zenodo deposit must be published and confirmed to contain the matching version 0.1.0 archive before this manuscript is submitted.
 
 Development installation and tests are documented in the repository README. Optional extras are provided for Agentics/schema validation, machine-learning integration, docking, molecular dynamics, sequence analysis, genomics and chemistry. These extras are installed separately; they are not mandatory components of the core package. External executables, reference datasets and model weights may require separate installation and licensing.
 
@@ -45,7 +45,7 @@ The fourteen service areas cover a deliberately bounded range of tasks. Examples
 
 ### Quality Control
 
-Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. An earlier JORS preparation branch head `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35` was also checked directly: Engine CI run [47334595374](https://github.com/AssayFlux/Molecularis/actions/runs/47334595374) completed successfully with all 14 jobs passing, and independent Ubuntu 24.04 / Python 3.12 reproduction run [47334595359](https://github.com/AssayFlux/Molecularis/actions/runs/47334595359) completed successfully. These runs are tied to that exact earlier JORS branch head; subsequent changes to manuscript and submission documentation require a fresh branch-head CI/reproduction run before submission. The Zenodo DOI is recorded in the draft metadata, but its public resolution and record-to-archive match still require final independent confirmation before submission. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
+Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. An earlier JORS preparation branch head `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35` was also checked directly: Engine CI run [47334595374](https://github.com/AssayFlux/Molecularis/actions/runs/47334595374) completed successfully with all 14 jobs passing, and independent Ubuntu 24.04 / Python 3.12 reproduction run [47334595359](https://github.com/AssayFlux/Molecularis/actions/runs/47334595359) completed successfully. These runs are tied to that exact earlier JORS branch head; subsequent changes to manuscript and submission documentation require a fresh branch-head CI/reproduction run before submission. The Zenodo deposit is not yet public. Its DOI and record-to-archive match will be added only after publication and independent verification. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
 
 The demonstration protocol includes a synthetic DNA sequence workflow that exercises artifact round-tripping and registered Sequence operations; an idealised first-order reaction A → B evaluated with a fixed-step fourth-order Runge–Kutta method and compared with its closed-form solution; and two synthetic cross-service artifact handoffs. The kinetics example checks numerical error and mass balance for the stated model. The cross-service examples check typed artifact contracts and provenance continuity. They do not establish biological validity, gene function, experimental kinetic accuracy or the correctness of caller-supplied scientific interpretations.
 
@@ -67,11 +67,11 @@ Important limitations remain. The service implementations have not all undergone
 
 **Archive**
 - Name: Zenodo
-- Persistent identifier listed in project metadata (public resolution and deposited-file SHA-256 pending verification): https://doi.org/10.5281/zenodo.24818428 (5)
+- Persistent identifier: pending Zenodo publication; insert the public DOI after the record is published and the deposited archive checksum is verified.
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
-- Publisher: Md Safarujjaman (software archive depositor)
+- Publisher: Md Safarujjaman (planned depositor; deposit not yet published)
 - Version published: 0.1.0
-- Date published: 04/12/26
+- Date published: pending Zenodo publication
 
 **Code repository**
 - Name: GitHub
@@ -94,7 +94,7 @@ Important limitations remain. The service implementations have not all undergone
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
 **List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
-The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo DOI above is intended to identify the software release, not a peer-reviewed article; its public resolution, metadata and deposited-file hash must be verified before submission. Until that check is complete, the Zenodo archive should not be described as confirmed or submission-ready.
+The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo record is not yet published. Do not describe the software as archived in Zenodo or supply a DOI until the record is public and the deposited file hash has been independently matched.
 
 ## (3) Reuse Potential
 
@@ -120,7 +120,7 @@ The author declares no competing interests.
 
 1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. Best practices for scientific computing. PLoS Biol. 2014;12(1):e1001745. doi:10.1371/journal.pbio.1001745.
 
-[2] Wilkinson, M.D., Dumontier, M., Aalbersberg, I.J.J., Appleton, G., Axton, M. and Baak, A. (2016) 'The FAIR Guiding Principles for scientific data management and stewardship', *Scientific Data*, 3, 160018. DOI: https://doi.org/10.1038/sdata.2016.18
+2. Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. The FAIR Guiding Principles for scientific data management and stewardship. Sci Data. 2016;3:160018. doi:10.1038/sdata.2016.18.
 
 3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics. 2009;25(11):1422-3. doi:10.1093/bioinformatics/btp163.
 
