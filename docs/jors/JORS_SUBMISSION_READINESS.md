@@ -2,109 +2,72 @@
 
 **Target:** Journal of Open Research Software (JORS), Software Metapaper  
 **Preparation branch:** `Publication/Journal/JORS/001`  
-**Software version described:** 0.1.0  
-**Zenodo DOI:** https://doi.org/10.5281/zenodo.24818428 (author-confirmed as verified).  
-**Status:** Checklist reassessed after the PyPI publication workflow completed on 4 December 2026. PyPI version `Molecularis` 0.1.0 was built, validated and uploaded successfully through GitHub Actions run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396). Both the wheel and source distribution received HTTP 200 OK responses from PyPI; the publish job also generated a PyPI publishing attestation. The immutable `Software-v0.1.0` GitHub release is unchanged. The manuscript and readiness documents reflect PyPI availability. The author confirms that the repository's Zenodo DOI 10.5281/zenodo.24818428 is verified. The DOI has been restored in the JORS manuscript and citation metadata. The final deposited-file checksum should still be compared against the exact release asset and recorded in ZENODO_DEPOSIT.md. Remaining gates: confirm the public Zenodo record and exact archive, obtain and export using the current official JORS template, obtain author sign-off on the documented third-party rights review, author reviewer conflict/eligibility checks, final author review/approval, and explicit submission authorization. Not submitted.
+**Software version:** 0.1.0  
+**Zenodo DOI:** https://doi.org/10.5281/zenodo.24818428 (author-confirmed as verified)  
+**Submission status:** Not submitted.
 
-## Completed in this branch
+## Verified preparation
 
-- [x] Dedicated JORS branch created from the isolated journal-preparation branch.
-- [x] JORS-specific manuscript drafted using the journal's Software Metapaper structure (Overview, Availability, Reuse Potential).
-- [x] GitHub release and Apache-2.0 project licence identified. Zenodo metadata prepared separately; no unverified DOI is claimed.
-- [x] Scientific claims bounded to implementation and engineering evidence; no broad biological, clinical or security validation claimed.
-- [x] CI workflow push and pull-request filters extended to this JORS branch.
-- [x] Independent reproducibility workflow push and pull-request filters extended to this JORS branch.
-- [x] Cover-letter draft and final-submission checklist prepared.
+- [x] JORS Software Metapaper structure drafted: Overview, Availability and Reuse Potential, with acknowledgements, funding, competing interests and references.
+- [x] Author name, ORCID, corresponding email and Independent Researcher affiliation recorded.
+- [x] Manuscript claims are bounded: engineering verification is not represented as scientific, clinical, biological or security validation.
+- [x] Software version 0.1.0 is available on GitHub and PyPI. PyPI trusted-publishing run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) uploaded wheel and source distribution successfully and generated a PyPI attestation.
+- [x] GitHub release `Software-v0.1.0` remains the immutable software release. The GitHub release API reports the curated ZIP as 790,598 bytes with SHA-256 `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`.
+- [x] Author confirms Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified; DOI is present in the manuscript, cover letter, README and `CITATION.cff`.
+- [x] Vancouver numerical in-text citations and numbered references used in the manuscript.
+- [x] Five provisional reviewer candidates and public profile sources documented. They are not conflict-cleared.
+- [x] Technical/provenance rights assessment documented in `JORS_RIGHTS_REVIEW.md`; it does not claim blanket legal clearance.
+- [x] Cover letter and itemized handoff checklist prepared.
+- [x] No manuscript figures or tables are currently included; therefore no figure files are required in this draft.
 
-## Must pass before submission
+## Remaining gates before submission
 
-- [x] Confirm the JORS preparation commit `3f9f8cc1a783747b3fac0bfed98d62d8c27717e6` passed Engine CI: run 1098 (`47314489923`), 14/14 jobs successful.
-- [x] Confirm the same preparation commit passed independent clean-runner reproduction: run 156 (`47314490091`), Ubuntu 24.04 / Python 3.12 successful.
-- [x] Verify latest JORS preparation commit `dcab3dcb888ed9842980489fb74b2cbd221ca222`: Engine CI run `47318530500` completed successfully (14 jobs); independent clean-runner reproduction run `47318530521` completed successfully (Ubuntu 24.04 / Python 3.12).
-- [x] Map the manuscript to the JORS Software Metapaper structure: Overview (introduction, implementation and architecture, quality control), Availability (OS, programming language, system requirements, dependencies, contributors, archive and code repository), and Reuse Potential; include acknowledgements, funding, competing interests and references. The abstract is approximately 100 words and the comparison with specialist software is explicit.
-- [x] Complete the Availability metadata with tested operating-system scope, Python minimum version, exact optional dependency constraints from `pyproject.toml`, contributor information, archive and code-repository records, publication dates in `dd/mm/yy` format, language and the not-applicable emulation-environment field.
-- [x] Verify the previous JORS branch head `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35`: Engine CI run `47334595374` completed successfully with 14/14 jobs passing; independent Ubuntu 24.04 / Python 3.12 reproduction run `47334595359` completed successfully.
-- [x] Verify the JORS preparation content and aligned package metadata on commit `4e9d0b23fa578fef8e85001d553ece91e82634a2`: Engine CI run `47347960752` passed all 14 jobs, including package build, Python 3.10/3.11/3.12 compatibility, optional scientific profiles and Node worker contracts; independent Ubuntu 24.04 / Python 3.12 reproduction run `47347960733` passed. The only later change in this commit sequence is this readiness/README evidence update; no runtime, packaging, manuscript or test files changed after those successful checks.
-- [x] Generate author-review DOCX and PDF proofs on 4 December 2026; these are JORS-structure proofs, not verified exports from the current official template. The proof files were handed off in this conversation and are not committed to the branch.
-- [ ] Obtain the current official JORS template, convert the manuscript from it, and visually inspect the final DOCX/PDF. A prior checklist entry had recorded A4 proof copies, but no verified export from the current official template is available.
-- [x] Zenodo DOI confirmed by author: https://doi.org/10.5281/zenodo.24818428.\n- [ ] Compare the public deposited archive's SHA-256 with `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34` and record the actual Zenodo filename, size and checksum in `ZENODO_DEPOSIT.md`.
-- [ ] Obtain the current official JORS Word/LaTeX template, rebuild the submission file from it, and visually inspect the complete rendered output. The previous DOCX/PDF are clean A4 proof copies, not verified official-template exports. The official submissions page is intermittently inaccessible to the current retrieval environment, and the legacy Word-template download endpoint also failed; do not mark this item complete until the actual template file is obtained and checked.
-- [x] Author confirmed **Independent Researcher** as the intended affiliation; manuscript and cover letter now use this affiliation. Zenodo record metadata and archive identity have not been independently verified in this audit; complete the archive check below before submission.
-- [x] Corresponding-author email supplied: `assayflux@gmail.com`.
-- [x] Add explicit funding and competing-interest declaration sections to the manuscript.
-- [x] Author confirms no external funding for Molecularis development or manuscript preparation.
-- [x] Author confirms no competing interests.
-- [x] Research five provisional reviewer candidates and record expertise, current publicly listed institutional contact details and profile sources in `JORS_REVIEWER_CANDIDATES.md`; email/affiliation corrections were checked against current institutional or research-software community pages.
-- [ ] Author verifies no conflicts of interest, confirms journal eligibility, and selects the final five. Public contact details do not establish independence or availability.
-- [x] Inspect the Apache-2.0 project licence, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, optional dependency groups and identified fixture provenance. A JORS-specific assessment is recorded in `JORS_RIGHTS_REVIEW.md`; it explicitly does not claim legal clearance.
-- [x] Complete the technical/provenance review and record findings in `JORS_RIGHTS_REVIEW.md`; no blanket legal clearance is claimed.
-- [ ] Author signs off on ownership, fixture attribution and any remaining trademark/permission questions; inspect exact optional-package native notices if those dependencies are bundled or redistributed. No figures are currently included.
-- [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
-- [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
-- [x] Author confirms the manuscript is original and has not been published or submitted to another journal; the software release is published on GitHub and PyPI; the Zenodo deposit is pending. The author must reconfirm the portal declaration at submission.
-- [ ] Author gives final permission to submit the manuscript and confirms all author/contributor attribution and all included material are accurate.
-- [ ] Author confirms the final five reviewer suggestions are independent, eligible and conflict-free under current JORS policy.
-- [x] Author accepts the journal's APC payment obligation if the manuscript is accepted and a waiver is not granted. A full-waiver request may still be made, but is not an approval or guarantee; confirm the final amount and payment terms in the journal portal before final submission.
+- [ ] **Zenodo archive integrity:** download the file from the public Zenodo record, confirm filename and byte size, calculate SHA-256, and compare it with the GitHub release ZIP digest above. Record the observed values in `ZENODO_DEPOSIT.md`. The DOI is author-confirmed; the archive-byte comparison has not been completed in this audit.
+- [ ] **Official template:** obtain the current official JORS Word or LaTeX template from the journal's submission page. The historical Word-template endpoint was inaccessible in this environment. The existing author-review DOCX/PDF are not certified exports from the current official template.
+- [ ] **Final rendering:** convert the complete manuscript from the official template, inspect every page, verify headings, references, hyperlinks, author metadata, page breaks and any supplementary material. Keep the Markdown source as the editable canonical draft.
+- [ ] **Author rights sign-off:** author confirms ownership/permission for project-authored source and manuscript text, fixture attribution, logo provenance and any remaining third-party material. The current rights review is technical/provenance evidence, not legal advice or legal clearance.
+- [ ] **Reviewer clearance:** author checks each candidate for recent collaboration, shared grants, supervision, institutional/personal conflicts, editorial roles and JORS eligibility; then selects the final five. Public profile/contact details do not prove independence or willingness.
+- [ ] **Author final approval:** author approves the final manuscript, author details, cover letter, declarations, reviewer suggestions and APC/waiver choice.
+- [ ] **Submission authorization:** explicit author authorization is required before the manuscript is submitted. No submission has been made.
 
-## Official JORS submission checklist — item-by-item assessment
+## Test and reproducibility evidence
 
-This section records the checklist text supplied by the author on 4 December 2026. A tick means there is evidence in the repository or release; it does not mean the journal has accepted the item.
+The immutable release commit `7451ef55952a44852fda24bd7cc43568948c7b7f` passed its Engine CI and independent clean-runner reproduction checks. Earlier JORS branch heads also passed:
+- Commit `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35`: Engine CI run [47334595374](https://github.com/AssayFlux/Molecularis/actions/runs/47334595374), 14/14 jobs; independent reproduction [47334595359](https://github.com/AssayFlux/Molecularis/actions/runs/47334595359).
+- Commit `4e9d0b23fa578fef8e85001d553ece91e82634a2`: Engine CI [47347960752](https://github.com/AssayFlux/Molecularis/actions/runs/47347960752), 14/14 jobs; independent reproduction [47347960733](https://github.com/AssayFlux/Molecularis/actions/runs/47347960733).
 
-| JORS requirement | Current assessment | Evidence / remaining action |
-|---|---|---|
-| Code is a substantive intellectual contribution | **Editorial decision** | Manuscript describes typed service contracts, capability registry, Rulebook-governed execution and provenance-bearing artifacts. Substantiveness is for JORS editors to assess; do not mark as guaranteed. |
-| Easy installation and versioning; preferably package registry | **Completed for PyPI** | PyPI version `Molecularis` 0.1.0 was uploaded successfully by the trusted-publishing workflow. Wheel and sdist upload responses were HTTP 200 OK; PyPI attestation was generated. Install with `python -m pip install Molecularis==0.1.0`. PyPI project: https://pypi.org/project/Molecularis/0.1.0/. Conda availability is not claimed. |
-| Conforms to article template; DOCX acceptable | **Not yet verified** | Current Markdown and earlier A4 proof are not an export from the current official template. Obtain the template, convert, and inspect the DOCX/PDF before submission. |
-| Original, not previously published or under consideration elsewhere | **Author confirmed** | Author states the manuscript is original; the software release is published on GitHub and PyPI, while the Zenodo deposit remains pending. Cover letter declaration updated; author must still verify the portal statement at submission. |
-| Tables/figures referenced; tables in text; figure files supplementary | **No figures or tables currently included** | Manuscript currently contains neither a numbered table nor a figure. No supplementary figure upload is therefore indicated. If any are added, cite each in the body and follow placement/file rules. |
-| Figure resolution and file size/format | **Not applicable at present** | No figure files are included. Any later figure must be at least 150 dpi (300 dpi preferred), no more than 20 MB, and in an accepted format; retain the original editable source. |
-| Author Guidelines style and bibliography | **Partially met** | The official current JORS guidelines specify Vancouver numbered citations, not Harvard style. In-text citations and bibliography have been revised to Vancouver form; final rendered formatting still needs comparison against the official Word/LaTeX template. |
-| Competing interests declared | **Completed, subject to author reconfirmation** | Manuscript states no competing interests, as previously confirmed by the author. |
-| URLs for references where relevant | **Completed in draft** | References include DOI URLs. Check final rendered hyperlinks during template proofing. |
-| Five potential peer reviewers in Comments for the Editor | **Candidates prepared; author clearance outstanding** | Five names and institutional email addresses are recorded in docs/jors/JORS_REVIEWER_CANDIDATES.md. Author must verify eligibility and conflicts, then enter the final five in the portal's Comments for the Editor field. |
-| Cover letter in Comments to the Editor | **Draft prepared; portal placement outstanding** | docs/jors/JORS_COVER_LETTER.md is drafted. It must be pasted/uploaded in the portal's Comments to the Editor area as the system requires; the originality placeholder must first be resolved. |
-| All authors gave permission and meet authorship guidelines | **Author confirmation required** | One author is listed. The author must confirm the author/contributor attribution and permission statement at submission. |
-| Agree to APC payment terms; waiver request at submission | **Author accepted obligation** | Author explicitly accepts APC payment obligations if accepted and a waiver is not granted. A full-waiver request can still be submitted, but remains subject to written journal approval. Confirm the actual fee and payment terms in the portal before final submission. |
+The most recent checks must be read against the exact final branch head after the last documentation edits. Documentation-only commits can trigger new runs; do not report an earlier successful run as if it tested a later SHA. Engineering CI does not establish scientific validity.
 
-### Release and package-installation status
+## JORS-specific requirements assessment
 
-The JORS branch's `pyproject.toml` has been aligned with the published `PyPI-v0.1.0` package metadata (`name = "Molecularis"`, README long-description metadata, and version `0.1.0`). Comparing `Software-v0.1.0` with `Publication/Software/002` shows three packaging commits ahead and only `pyproject.toml` changed; no Python source/runtime files changed between those refs. The JORS branch now uses the same package metadata as the PyPI release branch.
+| Requirement | Assessment |
+|---|---|
+| Substantive research software contribution | Described in manuscript; editorial judgement remains with JORS |
+| Public source repository and open licence | GitHub repository and Apache-2.0 identified |
+| Public archive with persistent identifier | Zenodo DOI author-confirmed; file checksum comparison pending |
+| Installation and versioning | PyPI 0.1.0 published; independent post-publication install smoke test recommended |
+| JORS Software Metapaper structure | Drafted |
+| Vancouver references | Applied in Markdown; final template proofing pending |
+| Figures/tables | None currently included |
+| Five reviewer suggestions | Candidate pool prepared; author conflict/eligibility checks pending |
+| Cover letter | Draft prepared; final author approval and portal entry pending |
+| Funding and competing interests | Statements included; author must reconfirm at submission |
+| Author/contributor permissions | Final author confirmation pending |
+| APC/waiver | Waiver request drafted; any waiver requires journal approval; author must confirm final terms |
+| Submission | Not submitted |
 
-The PyPI registry release is complete. GitHub Actions run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) built the wheel and source distribution, passed strict package validation, and uploaded both artifacts with HTTP 200 OK responses through Trusted Publishing. The PyPI project is https://pypi.org/project/Molecularis/0.1.0/ and the version-pinned installation command is:
+## Release and package facts
 
-```bash
-python -m pip install Molecularis==0.1.0
-```
+- GitHub release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0
+- Zenodo DOI: https://doi.org/10.5281/zenodo.24818428
+- PyPI: https://pypi.org/project/Molecularis/0.1.0/
+- Install: `python -m pip install Molecularis==0.1.0`
+- Project licence: Apache-2.0 for project-authored code; third-party materials retain their own licences and notices.
 
-The workflow logs verify upload, not an independent clean-environment `pip install` performed after publication. That separate installation smoke test remains recommended before submission. Conda availability is not claimed. The immutable Zenodo and `Software-v0.1.0` release artifacts were not modified.
+## Scope controls
 
-### Article category and research-claim boundary
-
-This submission is prepared as a **JORS peer-reviewed Software Metapaper**. JORS describes Software Metapapers as peer-reviewed articles about reusable research software; it also publishes full-length research papers on creating, maintaining and evaluating research software. The current manuscript documents software architecture, availability, quality-control evidence and reuse potential. It does not report a new empirical scientific study. Recasting it as a conventional full-length research paper would require a defined research question, defensible methods, results, comparison data and analysis that are not established by the current manuscript. Do not invent or infer those results.
-
-## Journal requirements checked
-
-The JORS Software Metapaper structure has been cross-checked against the current official submission guidelines: title and author metadata; an approximately 100-word abstract and keywords; Overview with introduction, implementation/architecture and quality control; Availability with operating system, programming language, system requirements, dependencies, contributors, archive and code repository; Reuse Potential; acknowledgements; funding; competing interests; and references. The template includes an optional emulation-environment field. The current official guidelines explicitly specify Vancouver numerical referencing, with parenthetical in-text numbers and a numbered reference list. The manuscript has been aligned to that requirement; final layout still requires template proofing.
-
-The submission checklist also requires a cover letter, five potential reviewers, author permission, declarations and agreement to APC terms. A waiver request is made to the journal and is not guaranteed. The actual Word/LaTeX template export remains an open formatting gate; the current Markdown and previous proof files are not represented as exact-template output. The earlier third-party template mirror is not authoritative for the current reference style. The current official JORS guidelines specify Vancouver referencing; the manuscript now uses that system. The official DOCX and LaTeX template links are listed on the journal's submission page, but the current DOCX download endpoint was not accessible in this audit. Obtain the template from the journal site and visually inspect the exported manuscript before submission.
-
-Official instructions (checked 4 December 2026): https://openresearchsoftware.metajnl.com/about/submissions. The current page states that Software Metapapers must describe software deposited in a public data repository under an open licence and include the repository persistent identifier. It specifies Vancouver numerical referencing.
-
-Template reference material surfaced during this audit: https://gist.github.com/andreas-h/3bdeccf0c13ee0d2bab7f4898649c4ba (third-party Org-mode mirror describing the journal's LaTeX template) and historical Word-template endpoint: https://s3-eu-west-1.amazonaws.com/ubiquity-partner-network/up/journal/jors/jors_sw_paper_template_0-2.docx. These are reference links, not proof that the currently required template file has been downloaded.
-
-## Branch-difference audit
-
-A comparison of `Publication/Journal/JORS/001` against `Software-v0.1.0` shows the JORS branch is ahead and has no commits behind. The file-level diff is limited to CI workflow filters, citation metadata, README/JOSS audit material and JORS preparation documents; no Python source files or runtime implementation files were changed in this journal-preparation branch.
-
-## Scope and claim controls
-
-- A passing test or synthetic demonstration is engineering evidence, not scientific validation.
-- The fourteen service areas must not be described as fourteen independently validated scientific tools.
-- The software DOI identifies version 0.1.0, not a journal article.
-- The article is a software metapaper and does not claim new empirical research results.
-- Do not claim the paper is submitted, accepted or peer reviewed until the journal confirms those states.
-- The journal branch is intentionally isolated. Do not merge it into CORE or the Zenodo publication branch without explicit approval.
-
-## Final submission handoff
-
-After all gates pass, the author must log in to the JORS submission portal, upload the final manuscript and any figure/source files, enter five reviewer suggestions, include the cover letter, complete declarations, and submit. Any APC/waiver agreement is an author decision and must not be made by an assistant.
+- Fourteen service areas are not fourteen independently validated scientific tools.
+- A passing test, synthetic demonstration or content hash is not scientific validation.
+- The software DOI identifies the software release, not the journal article.
+- Do not state that the manuscript is submitted, accepted or peer reviewed until JORS confirms those states.
+- All work in this preparation cycle is confined to `Publication/Journal/JORS/001`. Do not merge into CORE or other publication branches without explicit approval.
