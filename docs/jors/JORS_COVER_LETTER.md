@@ -21,5 +21,5 @@ Sincerely,
 
 Md Safarujjaman  
 ORCID: https://orcid.org/0009-0003-0132-332X  
-AssayFlux, India  
+Independent Researcher  
 [Corresponding-author email]
