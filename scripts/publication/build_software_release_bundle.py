@@ -1,15 +1,17 @@
 """Build a deterministic, curated software-only archive for release/Zenodo.
 
 The archive intentionally excludes repository artwork, personal signature assets,
-raw validation fixtures and unrelated development material. It includes the
-built wheel/sdist plus the software-facing metadata and release documentation.
+raw validation fixtures and unrelated development material. Its root README is
+purpose-written for this archive so it never points at omitted repository files.
 """
 from __future__ import annotations
 
 import hashlib
+import re
 import tomllib
 import zipfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
@@ -28,12 +30,12 @@ def main() -> int:
         raise SystemExit("Expected exactly one version-matched wheel and source distribution.")
 
     selected = [
-        "README.md",
         "LICENSE",
         "THIRD_PARTY_NOTICES.md",
         "CITATION.cff",
         ".zenodo.json",
         "docs/publication/README.md",
+        "docs/publication/SOFTWARE_ARCHIVE_README.md",
         "docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md",
         "docs/publication/DEPENDENCY_LICENSE_REVIEW.md",
         "docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md",
@@ -45,6 +47,10 @@ def main() -> int:
         if not path.is_file():
             raise SystemExit(f"Required release documentation missing: {relative}")
         payload[relative] = path.read_bytes()
+
+    # Use a separate, archive-aware README at the archive root. The repository
+    # README contains a logo and links to files deliberately omitted here.
+    payload["README.md"] = (ROOT / "docs/publication/SOFTWARE_ARCHIVE_README.md").read_bytes()
     for path in wheel + sdist:
         payload[f"packages/{path.name}"] = path.read_bytes()
 
@@ -58,14 +64,35 @@ def main() -> int:
             info.external_attr = 0o100644 << 16
             archive.writestr(info, data)
     with zipfile.ZipFile(output) as archive:
-        names = archive.namelist()
+        names = set(archive.namelist())
         if any(name.startswith("Assets/") or "signature" in name.lower() for name in names):
             raise SystemExit("Curated release bundle unexpectedly contains repository artwork/personal signature.")
         if any(name.endswith((".pdbqt", ".pdb", ".cif", ".fasta")) for name in names):
             raise SystemExit("Curated release bundle unexpectedly contains raw validation datasets.")
-        if "SHA256SUMS" not in names:
-            raise SystemExit("Release bundle checksum manifest missing.")
-    print(f"Created {output} ({output.stat().st_size} bytes, {len(payload)} entries).")
+        if "SHA256SUMS" not in names or "README.md" not in names:
+            raise SystemExit("Release bundle README or checksum manifest missing.")
+        readme = archive.read("README.md").decode("utf-8")
+        if "Assets/" in readme or "Molecularis%20Guilloche" in readme:
+            raise SystemExit("Archive README refers to excluded repository artwork.")
+        for target in re.findall(r"\]\(([^)]+)\)", readme):
+            parsed = urlsplit(target)
+            if parsed.scheme or parsed.netloc or target.startswith("#"):
+                continue
+            local = parsed.path.split("#", 1)[0]
+            if local and local not in names:
+                raise SystemExit(f"Archive README has a broken relative link: {target}")
+        for name in names:
+            if name == "SHA256SUMS":
+                continue
+            # All content files must be represented and match the manifest.
+        expected = {line.split("  ", 1)[1]: line.split("  ", 1)[0]
+                    for line in archive.read("SHA256SUMS").decode("utf-8").splitlines() if line}
+        if expected != names - {"SHA256SUMS"}:
+            raise SystemExit("Checksum manifest does not cover exactly the archive payload.")
+        for name, digest in expected.items():
+            if sha256(archive.read(name)) != digest:
+                raise SystemExit(f"Checksum verification failed: {name}")
+    print(f"Created and verified {output} ({output.stat().st_size} bytes, {len(payload)} entries).")
     return 0
 
 
