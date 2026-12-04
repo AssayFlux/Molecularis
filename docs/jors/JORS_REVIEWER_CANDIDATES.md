@@ -6,19 +6,19 @@ These are research-based suggestions for the author to consider for a JORS Softw
 
 | Candidate | Institution / role | Public institutional contact | Relevant expertise |
 |---|---|---|---|
-| Sandra Gesing | San Diego Supercomputer Center; Executive Director, US Research Software Engineer Association | sandra@us-rse.org | Science gateways, computational workflows, distributed computing, bioinformatics, software sustainability and reproducibility. |
-| Daniel S. Katz | University of Illinois Urbana-Champaign; Chief Scientist, NCSA | dskatz@illinois.edu | Scientific software, software citation and credit, research software practices, computational workflow systems. |
-| Simon Hettrick | University of Southampton; Professor of Research Policy | sjh@ecs.soton.ac.uk | Research software engineering, software sustainability, open research and software evaluation. |
+| Sandra Gesing | San Diego Supercomputer Center; Senior Researcher and Executive Director, US Research Software Engineer Association | sandra.gesing@nd.edu | Science gateways, computational workflows, distributed computing, bioinformatics, software sustainability and reproducibility. |
+| Daniel S. Katz | University of Illinois Urbana-Champaign; Affiliate Research Professor and Chief Scientist, NCSA | dskatz@illinois.edu | Scientific software, software citation and credit, research software practices, computational workflow systems. |
+| Simon Hettrick | Software Sustainability Institute; Research Software Engineering leadership | s.hettrick@software.ac.uk | Research software engineering, software sustainability, open research and software evaluation. |
 | Gabrielle Allen | University of Wyoming; Professor, School of Computing | gdallen@uwyo.edu | Scientific community software, computational science frameworks, simulation software and research cyberinfrastructure. |
-| Wolfgang Bangerth | Colorado State University; Professor of Mathematics and Geosciences | bangerth@colostate.edu | Scientific computing, mathematical software, numerical methods and open-source scientific software. |
+| Wolfgang Bangerth | Colorado State University; Professor of Mathematics and Geosciences | wolfgang.bangerth@colostate.edu | Scientific computing, mathematical software, numerical methods and open-source scientific software. |
 
 ## Public profile sources
 
-- Sandra Gesing: https://sandra-gesing.com/contact/ and https://www.rd-alliance.org/members/sandra-gesing/
+- Sandra Gesing: https://sorse.github.io/contact/ and https://www.rd-alliance.org/members/sandra-gesing/
 - Daniel S. Katz: https://ischool.illinois.edu/people/daniel-katz and https://ssa.ncsa.illinois.edu/contact/
-- Simon Hettrick: https://www.southampton.ac.uk/people/5x57jz/professor-simon-hettrick
-- Gabrielle Allen: https://www.uwyo.edu/soc/people/administration-staff/gabrielle-allen.html
-- Wolfgang Bangerth: https://www.math.colostate.edu/~bangerth/
+- Simon Hettrick: https://sorse.github.io/contact/
+- Gabrielle Allen: https://www.uwyo.edu/soc/people/faculty/index.html
+- Wolfgang Bangerth: https://mathematics.colostate.edu/people/faculty/ and https://www.math.colostate.edu/~bangerth/
 
 ## Author verification still required
 
