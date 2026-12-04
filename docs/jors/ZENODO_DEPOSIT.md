@@ -1,6 +1,6 @@
 # Zenodo deposit — Molecularis 0.1.0
 
-**Status: prepared for authenticated deposit; not deposited or published by this workflow.**
+**Status: the author confirms the public Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified. This repository audit has not independently downloaded the Zenodo file; the deposited archive checksum comparison remains open.**
 
 ## Exact archive to deposit
 
@@ -18,7 +18,7 @@ The adjacent `ZENODO_DEPOSIT_METADATA.json` contains the proposed software recor
 
 ## DOI handling
 
-The manuscript previously listed `10.5281/zenodo.24818428`. This audit did not establish that the DOI resolves to a public record for Molecularis 0.1.0. Do not assume it is valid, and do not silently assign it to a new deposit. In the authenticated Zenodo draft, either let Zenodo assign a DOI or explicitly reserve a DOI offered by Zenodo. Replace the provisional DOI everywhere only after the new record is saved and the identifier is verified.
+The author confirms that DOI `10.5281/zenodo.24818428` is the verified Zenodo identifier for this software release. Retain this DOI; do not mint a replacement or overwrite the existing record. The remaining technical check is to compare the public deposited file's SHA-256 with the exact GitHub release asset digest below.
 
 Zenodo states that a DOI is registered when a record is published and can be reserved in advance; see the [Zenodo DOI guidance](https://support.zenodo.org/help/en-gb/18-general/216-what-is-a-doi).
 
