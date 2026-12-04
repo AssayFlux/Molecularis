@@ -69,11 +69,11 @@ Two evidence-integrity defects were found and fixed:
 ## 6. Remaining user-controlled publication actions
 
 1. Change the GitHub repository description from its current medical/clinical wording to: “A modular Python scientific-computing workbench for reproducible computational biology and molecular-science workflows.”
-2. Decide whether `Publication/Software/001` should become the repository default branch. The default is currently `CORE`, so visitors to the repository landing page still see `CORE`.
-3. After the final branch/metadata decision, create the immutable `v0.1.0` tag and matching GitHub Release; run post-tag CI and attach the exact wheel, sdist and curated ZIP.
+2. **Resolved by author (2026-12-04):** keep `CORE` as the repository default branch. Keep `Publication/Software/001` separate; do not merge or replace either branch. The publication branch remains directly accessible by its branch URL.
+3. After the remaining repository-description review and final documentation freeze, create the immutable `v0.1.0` tag on the publication branch and matching GitHub Release; run post-tag CI and attach the exact wheel, sdist and curated ZIP. Do not change the default branch or merge.
 4. Manually deposit the curated software ZIP in Zenodo, verify the public archive/checksum and record the actual DOI. No Zenodo integration was found in the connected plugin directory.
 
-The connected GitHub action set does not expose repository-description/default-branch editing or tag/release creation. No Zenodo connector is available. No tag, GitHub Release, Zenodo deposit or DOI has been created.
+The connected GitHub action set does not expose repository-description editing or tag/release creation. The author has explicitly retained `CORE` as default, so no default-branch change is required. No Zenodo connector is available. No tag, GitHub Release, Zenodo deposit or DOI has been created.
 
 ## 7. Release boundary
 
