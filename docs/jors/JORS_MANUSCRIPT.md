@@ -1,4 +1,4 @@
-# Molecularis: A Modular Foundation for Reproducible Scientific Computing
+# Molecularis: A Modular Python Workbench for Molecular and Life-Science Workflows
 
 **Article type:** Software Metapaper  
 **Paper Authors:** Md Safarujjaman ([ORCID: 0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X))  
