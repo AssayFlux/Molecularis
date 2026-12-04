@@ -9,11 +9,11 @@ Please consider the enclosed Software Metapaper describing Molecularis, an open-
 
 The software is publicly available under the Apache License 2.0 at https://github.com/AssayFlux/Molecularis. The version described in the manuscript is 0.1.0, archived on Zenodo at https://doi.org/10.5281/zenodo.24818428. The manuscript describes the architecture, implementation, quality-control evidence, availability and potential reuse of the software. It distinguishes engineering verification and synthetic demonstrations from scientific validation and explicitly documents the project's current limitations.
 
-The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. [Confirm before submission: This manuscript is original, has not been published previously, and is not under consideration by another journal.]
+The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. The author confirms that this manuscript is original, has not been published previously, and is not under consideration by another journal.
 
 I respectfully request a full waiver of the article processing charge. I do not have publication funding available to pay the APC. I would be grateful if the journal could consider the manuscript for a full waiver. I understand that a waiver is subject to the journal's policy and editorial approval.
 
-Five potential reviewers, with institutional contact details, will be entered in the submission system only after their expertise, independence and absence of conflicts of interest have been checked.
+Five potential reviewers, with institutional contact details, will be entered in the submission system only after their expertise, eligibility, independence and absence of conflicts of interest have been checked.
 
 Thank you for considering this submission.
 
@@ -22,4 +22,4 @@ Sincerely,
 Md Safarujjaman  
 ORCID: https://orcid.org/0009-0003-0132-332X  
 Independent Researcher  
-[Corresponding-author email]
+assayflux@gmail.com
