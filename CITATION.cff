@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use Molecularis, cite this software and the relevant upstream scientific methods and software."
 title: "Molecularis: A Modular Foundation for Reproducible Scientific Computing"
-version: 0.1.1
+version: 0.1.0
 abstract: "A modular Python scientific-computing workbench for molecular and life-science workflows. The software release reports engineering and bounded reference-test evidence only; it does not claim general biological or clinical validation."
 authors:
   - family-names: "Safarujjaman"
