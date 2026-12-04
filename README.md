@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/AssayFlux/Molecularis/actions"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=Publication%2FSoftware%2F001&style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/blob/Publication/Software/001/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/commits/Publication/Software/001"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square" alt="Last commit"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/blob/Publication%2FSoftware%2F001/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/commits/Publication%2FSoftware%2F001"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square" alt="Last commit"></a>
   <a href="https://github.com/AssayFlux/Molecularis/issues"><img src="https://img.shields.io/github/issues/AssayFlux/Molecularis?style=flat-square" alt="Issues"></a>
 </p>
 
@@ -460,16 +460,30 @@ Lifecycle management and bounded execution in the local reference platform.
 
 ## Getting started
 
-**Requirements:** Python 3.10+
+**Requirements:** Python 3.10+. Core installation has no mandatory third-party runtime dependencies. Optional scientific engines are installed separately through extras and may have platform-specific requirements.
+
+Core user installation:
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python -m pip install -e .
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install .
+molecularis --help
+molecularis doctor
+```
+
+Development and test installation:
+
+```bash
+python -m pip install -e ".[dev]"
 pytest
 python scripts/check_registry.py
 ```
 
-Use the repository's service specifications and engineering Rulebook when extending the platform.
+Optional integrations are installed only when needed, for example `python -m pip install ".[sequence]"` or `python -m pip install ".[docking]"`. See `pyproject.toml` for the complete extra list. Optional dependencies retain their own upstream licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+CI verifies core installation on Python 3.10–3.12 and the scientific extra profiles on Ubuntu Linux. Other operating systems and platform-specific native engines are not certified by these checks. Use the repository's service specifications and engineering Rulebook when extending the platform.
 
 ## Agentics scientific foundation
 

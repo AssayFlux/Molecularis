@@ -7,7 +7,6 @@ built wheel/sdist plus the software-facing metadata and release documentation.
 from __future__ import annotations
 
 import hashlib
-import json
 import tomllib
 import zipfile
 from pathlib import Path
