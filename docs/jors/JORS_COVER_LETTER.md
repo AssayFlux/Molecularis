@@ -1,7 +1,7 @@
 # Cover Letter — Journal of Open Research Software
 
 **To:** The Editors, Journal of Open Research Software  
-**Re:** Submission of a Software Metapaper, “Molecularis: A Modular Foundation for Reproducible Scientific Computing”
+**Re:** Submission of a Software Metapaper, “Molecularis: A Modular Python Workbench for Molecular and Life-Science Workflows”
 
 Dear Editors,
 
