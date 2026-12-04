@@ -7,42 +7,45 @@
 - [x] Author: Md Safarujjaman; ORCID: 0009-0003-0132-332X; affiliation: Independent Researcher.
 - [x] Project-authored source permission under intended Apache-2.0 terms confirmed by author.
 - [x] Package metadata declares Python >=3.10 and no mandatory runtime dependencies; scientific integrations are optional extras.
-- [x] Citation title and Zenodo title aligned to the same software title; version metadata currently 0.1.0.
-- [ ] Confirm release version and freeze one exact commit; create immutable tag only after every gate below passes.
+- [x] `pyproject.toml`, `CITATION.cff` and `.zenodo.json` agree on software title and version 0.1.0.
+- [ ] Confirm final release version and freeze one exact commit; create immutable tag only after remaining gates pass.
 - [ ] Update GitHub repository description to: “Python scientific-computing workbench for modular molecular and life-science workflows, with typed contracts, reproducible execution and provenance tracking.” The current description still contains unsupported medical/clinical wording; repository-description editing is not exposed by the connected GitHub action set.
 
-## Engineering verification
+## Engineering verification — current branch head
 
-- [x] Previous verified code/evidence checkpoint: `df56ef54bb8ee1abb99c8489b4326fac82d76df8`; CI #960 and independent reproduction #51 passed. These runs are historical and are not proof for later commits.
-- [x] Latest documentation checkpoint before this remediation: `f3a4c17f8b7692765baca66f99e30b5b85ea161f`; Engine CI #968 (6/6 jobs) and independent reproduction #59 both passed.
-- [x] CI matrix expanded to test the declared `agentics`, `docking` and `md` extras individually in addition to `model`, `sequence`, `genomics` and `chemistry`. This change requires its own successful CI run.
-- [ ] Confirm all seven extra-profile jobs and their dependency-inventory artifacts pass on the final release candidate.
-- [x] CI package job builds sdist and wheel and installs the built wheel in an isolated environment; inspect the tagged build artifact and verify LICENSE plus THIRD_PARTY_NOTICES are included.
-- [ ] Confirm the new clean core-install and CLI matrix passes on Python 3.10, 3.11 and 3.12.
-- [ ] Run installation tests for each advertised optional extra and record exact resolved versions/platforms.
+- [x] Final documentation/code-workflow checkpoint `ed091785edc4fd2c39e92ba581fceac8f9fb5d17` passed Engine CI [#47262221823](https://github.com/AssayFlux/Molecularis/actions/runs/47262221823), all 13 jobs successful.
+- [x] Independent Ubuntu 24.04 / Python 3.12 reproduction [#47262221872](https://github.com/AssayFlux/Molecularis/actions/runs/47262221872) passed on the same exact commit.
+- [x] Strict all-extras evaluator: 1,032 repository tests passed with zero skips; 14 A–N service suites plus 17 analytic/reference checks (162 focused checks total); reported coverage 83%.
+- [x] Independent reproduction: 1,032 repository tests passed; 14 service suites, 17 analytic/reference checks, seven independent reference scripts and three clean-checkout demonstrations passed.
+- [x] All seven optional-extra install/test profiles passed: agentics, model, docking, md, sequence, genomics and chemistry. Each profile's `pip-audit --strict` reported no known vulnerabilities.
+- [x] Core package installation and CLI smoke checks passed on Python 3.10, 3.11 and 3.12.
+- [x] Source distribution and wheel built; wheel installed in an isolated environment, package import and `molecularis --help` passed.
+- [x] README core-install and development instructions updated; the core-install commands were verified by the Python compatibility matrix.
 
 ## Rights, provenance and package contents
 
-- [x] Add `THIRD_PARTY_NOTICES.md` to identify optional third-party components and make clear they retain their own licenses.
-- [ ] Inspect exact installed wheel/sdist contents and transitive dependency notices for each optional extra, especially PyTorch, Biopython, pysam/HTSlib, RDKit, Vina and OpenMM.
-- [ ] Review the new per-extra dependency freeze and environment SPDX inventory artifacts; these are environment inventories with NOASSERTION license conclusions, not legal clearance. The core wheel has no mandatory dependencies; verify the built package file list.
-- [x] Record PDB fixture provenance and CC0 1.0 source terms in [fixture provenance notes](../../validation/fixtures/README.md); raw PDB/PDBQT/FASTA fixtures are excluded from the curated software-only archive.
-- [ ] Complete remaining rights review for repository artwork, signature artwork, examples, copied snippets, trademarks and external adapters; the curated bundle excludes artwork and raw fixtures.
-- [x] Build and manually inspect the curated 13-entry software-only archive; verify its 12-file SHA256SUMS manifest and confirm no artwork, signature assets or raw PDB/PDBQT/FASTA fixtures are present. Repeat against the final successful tagged build before publication.
-- [ ] Confirm the Apache-2.0 license applies only to project-authored material; preserve upstream licenses and notices. Obtain qualified legal review if compatibility remains uncertain.
+- [x] Core runtime dependency list is empty; optional dependencies are installed separately and are not bundled into the Molecularis wheel/sdist.
+- [x] `THIRD_PARTY_NOTICES.md` is included in both wheel and sdist alongside `LICENSE`; optional packages retain their upstream licenses and are not relicensed under Apache-2.0.
+- [x] Per-extra dependency freeze and environment SPDX inventory artifacts were generated for all seven extras. The inventories contain 1,293–1,319 package records, including OS packages; all `licenseConcluded` fields remain `NOASSERTION`. These are environment inventories, not legal license conclusions or release-specific SBOM clearance.
+- [x] Direct optional package versions were verified in isolated profiles: PyTorch 2.15.0; jsonschema 4.26.0; Vina 1.2.7; OpenMM 8.6.1; Biopython 1.88; Biotite 1.6.0; Parasail 1.3.4; pysam 0.24.1; RDKit 2026.9.3.
+- [x] Record PDB fixture provenance and CC0 1.0 source terms in [fixture provenance notes](../../validation/fixtures/README.md). Raw PDB/PDBQT/FASTA fixtures are excluded from the curated software-only archive.
+- [x] Curated 13-entry software-only archive manually inspected; all 12 manifest entries verified. It excludes repository artwork, signature assets and raw PDB/PDBQT/FASTA fixtures. Wheel and sdist each include LICENSE and THIRD_PARTY_NOTICES.
+- [ ] Complete rights review for artwork, signature artwork, examples, copied snippets, trademarks and external adapters in the full Git repository. These are outside the curated package archive but remain in the public repository/source snapshot.
+- [ ] Confirm no remaining project-authored or external material in the full repository source snapshot requires additional attribution, permission or exclusion. Obtain qualified legal review if any compatibility question remains.
 
 ## User-facing documentation
 
-- [x] Document software-only scope and explicit non-claims in publication metadata.
-- [ ] Verify README quick-start and installation commands from a clean environment.
-- [ ] Document which extras are optional, supported Python/platform combinations and known limitations.
-- [ ] Check all release links, version strings, citation instructions and examples against the exact candidate.
+- [x] Software-only scope and non-claims are documented in README, citation metadata, Zenodo metadata and release guide.
+- [x] Core install, development install, optional-extra usage and tested Python/OS boundaries documented in README.
+- [x] Citation title, Zenodo title, package version and ORCID are aligned.
+- [ ] Update the GitHub repository description to remove unsupported medical/clinical wording.
+- [ ] Complete a final manual link/content review against the exact immutable tag.
 
 ## Immutable release and archive
 
-- [ ] Freeze the final source commit and record its SHA-256 evidence manifest.
-- [ ] Create immutable version tag and GitHub Release; attach only reviewed release assets.
-- [ ] Run post-tag CI against the tag and retain exact workflow URLs and artifacts.
+- [ ] Freeze the approved release commit and create an immutable version tag.
+- [ ] Create the GitHub Release and attach the exact wheel, sdist and curated software-only ZIP from the successful tagged CI run.
+- [ ] Run and record post-tag CI.
 - [ ] Create a manual Zenodo software deposit using only the curated software-only archive; do not auto-archive the full repository.
 - [ ] Verify the actual Zenodo archive, metadata, version, license and checksum before publication.
 - [ ] Publish and verify the real version DOI; update citation metadata only after DOI resolution is confirmed.
@@ -51,4 +54,4 @@
 
 P0 acceptance, broad biological/clinical validation, additional truth sets, scientific domain acceptance, P5 model training, manuscript formulation/citation review, journal eligibility and preprint policy are future research/paper tasks. They must not be represented as complete, but they do not block a carefully scoped software release.
 
-**Current decision:** NOT RELEASE-READY. The remaining software gates are final CI (including Python 3.10–3.12 core install and all extra profiles), review of profile inventories and remaining repository asset rights, immutable release tagging, GitHub Release and manual Zenodo archive/DOI verification. No tag, GitHub Release or DOI is claimed.
+**Current decision: NOT RELEASE-READY.** Engineering, Python compatibility, optional-extra installation, package build and curated archive checks pass. Remaining blockers are full-repository asset/rights review, correction of the repository description, immutable tag/GitHub Release and user-authenticated manual Zenodo deposit/DOI verification. No tag, GitHub Release or DOI is claimed.

@@ -67,3 +67,24 @@ The intended Molecularis core source/wheel contains project-authored Python pack
 ## Public PDB fixture provenance
 
 The repository's 1CRN/1UBQ SEQRES references and prepared 1IEP PDBQT fixtures are documented in [validation/fixtures/README.md](../../validation/fixtures/README.md). RCSB PDB's current usage policy states that PDB archive data files are available under CC0 1.0 Universal and encourages attribution to original structure authors: https://www.rcsb.org/pages/usage-policy. The 1IEP entry identifies the C-Abl kinase domain / STI-571 complex: https://www.rcsb.org/structure/1IEP. The PDBQT conversion/protonation toolchain for the checked-in derived fixtures was not recoverable, so reproducibility of that preparation is not claimed.
+
+
+## Final optional-profile verification — 2026-12-04
+
+Engine CI [#47262221823](https://github.com/AssayFlux/Molecularis/actions/runs/47262221823) passed all 13 jobs on commit `ed091785edc4fd2c39e92ba581fceac8f9fb5d17`. The independent Ubuntu 24.04 / Python 3.12 reproduction [#47262221872](https://github.com/AssayFlux/Molecularis/actions/runs/47262221872) passed on the same commit.
+
+All seven optional profiles installed and passed their tests and `pip-audit --strict` checks. The per-profile inventories recorded these direct versions:
+
+| Extra | Verified direct package(s) |
+|---|---|
+| agentics | jsonschema 4.26.0 |
+| model | PyTorch 2.15.0 |
+| docking | Vina 1.2.7 |
+| md | OpenMM 8.6.1 |
+| sequence | Biopython 1.88, Biotite 1.6.0, Parasail 1.3.4 |
+| genomics | pysam 0.24.1 |
+| chemistry | RDKit 2026.9.3 |
+
+The environment SPDX inventories contain 1,293–1,319 package records per profile, including native OS packages. Every record retains `licenseConcluded: NOASSERTION`; package metadata hints are not license determinations. These artifacts establish installed package/version closure and vulnerability-scan results, not legal clearance. The core wheel and sdist contain no optional dependency code; the optional packages are installed separately by users.
+
+The final strict all-extras evaluator passed 1,032 repository tests with zero skips, 162 focused A–N/reference checks and 83% coverage. The independent runner passed 1,032 tests, 17 analytic/reference checks, seven reference scripts and three clean-checkout demonstrations. Core package install/CLI smoke tests passed on Python 3.10, 3.11 and 3.12.

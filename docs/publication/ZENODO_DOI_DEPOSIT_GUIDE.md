@@ -63,3 +63,10 @@ Use a manual Zenodo software deposit for the curated ZIP rather than relying on 
 ## Current status
 
 No immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Third-party rights review, final package/profile verification, final tag CI and user-authenticated Zenodo publication remain outstanding. Manuscript, journal/preprint policy and broad scientific validation are deferred and are not software-only release gates.
+
+
+## Latest verified engineering checkpoint
+
+The current branch checkpoint `ed091785edc4fd2c39e92ba581fceac8f9fb5d17` passed Engine CI [#47262221823](https://github.com/AssayFlux/Molecularis/actions/runs/47262221823) (13/13 jobs) and independent Ubuntu 24.04 / Python 3.12 reproduction [#47262221872](https://github.com/AssayFlux/Molecularis/actions/runs/47262221872). The package job built and smoke-tested the wheel/sdist and created the curated 13-entry software-only bundle. These are pre-tag branch checks; post-tag CI is still required.
+
+The current remaining publication steps are full-repository asset/rights review, correcting the GitHub repository description, freezing the immutable tag, creating the GitHub Release, and user-authenticated manual Zenodo deposit/DOI verification. No DOI is currently claimed.
