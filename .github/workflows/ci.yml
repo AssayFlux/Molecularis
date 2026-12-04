@@ -178,7 +178,7 @@ jobs:
           import hashlib, json, os, pathlib, platform, subprocess, sys
           root = pathlib.Path(".")
           base = root / "artifacts/publication-evaluation"
-          paths = [base, root / "artifacts/publication-benchmarks/domain-suite"]
+          paths = [base, root / "artifacts/publication-benchmarks"]
           files = sorted(p for parent in paths for p in parent.rglob("*") if p.is_file() and p.name not in {"run-metadata.json", "SHA256SUMS", "requirements-freeze.txt"})
           artifact_root = root / "artifacts"
           hashes = {str(p.relative_to(artifact_root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
@@ -215,6 +215,7 @@ jobs:
           import hashlib, pathlib
           root = pathlib.Path("artifacts")
           manifest = root / "publication-evaluation" / "SHA256SUMS"
+          entries = {}
           for line in manifest.read_text(encoding="utf-8").splitlines():
               if not line.strip():
                   continue
@@ -225,7 +226,18 @@ jobs:
               actual = hashlib.sha256(path.read_bytes()).hexdigest()
               if actual != expected:
                   raise SystemExit(f"evidence checksum mismatch: {relative}")
-          print("All evidence files match the archive-relative checksum manifest.")
+              entries[relative] = expected
+          expected_files = {
+              path.relative_to(root).as_posix()
+              for folder in (root / "publication-evaluation", root / "publication-benchmarks")
+              for path in folder.rglob("*")
+              if path.is_file() and path.name != "SHA256SUMS"
+          }
+          if set(entries) != expected_files:
+              missing = sorted(expected_files - set(entries))
+              extra = sorted(set(entries) - expected_files)
+              raise SystemExit(f"evidence manifest coverage mismatch: missing={missing}; extra={extra}")
+          print(f"All {len(entries)} evidence files match the archive-relative checksum manifest.")
           PY
 
       - name: Upload optional-adapter test and benchmark evidence
@@ -233,18 +245,8 @@ jobs:
         with:
           name: molecularis-all-optional-evidence
           path: |
-            artifacts/publication-evaluation/domain-evaluation-all-extras.json
-            artifacts/publication-evaluation/repository-tests-all-extras.json
-            artifacts/publication-evaluation/coverage.xml
-            artifacts/publication-evaluation/coverage.json
+            artifacts/publication-evaluation/
             artifacts/publication-benchmarks/
-            artifacts/publication-evaluation/demos/
-            artifacts/publication-evaluation/references/
-            artifacts/publication-evaluation/source-commit.txt
-            artifacts/publication-evaluation/requirements-freeze.txt
-            artifacts/publication-evaluation/run-metadata.json
-            artifacts/publication-evaluation/SHA256SUMS
-            artifacts/publication-benchmarks/domain-suite/
           if-no-files-found: error
 
   package-build:
