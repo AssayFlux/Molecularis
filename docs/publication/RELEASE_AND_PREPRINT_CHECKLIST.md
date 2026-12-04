@@ -14,7 +14,7 @@ This checklist is for the first Molecularis software paper. It does not certify 
 - [x] Latest branch-head all-extras CI before this documentation refresh passed: publication branch [47115718762](https://github.com/AssayFlux/Molecularis/actions/runs/47115718762), CORE [47115400657](https://github.com/AssayFlux/Molecularis/actions/runs/47115400657); both 6/6 jobs. Strict evaluator: 1,032 publication tests and 1,035 CORE tests, no skips; 162 focused checks each.
 - [x] Latest publication candidate commit `26a0768a303bb5a1e0d95712b8eee294294124b7` passed CI [#943](https://github.com/AssayFlux/Molecularis/actions/runs/47133629792) and independent Ubuntu 24.04 / Python 3.12 reproduction [#34](https://github.com/AssayFlux/Molecularis/actions/runs/47133629751); both identify the same exact commit.
 - [x] Later branch head `8b2cd15007029493dceedbbc999f7da80cc3fb6a` was compared with the code-evidence candidate: five commits ahead, four files changed, all documentation/metadata (`.zenodo.json`, `CITATION.cff`, manuscript and checklist). CI [#948](https://github.com/AssayFlux/Molecularis/actions/runs/47136712577) passed all 6 jobs; independent Ubuntu 24.04 / Python 3.12 reproduction [#39](https://github.com/AssayFlux/Molecularis/actions/runs/47136712593) passed.
-- [x] Downloaded latest branch-head artifacts and verified GitHub ZIP SHA-256 digests plus internal manifests: publication ZIP `c45bf4b427162909862ee3c2987f8653bb4fb2e5c7dbb0e71be9ad2557a5eaa7` (19/19 manifest entries); independent ZIP `f746f2eba126401a1cffec4beaffc69888c1a54eb91b6872adeb09402cf40644` (14/14 manifest entries). Both metadata files identify exact commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a`; `scientific_validation: false`.
+- [x] Earlier branch-head artifacts for commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a` were verified (19/19 and 14/14 entries); superseded by the newest run below.
 - [x] Download and verify latest evidence artifacts: publication ZIP digest `6028e77e8a430c433e1d136f11541899d158610fb0207054f681aa0e3ea49c83` and internal manifest 19/19; independent ZIP digest `3ddba3ccf260b528d700aa3ac2600a613a33256d0a51e7166e87b8d00ba72a1e` and internal manifest 14/14. Both run-metadata records identify commit `26a0768a303bb5a1e0d95712b8eee294294124b7`.
 - [ ] Verify all links, schemas, optional dependencies and installation commands from a clean user environment; current workflow success is not a substitute for this user-facing check.
 
@@ -29,8 +29,9 @@ This checklist is for the first Molecularis software paper. It does not certify 
 
 ## C. Improve repository metadata
 
-- [ ] Complete third-party license and data/model rights review. The checked-in source SPDX SBOM has 29 entries: 28 `NOASSERTION` and one Biopython-specific `LicenseRef`. The downloaded runtime SBOM has 1,310 entries, all `NOASSERTION` for declared/concluded license; 1,268 contain unverified metadata hints and 42 do not. This does not establish compatibility.
-- [ ] Review all bundled data, model weights, examples and external adapters.
+- [x] Author confirmed on 2026-12-04 that they own or have permission to publish Molecularis source contributions and included materials under the intended Apache-2.0 terms; this confirmation does not cover third-party materials.
+- [ ] Complete third-party license and data/model rights review. The checked-in source SPDX SBOM has 29 entries: 28 `NOASSERTION` and one Biopython-specific `LicenseRef`. The latest environment SBOM has 1,310 packages, all with `NOASSERTION` for declared and concluded licenses; metadata hints are not validated SPDX conclusions and are not legal clearance. It includes operating-system packages as well as Python distributions, so it is not a pure application dependency bill of materials. Biopython reports `LicenseRef-Biopython-License-Agreement`; review its exact terms and all included/transitive dependencies before release.
+- [ ] Review all bundled data, model weights, examples and external adapters; confirm provenance, redistribution rights and attribution for each.
 - [ ] Ensure README installation and quick-start steps work from a clean environment.
 - [x] Contribution instructions and a changelog are present.
 - [x] Verify CITATION.cff author, title, version and citation guidance; Md Safarujjaman's ORCID is recorded as `https://orcid.org/0009-0003-0132-332X`.
@@ -69,3 +70,12 @@ This checklist is for the first Molecularis software paper. It does not certify 
 ## Verification after documentation refresh
 
 The manuscript and checklist were updated after CI #948 / independent reproduction #39 to record those results and their verified artifacts. A Zenodo deposit procedure was added afterward. These subsequent documentation commits have not yet been confirmed by a new CI run; do not label the current branch head as freshly tested until that run is available.
+
+
+## Latest retest and authorization record (2026-12-04)
+
+- [x] Author ownership/permission confirmation received for project-authored Molecularis source and included materials under the intended Apache-2.0 terms. This is not a substitute for reviewing third-party dependencies, datasets, model weights, examples or bundled assets.
+- [x] Documentation-updated branch commit `7fb2594431c7a13cbd867e36211cf6e9af3e0760` passed publication CI [#955](https://github.com/AssayFlux/Molecularis/actions/runs/47148649237), all 6/6 jobs, and independent Ubuntu 24.04 / Python 3.12 reproduction [#46](https://github.com/AssayFlux/Molecularis/actions/runs/47148649076).
+- [x] Downloaded and verified the current run archives against GitHub's advertised SHA-256: publication evidence ZIP `9af36f65d2bae878b58e1276b81d58d27f48084ef92395eeab562881c7fab364` (19/19 internal manifest entries); independent reproduction ZIP `924068b024d974325abc213f1cd4122dc471b5f967edf18d87aa03fb2464bd2f` (14/14 internal manifest entries). Both metadata records identify commit `7fb2594431c7a13cbd867e36211cf6e9af3e0760` and state `scientific_validation: false`.
+- [x] Downloaded the environment SPDX archive; GitHub SHA-256 `627fed9730325cbd7ead34e02c286f005c4e30027842e6fae1398d5b8bfd5604`. It contains 1,310 package records, each with `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`; package metadata hints are explicitly unverified. This is evidence for further review, not a license compatibility decision.
+- [ ] Re-run CI and independent reproduction after this checklist-only update before freezing a release candidate.
