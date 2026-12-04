@@ -1,8 +1,8 @@
-# Molecularis publication package
+# Molecularis software publication package
 
-This directory contains the working software-paper scope, contribution/evidence matrix, reproducible demonstrations, seven-stage verification strategy, manuscript draft and release/preprint checklist.
+**Immediate scope (author decision, 2026-12-04): software-only release.** The first publication is the versioned Molecularis software itself, not a research paper or preprint. Scientific validation and domain-specific manuscripts are deferred to later, separate steps. This directory contains software release evidence, contribution/evidence mapping, reproducible demonstrations, seven-stage verification strategy, a deferred manuscript working draft and release checklist.
 
-**Publication status:** preparation only. The manuscript has not been submitted, peer-reviewed or published. No immutable software release or DOI archive exists.
+**Software release status:** preparation only; no immutable software release or DOI archive exists. No manuscript/preprint submission is planned in this step.
 
 ## Author and citation metadata
 
@@ -46,9 +46,9 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 9. [Zenodo DOI deposit procedure](ZENODO_DOI_DEPOSIT_GUIDE.md)
 10. [Preliminary third-party dependency license inventory](DEPENDENCY_LICENSE_REVIEW.md)
 
-## Release gate
+## Software-only release gate
 
-Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review and post-tag CI evidence are all recorded. The independent Python 3.12 reproduction is complete. The manuscript remains a working draft; the method/data citations have been expanded, but final citation-to-implementation review, license/data review and target-journal eligibility checks remain. The author-approved affiliation is Independent Researcher.
+Do not describe Molecularis as released or archived until an approved immutable version tag, GitHub release, persistent DOI archive, verified archive checksum, third-party license/data review, clean-install check and post-tag CI evidence are all recorded. The independent Python 3.12 reproduction is complete on checkpoint `df56ef5`; the later documentation commits must pass their own checks before release freeze. The manuscript is deferred and is not a gate for this software-only release. P0 acceptance and broader scientific validation are also deferred, but the software release must clearly state `scientific_validation: false` and make no unsupported biological/clinical claims. The author-approved affiliation is Independent Researcher.
 
 
 ## Documentation refresh verification note
@@ -64,3 +64,10 @@ The preliminary dependency inventory is not a legal clearance; third-party licen
 Publication branch checkpoint `df56ef54bb8ee1abb99c8489b4326fac82d76df8` passed [Engine CI #960](https://github.com/AssayFlux/Molecularis/actions/runs/47254144957) (6/6 jobs) and [independent Ubuntu 24.04 / Python 3.12 reproduction #51](https://github.com/AssayFlux/Molecularis/actions/runs/47254145071). CI passed 1,032 tests with no skips, 162 focused A–N/reference checks and 83.3414% coverage. Independent reproduction passed 1,032 tests, 15/15 focused suites, seven reference checks and three demonstrations. The downloaded all-extras and independent ZIPs passed GitHub SHA-256 verification and internal manifests (19/19 and 14/14). The environment SPDX contains 1,310 packages, all license fields `NOASSERTION`; it is not legal clearance. These checks apply to the stated checkpoint only; the next documentation commit must be retested.
 
 **Still blocked:** third-party dependency/data/model/asset rights review; P0 acceptance and broader scientific validation; final manuscript citation-to-code and model-formulation review; target journal/preprint checks; immutable release tag/GitHub Release; Zenodo archive and DOI. No release or DOI has been created. See [release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md).
+
+
+## Publication sequence
+
+1. **Now:** publish the software as a versioned, licensed, reproducible software release after closing software-specific rights, packaging, installation, archive and post-tag CI gates.
+2. **Later:** complete additional scientific validation in bounded stages, with each dataset/domain and claim independently documented.
+3. **Later papers:** prepare and submit separate manuscripts for the corresponding validated research contributions. Do not treat the software release as peer-reviewed scientific validation.
