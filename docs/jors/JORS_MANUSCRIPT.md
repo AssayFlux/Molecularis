@@ -1,9 +1,8 @@
 # Molecularis: A Modular Foundation for Reproducible Scientific Computing
 
 **Article type:** Software Metapaper  
-**Author:** Md Safarujjaman  
-**ORCID:** [0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X)  
-**Affiliation:** AssayFlux, India  
+**Paper Authors:** Md Safarujjaman ([ORCID: 0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X))  
+**Paper Author Roles and Affiliations:** Software development, project maintenance and documentation — AssayFlux, India.  
 **Corresponding author:** Md Safarujjaman (contact email to be supplied in the journal submission system)
 
 ## Abstract
@@ -68,7 +67,7 @@ Important limitations remain. The service implementations have not all undergone
 **Software location:**  
 - Source repository: https://github.com/AssayFlux/Molecularis  
 - Versioned software release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0  
-- Archived software record: https://doi.org/10.5281/zenodo.24818428 (5)  
+- Archived software record: https://doi.org/10.5281/zenodo.24818428 [5]  
 - License: Apache License 2.0 for project-authored software, with third-party components retaining their own terms and notices.
 
 **Version:** 0.1.0  
