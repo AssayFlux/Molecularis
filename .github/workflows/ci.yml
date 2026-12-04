@@ -225,7 +225,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        extra: [sequence, genomics, chemistry, model]
+        extra: [agentics, sequence, genomics, chemistry, model, docking, md]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
