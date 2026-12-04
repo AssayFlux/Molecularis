@@ -18,8 +18,9 @@
 
 ## Must pass before submission
 
-- [ ] Confirm the latest JORS-branch Engine CI run passes all jobs.
-- [ ] Confirm the latest JORS-branch independent clean-runner reproduction passes.
+- [x] Confirm the JORS preparation commit `3f9f8cc1a783747b3fac0bfed98d62d8c27717e6` passed Engine CI: run 1098 (`47314489923`), 14/14 jobs successful.
+- [x] Confirm the same preparation commit passed independent clean-runner reproduction: run 156 (`47314490091`), Ubuntu 24.04 / Python 3.12 successful.
+- [ ] Re-run/verify CI and reproduction against the final documentation commit after all manuscript edits; the above run evidence is tied to the stated preparation commit.
 - [ ] Review the manuscript against the official JORS DOCX or LaTeX template and export the required submission file (DOCX, or PDF plus source files).
 - [ ] Confirm the journal submission metadata and software archive agree on author affiliation. The currently published software metadata records **Independent Researcher**; the manuscript draft uses **AssayFlux, India** to reflect the author's stated preference. The Zenodo record metadata must be edited by its owner if the affiliation is to be changed; do not imply it has already changed.
 - [ ] Confirm the corresponding-author email address.
