@@ -101,10 +101,18 @@ Reuse should be evaluated against the documented service-level scope and depende
 
 Molecularis integrates with and acknowledges the scientific software ecosystem on which parts of its optional workflows depend, including Biopython and SciPy. Users should cite the relevant upstream software, algorithms, datasets and methods used in each research workflow in addition to citing Molecularis.
 
+## Funding statement
+
+Author confirmation is required before submission. The funding statement must disclose any financial support that contributed to the software or manuscript, including funder names and grant identifiers where applicable. The author's inability to pay the publication charge is addressed separately in the cover letter and does not establish that the research received no funding.
+
+## Competing interests
+
+Author confirmation is required before submission. The author must declare any relevant competing interests or state that none exist.
+
 ## References
 
-1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. Best practices for scientific computing. PLoS Biol. 2014;12(1):e1001745. DOI: https://doi.org/10.1371/journal.pbio.1001745
-2. Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. The FAIR Guiding Principles for scientific data management and stewardship. Sci Data. 2016;3:160018. DOI: https://doi.org/10.1038/sdata.2016.18
-3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics. 2009;25(11):1422–1423. DOI: https://doi.org/10.1093/bioinformatics/btp163
-4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
-5. Safarujjaman M. Molecularis: A Modular Foundation for Reproducible Scientific Computing (Version 0.1.0) [computer software]. Zenodo; 2026. DOI: https://doi.org/10.5281/zenodo.24818428
+1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. 2014. Best practices for scientific computing. *PLoS Biology*, 12(1), e1001745. DOI: https://doi.org/10.1371/journal.pbio.1001745
+2. Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. 2016. The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*, 3, 160018. DOI: https://doi.org/10.1038/sdata.2016.18
+3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. 2009. Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25(11), 1422–1423. DOI: https://doi.org/10.1093/bioinformatics/btp163
+4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. 2020. SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*, 17, 261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
+5. Safarujjaman, M. 2026. *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
