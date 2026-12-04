@@ -62,3 +62,8 @@ The CI #960 environment SPDX archive has SHA-256 `aee406b662c498190015dc813963b1
 The intended Molecularis core source/wheel contains project-authored Python package code and metadata; optional scientific dependencies are declared as install extras and are resolved/installed separately by the package installer. The project does not intentionally vendor those dependencies into the core wheel. This statement must be verified against the actual built sdist and wheel file lists before release. If the archive includes copied fixtures, third-party code, native binaries, model files or datasets, those items need a separate rights decision and appropriate notices.
 
 **Status remains OPEN:** this technical inventory and `THIRD_PARTY_NOTICES.md` do not constitute legal clearance. A release-specific archive/SBOM and exact optional-extra resolution review are still required.
+
+
+## Public PDB fixture provenance
+
+The repository's 1CRN/1UBQ SEQRES references and prepared 1IEP PDBQT fixtures are documented in [validation/fixtures/README.md](../../validation/fixtures/README.md). RCSB PDB's current usage policy states that PDB archive data files are available under CC0 1.0 Universal and encourages attribution to original structure authors: https://www.rcsb.org/pages/usage-policy. The 1IEP entry identifies the C-Abl kinase domain / STI-571 complex: https://www.rcsb.org/structure/1IEP. The PDBQT conversion/protonation toolchain for the checked-in derived fixtures was not recoverable, so reproducibility of that preparation is not claimed.

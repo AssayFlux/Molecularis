@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AssayFlux/Molecularis/actions"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=CORE&style=flat-square&label=CI" alt="CI"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/blob/CORE/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/commits/CORE"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square" alt="Last commit"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/actions"><img src="https://img.shields.io/github/actions/workflow/status/AssayFlux/Molecularis/ci.yml?branch=Publication%2FSoftware%2F001&style=flat-square&label=CI" alt="CI"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/blob/Publication/Software/001/LICENSE"><img src="https://img.shields.io/github/license/AssayFlux/Molecularis?style=flat-square" alt="License"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/commits/Publication/Software/001"><img src="https://img.shields.io/github/last-commit/AssayFlux/Molecularis/CORE?style=flat-square" alt="Last commit"></a>
   <a href="https://github.com/AssayFlux/Molecularis/issues"><img src="https://img.shields.io/github/issues/AssayFlux/Molecularis?style=flat-square" alt="Issues"></a>
 </p>
 
