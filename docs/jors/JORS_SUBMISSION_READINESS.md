@@ -12,7 +12,7 @@
 - [x] Author name, ORCID, corresponding email and Independent Researcher affiliation recorded.
 - [x] Manuscript claims are bounded: engineering verification is not represented as scientific, clinical, biological or security validation.
 - [x] Software version 0.1.0 is available on GitHub and PyPI. PyPI trusted-publishing run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) uploaded wheel and source distribution successfully and generated a PyPI attestation.
-- [x] GitHub release `Software-v0.1.0` remains the immutable software release. The GitHub release API reports the curated ZIP as 790,598 bytes with SHA-256 `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`.
+- [x] GitHub release `Software-v0.1.0` remains the immutable software release. The live GitHub Releases API reports the ZIP as 790,598 bytes with SHA-256 `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`. The author separately selected historical checksum `bc62f7f738aed72e35f542ea99beb7669aa035e72aa7a31c93db93c1c9d0c01e`; it does not match the current API digest. The ZIP uploaded in this conversation is 790,643 bytes with SHA-256 `f95582beb1dbffb77a315a90b4063a6a78daa0ffa8f5aeca595f75b434a88763` and is a third distinct artifact.
 - [x] Author confirms Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified; DOI is present in the manuscript, cover letter, README and `CITATION.cff`.
 - [x] Numbered square-bracket in-text citations and a numbered reference list aligned to the published JORS Software Metapaper sample.
 - [x] Five provisional reviewer candidates and public profile sources documented. They are not conflict-cleared.
@@ -22,8 +22,8 @@
 
 ## Remaining gates before submission
 
-- [ ] **Zenodo archive integrity:** download the file from the public Zenodo record, confirm filename and byte size, calculate SHA-256, and compare it with the GitHub release ZIP digest above. Record the observed values in `ZENODO_DEPOSIT.md`. The DOI is author-confirmed; the archive-byte comparison has not been completed in this audit.
-- [ ] **Official template:** obtain the current official JORS Word or LaTeX template from the journal's submission page. The historical Word-template endpoint was inaccessible in this environment. The existing author-review DOCX/PDF are not certified exports from the current official template.
+- [ ] **Zenodo archive identity (blocking):** download the actual file from the public Zenodo record, record filename/size/SHA-256, and establish whether it matches the current GitHub asset digest or the historical author-selected checksum. The uploaded conversation ZIP is not byte-identical to the current GitHub asset. See `ZENODO_DEPOSIT.md`. The DOI itself is author-confirmed.
+- [x] **Template structure:** author supplied the complete JORS Software Paper template text; the manuscript has been checked against its three-part structure and required fields. [ ] **Official file export:** if the journal requires a specific Word/LaTeX file, provide/download that current blank file and export the final paper into it. Existing author-review DOCX/PDF are not certified exports from a journal-provided file.
 - [ ] **Final rendering:** convert the complete manuscript from the official template, inspect every page, verify headings, references, hyperlinks, author metadata, page breaks and any supplementary material. Keep the Markdown source as the editable canonical draft.
 - [ ] **Author rights sign-off:** author confirms ownership/permission for project-authored source and manuscript text, fixture attribution, logo provenance and any remaining third-party material. The current rights review is technical/provenance evidence, not legal advice or legal clearance.
 - [ ] **Reviewer clearance:** author checks each candidate for recent collaboration, shared grants, supervision, institutional/personal conflicts, editorial roles and JORS eligibility; then selects the final five. Public profile/contact details do not prove independence or willingness.
@@ -36,7 +36,7 @@ The immutable release commit `7451ef55952a44852fda24bd7cc43568948c7b7f` passed i
 - Commit `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35`: Engine CI run [47334595374](https://github.com/AssayFlux/Molecularis/actions/runs/47334595374), 14/14 jobs; independent reproduction [47334595359](https://github.com/AssayFlux/Molecularis/actions/runs/47334595359).
 - Commit `4e9d0b23fa578fef8e85001d553ece91e82634a2`: Engine CI [47347960752](https://github.com/AssayFlux/Molecularis/actions/runs/47347960752), 14/14 jobs; independent reproduction [47347960733](https://github.com/AssayFlux/Molecularis/actions/runs/47347960733).
 
-The most recent checks must be read against the exact final branch head after the last documentation edits. Documentation-only commits can trigger new runs; do not report an earlier successful run as if it tested a later SHA. Engineering CI does not establish scientific validity.
+The current branch head at this audit is `4064f42f1c95bb7c9f5a38f8a47b0e80e47f84d1`. On this exact SHA, Engine CI run [47363954506](https://github.com/AssayFlux/Molecularis/actions/runs/47363954506) completed successfully with 14/14 jobs, and independent Ubuntu 24.04 / Python 3.12 reproduction run [47363954305](https://github.com/AssayFlux/Molecularis/actions/runs/47363954305) completed successfully. These runs were verified against the exact head SHA. Engineering CI does not establish scientific validity.
 
 ## JORS-specific requirements assessment
 
@@ -44,10 +44,10 @@ The most recent checks must be read against the exact final branch head after th
 |---|---|
 | Substantive research software contribution | Described in manuscript; editorial judgement remains with JORS |
 | Public source repository and open licence | GitHub repository and Apache-2.0 identified |
-| Public archive with persistent identifier | Zenodo DOI author-confirmed; file checksum comparison pending |
+| Public archive with persistent identifier | DOI author-confirmed; deposited-file identity/checksum unresolved |
 | Installation and versioning | PyPI 0.1.0 published; independent post-publication install smoke test recommended |
 | JORS Software Metapaper structure | Drafted |
-| Citation/reference style | Numbered square-bracket citations and numbered references aligned to the official JORS sample; final template proofing pending |
+| Citation/reference style | Numbered square-bracket citations follow the explicit example in the supplied template; final editorial style confirmation and file proofing pending |
 | Figures/tables | None currently included |
 | Five reviewer suggestions | Candidate pool prepared; author conflict/eligibility checks pending |
 | Cover letter | Draft prepared; final author approval and portal entry pending |
