@@ -69,9 +69,9 @@ Important limitations remain. The service implementations have not all undergone
 - Name: Zenodo
 - Persistent identifier: https://doi.org/10.5281/zenodo.24818428
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
-- Publisher: Md Safarujjaman (planned depositor; deposit not yet published)
+- Publisher: Md Safarujjaman (author-confirmed depositor)
 - Version published: 0.1.0
-- Date published: pending Zenodo publication
+- Date published: 04/12/26 (confirm against the public Zenodo record during final proofing)
 
 **Code repository**
 - Name: GitHub
