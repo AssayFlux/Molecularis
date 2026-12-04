@@ -24,21 +24,11 @@ Zenodo states that a DOI is registered when a record is published and can be res
 
 ## Publication checklist
 
-- [ ] Author signs in to the correct Zenodo account.
-- [ ] Create a new software upload; do not overwrite or claim an unrelated existing record.
-- [ ] Upload the exact ZIP named above.
-- [ ] Verify uploaded file name and byte size.
-- [ ] Verify the deposited file's SHA-256 against the expected digest.
-- [ ] Enter metadata from `ZENODO_DEPOSIT_METADATA.json`; verify creator, ORCID, affiliation, version, date and Apache-2.0 licence.
-- [ ] Confirm public/open access and public file access.
-- [ ] Save the draft and review the generated/reserved DOI.
-- [ ] Obtain author confirmation before clicking Publish.
-- [ ] Publish the record.
-- [ ] Open the public DOI in a fresh browser session; confirm title, creator, version, licence and file listing.
-- [ ] Download the public deposited archive and re-check SHA-256.
-- [ ] Replace the provisional DOI in manuscript, cover letter, CITATION.cff and other JORS docs; commit only to `Publication/Journal/JORS/001`.
-- [ ] Record the public record URL, DOI, publication timestamp, archive filename, byte size and verified SHA-256 in the submission checklist.
+- [x] Author confirms the public Zenodo DOI: https://doi.org/10.5281/zenodo.24818428.
+- [x] DOI restored in the JORS manuscript, cover letter, README and `CITATION.cff`.
+- [ ] Confirm public record title, creator, version, licence and file listing against the prepared metadata.
+- [ ] Download the public deposited archive and verify its filename and byte size.
+- [ ] Compare the downloaded Zenodo file SHA-256 with the GitHub release asset digest `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`.
+- [ ] Record the public record URL, DOI, publication timestamp, deposited filename, byte size and observed SHA-256 in the readiness checklist.
 
-## Why publication remains a manual step
 
-No authenticated Zenodo deposit/publish integration is available in this session. A public record cannot be created, published or verified without access to the author's Zenodo account. The metadata and exact archive identity are prepared, but this file is not evidence that a deposit exists.
