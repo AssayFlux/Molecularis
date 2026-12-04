@@ -3,7 +3,7 @@
 **Article type:** Software Metapaper  
 **Paper Authors:** Md Safarujjaman ([ORCID: 0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X))  
 **Paper Author Roles and Affiliations:** Software development, project maintenance and documentation — Independent Researcher.  
-**Corresponding author:** Md Safarujjaman (contact email to be supplied in the journal submission system)
+**Corresponding author:** Md Safarujjaman (assayflux@gmail.com)
 
 ## Abstract
 
@@ -46,7 +46,7 @@ The fourteen service areas cover a deliberately bounded range of tasks. Examples
 
 ### Quality Control
 
-Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. During preparation of this metapaper, the JORS branch also passed its Engine CI workflow (14 of 14 jobs; run 1098) and independent clean-runner reproduction (run 156) on preparation commit `3f9f8cc1a783747b3fac0bfed98d62d8c27717e6`. The branch-specific runs provide a current check of the prepared source state; the Zenodo DOI continues to identify the separately versioned 0.1.0 software archive. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
+Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. During preparation of this metapaper, the JORS branch passed Engine CI (14 jobs; run 1115) and independent clean-runner reproduction (Ubuntu 24.04 / Python 3.12; run 173) on preparation commit `dcab3dcb888ed9842980489fb74b2cbd221ca222`. The later changes to author metadata and submission documentation do not alter software source or runtime files. The Zenodo DOI identifies the separately versioned 0.1.0 software archive. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
 
 The demonstration protocol includes a synthetic DNA sequence workflow that exercises artifact round-tripping and registered Sequence operations; an idealised first-order reaction A → B evaluated with a fixed-step fourth-order Runge–Kutta method and compared with its closed-form solution; and two synthetic cross-service artifact handoffs. The kinetics example checks numerical error and mass balance for the stated model. The cross-service examples check typed artifact contracts and provenance continuity. They do not establish biological validity, gene function, experimental kinetic accuracy or the correctness of caller-supplied scientific interpretations.
 
@@ -103,11 +103,11 @@ Molecularis integrates with and acknowledges the scientific software ecosystem o
 
 ## Funding statement
 
-The author must disclose any financial support that contributed to the software or manuscript, including funder names and grant identifiers where applicable. The author's inability to pay the publication charge is addressed separately in the cover letter and does not establish that the research received no funding. The final declaration requires author confirmation.
+The author received no external funding for the development of Molecularis or preparation of this manuscript.
 
 ## Competing interests
 
-The author must declare any relevant competing interests or state that none exist. The final declaration requires author confirmation.
+The author declares no competing interests.
 
 ## References
 
