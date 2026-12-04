@@ -14,7 +14,7 @@
 - [x] Software version 0.1.0 is available on GitHub and PyPI. PyPI trusted-publishing run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) uploaded wheel and source distribution successfully and generated a PyPI attestation.
 - [x] GitHub release `Software-v0.1.0` remains the immutable software release. The GitHub release API reports the curated ZIP as 790,598 bytes with SHA-256 `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`.
 - [x] Author confirms Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified; DOI is present in the manuscript, cover letter, README and `CITATION.cff`.
-- [x] Vancouver numerical in-text citations and numbered references used in the manuscript.
+- [x] Numbered square-bracket in-text citations and a numbered reference list aligned to the published JORS Software Metapaper sample.
 - [x] Five provisional reviewer candidates and public profile sources documented. They are not conflict-cleared.
 - [x] Technical/provenance rights assessment documented in `JORS_RIGHTS_REVIEW.md`; it does not claim blanket legal clearance.
 - [x] Cover letter and itemized handoff checklist prepared.
@@ -47,7 +47,7 @@ The most recent checks must be read against the exact final branch head after th
 | Public archive with persistent identifier | Zenodo DOI author-confirmed; file checksum comparison pending |
 | Installation and versioning | PyPI 0.1.0 published; independent post-publication install smoke test recommended |
 | JORS Software Metapaper structure | Drafted |
-| Vancouver references | Applied in Markdown; final template proofing pending |
+| Citation/reference style | Numbered square-bracket citations and numbered references aligned to the official JORS sample; final template proofing pending |
 | Figures/tables | None currently included |
 | Five reviewer suggestions | Candidate pool prepared; author conflict/eligibility checks pending |
 | Cover letter | Draft prepared; final author approval and portal entry pending |
