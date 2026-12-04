@@ -39,7 +39,7 @@
     "file_size_bytes": 790598,
     "expected_sha256": "c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34",
     "source": "https://github.com/AssayFlux/Molecularis/releases/download/Software-v0.1.0/molecularis-software-release-0.1.0.zip",
-    "doi": "Do not reuse the provisional DOI in older manuscript metadata unless Zenodo confirms it belongs to this deposit. Let Zenodo assign a DOI or reserve one in the authenticated draft deposit.",
-    "publish": "Do not publish until the uploaded file checksum matches expected_sha256 and all metadata has been checked by the author."
+    "doi": "Author confirms the existing verified Zenodo DOI is https://doi.org/10.5281/zenodo.24818428. Retain this DOI; do not mint a replacement. Independently compare the deposited file SHA-256 with expected_sha256.",
+    "publish": "The author reports the record is published and DOI verified. Confirm public metadata and compare the deposited file checksum before JORS submission."
   }
 }
