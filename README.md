@@ -127,13 +127,15 @@ The required input fields are capability-specific; inspect the capability contra
 
 ## Engineering verification
 
-The latest verified code checkpoint before this documentation cleanup was `5c6d0338992b456f98eb6bd79305611ff5e425d3` on `Publication/Software/001`:
+The latest verified software/code checkpoint is `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` on `Publication/Software/001`:
 
-- [Engine CI run #47266668512](https://github.com/AssayFlux/Molecularis/actions/runs/47266668512): **13/13 jobs passed**.
-- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47266668578](https://github.com/AssayFlux/Molecularis/actions/runs/47266668578): passed on the same commit.
+- [Engine CI run #47270044869](https://github.com/AssayFlux/Molecularis/actions/runs/47270044869): **14/14 jobs passed**, including package build, seven optional profiles, Python 3.10–3.12 compatibility and Node 22 worker tests.
+- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47270044826](https://github.com/AssayFlux/Molecularis/actions/runs/47270044826): passed on the same commit; its 14-file evidence manifest verifies exactly.
 - Full all-extras repository suite: **1,032 passed, 0 skipped**; four Biotite warnings were emitted.
 - Focused A–N and analytic/reference evaluation: **162 passed** (145 domain checks and 17 analytic/reference checks).
 - Measured package coverage: **83.34%**.
+- Commit-pinned evidence archive: **25/25** files covered by its SHA256 manifest; independent reproduction archive: **14/14** files covered.
+- Declared-dependency SPDX artifact: 27 records, with license fields left as `NOASSERTION` (not legal clearance).
 - All seven optional-profile installation/test jobs and their strict vulnerability-audit steps passed.
 - Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12.
 
@@ -150,6 +152,7 @@ Successful execution, a passing test, a generated candidate or a service registr
 This branch is being prepared for a **software-only** release. No manuscript, preprint or journal submission is part of this release. See:
 
 - [Software release preparation index](docs/publication/README.md)
+- [Deep audit — 2026-12-04](docs/publication/DEEP_AUDIT_2026-12-04.md)
 - [Release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md)
 - [Dependency and third-party license review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md)
 - [Zenodo software archive guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md)

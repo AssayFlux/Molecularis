@@ -17,7 +17,7 @@ The core distribution boundary is therefore clearer than the repository-wide lic
 
 ## Direct optional dependencies observed in CI
 
-Versions below are the direct package versions observed in the isolated profile runs for code checkpoint `5c6d0338992b456f98eb6bd79305611ff5e425d3`.
+Versions below are the direct package versions observed in the isolated profile runs for code checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c`.
 
 | Package | Extra | Observed version | Preliminary license evidence | Remaining inspection |
 |---|---|---:|---|---|
@@ -35,9 +35,9 @@ These are preliminary pointers, not normalized legal determinations. No optional
 
 ## CI evidence and SBOM limitations
 
-- Engine CI [#47266668512](https://github.com/AssayFlux/Molecularis/actions/runs/47266668512) passed all seven optional-profile install/test jobs. Each profile's `pip-audit --strict` step passed with no known vulnerability finding reported by that tool at run time.
+- Engine CI [#47270044869](https://github.com/AssayFlux/Molecularis/actions/runs/47270044869) passed all seven optional-profile install/test jobs. Each profile's `pip-audit --strict` step passed with no known vulnerability finding reported by that tool at run time.
 - Per-profile freeze and SPDX environment inventories were generated. They include Python distributions and runner/native packages; their SPDX `licenseDeclared` / `licenseConcluded` values remain `NOASSERTION`.
-- The previously checked-in `sbom/source-dependencies.spdx.json` was found to contain a stale Android/Gradle/Kotlin toolchain inventory unrelated to the current Python software package. It has been removed from the publication branch. CI now generates a fresh declared-dependency SPDX inventory from the current `pyproject.toml` and validation requirements.
+- The previously checked-in `sbom/source-dependencies.spdx.json` contained a stale Android/Gradle/Kotlin toolchain inventory unrelated to the current Python software package and has been removed. CI now generates a fresh declared-dependency SPDX inventory from the current `pyproject.toml` and validation requirements; the latest inventory contains 27 records and no retired Android/Gradle/Kotlin entries.
 - The generated source inventory records declared dependency constraints, not resolved transitive packages, exact artifact hashes, native binaries or legal license conclusions.
 - `pip-audit` is a vulnerability audit, not a license audit.
 - A source/environment SBOM is not a substitute for examining exact package archives, native libraries, copyright notices and redistribution conditions.
@@ -64,4 +64,4 @@ The public source tree also contains service manifests, catalogs, schemas, tests
 4. Add or retain required third-party notices and attribution in every distribution that actually redistributes the component.
 5. Obtain qualified legal review if compatibility or attribution obligations remain uncertain.
 
-**Release gate: OPEN.** This file is an engineering/provenance inventory, not a legal opinion. Do not claim blanket Apache-2.0 coverage for third-party software or data.
+**Distribution decision:** the current wheel, sdist and curated ZIP do not bundle optional dependency code or native binaries. Exact transitive/native license review is therefore not a technical blocker to publishing these core artifacts, provided each optional package remains separately installed and its own license is respected. This review remains OPEN for any future bundled installer/binary or blanket claim that all extras are Apache-2.0. This file is an engineering/provenance inventory, not a legal opinion. Do not claim blanket Apache-2.0 coverage for third-party software or data.

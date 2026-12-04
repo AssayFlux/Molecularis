@@ -18,7 +18,7 @@ If any gate remains open, do not publish the Zenodo record or create a public DO
 
 ## Curated archive
 
-The CI package-build job runs `scripts/publication/build_software_release_bundle.py`. It creates `molecularis-software-release-<version>.zip` containing:
+The CI package-build job runs `scripts/publication/build_software_release_bundle.py`. The verified checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` built artifact `molecularis-package-build` (workflow run #47270044869, artifact ID 15810945996); the curated ZIP contains 13 payload entries and all 13 checksum entries verify. The archive contains:
 - a purpose-written archive README;
 - the version-matched wheel and source distribution;
 - LICENSE, THIRD_PARTY_NOTICES, CITATION.cff and .zenodo.json;
@@ -63,4 +63,4 @@ Use a manual Zenodo software deposit for the curated ZIP rather than relying on 
 
 ## Current status
 
-No immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Rights/provenance review, exact optional dependency license review, final archive rebuild, repository description correction, final tag CI and user-authenticated Zenodo publication remain outstanding. Manuscript, journal/preprint policy and broad scientific validation are deferred and are not software-only release gates.
+No immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Repository description correction, default-branch decision, final immutable tag/GitHub Release and user-authenticated Zenodo publication remain outstanding. Exact optional dependency license review remains open for any future bundling; the current core artifacts do not bundle those dependencies. Manuscript, journal/preprint policy and broad scientific validation are deferred and are not software-only release gates.

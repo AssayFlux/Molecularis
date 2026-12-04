@@ -44,7 +44,7 @@ The manifest does not hash itself. Verify the outer download checksum separately
 
 ## Engineering evidence and limitations
 
-The pre-documentation code checkpoint `5c6d0338992b456f98eb6bd79305611ff5e425d3` passed Engine CI (13/13 jobs) and an independent Ubuntu 24.04 / Python 3.12 reproduction. The all-extras test report recorded 1,032 repository tests passed with zero skips, 162 focused A–N/reference checks and 83.34% coverage. These are engineering results, not broad scientific validation. CI metadata explicitly records `scientific_validation: false`.
+The software checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` passed Engine CI (14/14 jobs) and an independent Ubuntu 24.04 / Python 3.12 reproduction. The all-extras test report recorded 1,032 repository tests passed with zero skips, 162 focused A–N/reference checks, 83.34% coverage and passing Node 22 worker contract tests. The evidence archives' 25-file and 14-file checksum manifests both verify completely. These are engineering results, not broad scientific validation. CI metadata explicitly records `scientific_validation: false`.
 
 The software does not claim general biological or clinical validity, diagnostic capability, medical readiness, security certification or performance superiority. One documented synthetic sequence-alignment benchmark found Molecularis slower than Biopython on the tested workload.
 

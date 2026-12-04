@@ -7,4 +7,4 @@ The CI workflow generates two distinct SPDX inventories:
 
 These inventories answer different questions. Neither is a final legal clearance or a file-level redistribution audit. Current SPDX license fields may be `NOASSERTION`; do not treat package metadata or `pip-audit` output as a license determination. Exact package archives, native libraries, notices, data and artwork still require separate review.
 
-The old checked-in `source-dependencies.spdx.json` was removed because it contained a stale Android/Gradle/Kotlin inventory unrelated to the current Python package. Use the artifacts generated from the current commit and retain their commit/run metadata.
+The latest generated declared-dependency inventory for code checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` contains 27 package records and no Android/Gradle/Kotlin entries. The old checked-in `source-dependencies.spdx.json` was removed because it contained a stale Android/Gradle/Kotlin inventory unrelated to the current Python package. Use the artifacts generated from the current commit and retain their commit/run metadata.

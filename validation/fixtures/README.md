@@ -24,9 +24,13 @@ The Molecularis fixture files have the same Git blob IDs and byte sizes as those
 
 The underlying 1IEP structural entry is the C-Abl kinase domain / STI-571 complex: https://www.rcsb.org/structure/1IEP. RCSB PDB archive data is CC0 1.0 under its usage policy. The fixture files are upstream-prepared PDBQT examples, not raw PDB archive files. Molecularis does not claim to have independently reproduced their preparation.
 
-## Synthetic examples
+## Synthetic and project-authored examples
 
-Sequence and structure examples under `sequence/` and `services/*/data/` are project test/example material unless their individual file says otherwise. In particular, the sequence service examples and synthetic structure fixture explicitly identify themselves as synthetic and make no biological-reference claim.
+- `sequence/synthetic-reference.fasta` and `services/sequence/data/example-sequences.json` are project-authored synthetic sequence fixtures; they are not biological reference records.
+- `services/structure/data/synthetic-structure.json` explicitly identifies itself as a synthetic fixture and makes no biological-reference claim.
+- `services/molecular/data/glycine-backbone-fragment.molecule.json` and `water.molecule.json` are project-authored illustrative molecular examples, not PDB-derived experimental structures or biological truth-set references.
+
+These files are test/example material only. Their presence does not establish experimental validity or a validated biological reference.
 
 ## Data license and citation
 
