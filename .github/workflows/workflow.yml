@@ -7,7 +7,7 @@ on:
         description: Immutable software release tag to publish
         required: true
         type: string
-        default: Software-v0.1.1
+        default: PyPI-v0.1.0
       confirm_publish:
         description: Type publish to authorize the upload in this workflow run
         required: true
@@ -30,8 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           case "$RELEASE_REF" in
-            Software-v0.1.1) ;;
-            *) echo "Only the reviewed Software-v0.1.1 tag is allowed by this release workflow." >&2; exit 1 ;;
+            PyPI-v0.1.0) ;;
+            *) echo "Only the reviewed PyPI-v0.1.0 tag is allowed by this release workflow." >&2; exit 1 ;;
           esac
       - uses: actions/checkout@v4
         with:
@@ -46,7 +46,7 @@ jobs:
           from pathlib import Path
           metadata = tomllib.loads(Path("pyproject.toml").read_text())["project"]
           assert metadata["name"] == "Molecularis", metadata["name"]
-          assert metadata["version"] == "0.1.1", metadata["version"]
+          assert metadata["version"] == "0.1.0", metadata["version"]
           print(f"Validated {metadata['name']} {metadata['version']}")
           PY
       - name: Build distributions
@@ -68,7 +68,7 @@ jobs:
               metadata_path = next(n for n in names if n.endswith(".dist-info/METADATA"))
               metadata = z.read(metadata_path).decode()
               assert "Name: Molecularis" in metadata
-              assert "Version: 0.1.1" in metadata
+              assert "Version: 0.1.0" in metadata
               assert any(n.endswith(".dist-info/licenses/LICENSE") for n in names)
               assert any(n.endswith(".dist-info/licenses/THIRD_PARTY_NOTICES.md") for n in names)
           with tar_open(sdists[0], "r:gz") as t:
@@ -76,7 +76,7 @@ jobs:
               assert any(n.endswith("/pyproject.toml") for n in names)
               assert any(n.endswith("/LICENSE") for n in names)
               assert any(n.endswith("/THIRD_PARTY_NOTICES.md") for n in names)
-          print("Molecularis 0.1.1 wheel and sdist structure verified.")
+          print("Molecularis 0.1.0 wheel and sdist structure verified.")
           PY
       - uses: actions/upload-artifact@v4
         with:
