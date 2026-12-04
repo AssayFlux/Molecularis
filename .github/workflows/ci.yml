@@ -270,6 +270,26 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  python-version-compatibility:
+    name: Core install compatibility (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install core package without optional extras
+        run: python -m pip install .
+      - name: Verify package import and CLI
+        run: |
+          python -c "import molecularis; print('Core import: PASS')"
+          molecularis --help
+
   scientific-optional-profiles:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -289,5 +309,16 @@ jobs:
         run: python -m pip freeze --exclude-editable > requirements-audit.txt
       - name: Audit resolved scientific profile dependencies
         run: pip-audit --strict -r requirements-audit.txt
+      - name: Capture optional-profile dependency inventory
+        run: |
+          mkdir -p artifacts/profile
+          python -m pip freeze --exclude-editable > artifacts/profile/requirements-freeze.txt
+          python scripts/generate_environment_sbom.py --output artifacts/profile/environment.spdx.json
       - name: Run profile tests
         run: pytest -ra
+      - name: Upload optional-profile inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-profile-${{ matrix.extra }}-inventory
+          path: artifacts/profile/*
+          if-no-files-found: error
