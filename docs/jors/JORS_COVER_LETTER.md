@@ -11,9 +11,9 @@ The software is publicly available under the Apache License 2.0 at https://githu
 
 The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. [Confirm before submission: This manuscript is original, has not been published previously, and is not under consideration by another journal.]
 
-I respectfully request a full waiver of the article processing charge. I am preparing this work without available publication funding or an institutional publication budget, and I cannot pay the APC. I would be grateful if the journal could consider the manuscript for a full waiver. I understand that a waiver is subject to the journal's policy and editorial approval.
+I respectfully request a full waiver of the article processing charge. I do not have publication funding available to pay the APC. I would be grateful if the journal could consider the manuscript for a full waiver. I understand that a waiver is subject to the journal's policy and editorial approval.
 
-Potential reviewers and their institutional contact details are provided in the submission system. [Confirm that all suggested reviewers are independent and have no conflicts of interest.]
+Five potential reviewers, with institutional contact details, will be entered in the submission system only after their expertise, independence and absence of conflicts of interest have been checked.
 
 Thank you for considering this submission.
 
