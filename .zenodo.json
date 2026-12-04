@@ -2,7 +2,7 @@
   "upload_type": "software",
   "title": "Molecularis: A Modular Foundation for Reproducible Scientific Computing",
   "version": "0.1.0",
-  "description": "Molecularis is a Python-first scientific-computing workbench that organizes fourteen molecular and life-science service areas around shared typed contracts, governed execution and provenance-bearing artifacts. The release includes source code, documentation and reproducibility materials. The published evaluation is limited to the stated software-engineering tests, seven bounded algorithmic/reference runners, synthetic demonstrations and two public PDB protein-sequence/length/molecular-mass records. It does not constitute general biological, clinical or platform-security validation; run metadata explicitly records scientific_validation=false. Known limitations and outstanding rights-review requirements are documented in the repository.",
+  "description": "Molecularis is a Python-first scientific-computing workbench that organizes fourteen molecular and life-science service areas around shared typed contracts, governed execution and provenance-bearing artifacts. The release includes source code, documentation and reproducibility materials. The published evaluation is limited to the stated software-engineering tests, seven bounded algorithmic/reference runners, synthetic demonstrations and two public PDB protein-sequence/length/molecular-mass records. It does not constitute general biological, clinical or platform-security validation; run metadata explicitly records scientific_validation=false. The software archive contains source and documentation only. Optional scientific dependencies are installed separately by users and are not bundled. Broad biological, clinical, security and scientific validation are not claimed; run metadata records scientific_validation=false. Third-party components retain their own licenses and notices.",
   "creators": [
     {
       "name": "Md Safarujjaman",
@@ -23,7 +23,7 @@
   "related_identifiers": [
     {
       "identifier": "https://github.com/AssayFlux/Molecularis",
-      "relation": "isSupplementTo",
+      "relation": "isIdenticalTo",
       "scheme": "url"
     }
   ]
