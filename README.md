@@ -149,7 +149,7 @@ Successful execution, a passing test, a generated candidate or a service registr
 
 ## Software release preparation
 
-This branch is being prepared for a **software-only** release. No manuscript, preprint or journal submission is part of this release. See:
+This branch is being prepared for a **software-only** release. No manuscript, preprint or journal submission is part of this release. The repository default remains `CORE`; this publication branch is intentionally separate and will not be merged as part of this release preparation. See:
 
 - [Software release preparation index](docs/publication/README.md)
 - [Deep audit — 2026-12-04](docs/publication/DEEP_AUDIT_2026-12-04.md)
