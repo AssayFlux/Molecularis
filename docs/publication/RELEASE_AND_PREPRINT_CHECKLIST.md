@@ -9,8 +9,8 @@
 - [x] Package metadata declares Python >=3.10 and no mandatory runtime dependencies; scientific integrations are optional extras.
 - [x] `pyproject.toml`, `CITATION.cff` and `.zenodo.json` agree on software title and version 0.1.0.
 - [ ] Update GitHub repository description to: “A modular Python scientific-computing workbench for reproducible computational biology and molecular-science workflows.” The current description still contains unsupported medical/clinical wording; this requires a manual repository setting change.
-- [ ] Decide whether to change the repository default branch from `CORE` to `Publication/Software/001`. The default branch is still `CORE`; no branch merge has been performed.
-- [ ] Freeze the final release version and one exact commit after the manual repository-visibility decision.
+- [x] Author decision confirmed: retain `CORE` as the default branch; keep `Publication/Software/001` separate. No merge or default-branch change.
+- [ ] Freeze the final release version and one exact commit after the final documentation and repository-description review; tag the publication branch without merging it.
 
 ## Engineering verification — latest software checkpoint
 
@@ -47,7 +47,7 @@
 - [x] Curated archive uses a separate README without links to omitted repository artwork.
 - [x] Historical manuscript, paper-scope and pre-test documents are marked deferred/historical and are not release deliverables.
 - [ ] Update GitHub repository description manually.
-- [ ] Confirm the intended default branch / repository landing page.
+- [x] Confirmed repository landing-page policy: `CORE` remains default; the publication branch is accessed directly.
 - [ ] Final manual link/content review against the exact immutable tag.
 
 ## Immutable release and archive
@@ -63,4 +63,4 @@
 
 P0 acceptance, broad biological/clinical validation, additional truth sets, scientific domain acceptance, P5 model training, manuscript formulation/citation review, journal eligibility and preprint policy are future research/paper tasks. They must not be represented as complete, but they do not block a carefully scoped software release.
 
-**Current decision: ENGINEERING/PACKAGE VERIFICATION PASSED; NOT YET PUBLISHED.** The current package artifacts are built and checksummed, and the exact software checkpoint passes all 14 CI jobs plus independent reproduction. Manual repository description/default-branch decisions, final immutable tag/GitHub Release and user-authenticated Zenodo publication remain outstanding. No tag, GitHub Release or DOI is claimed.
+**Current decision: ENGINEERING/PACKAGE VERIFICATION PASSED; branch policy confirmed (`CORE` remains default; publication branch stays separate); NOT YET PUBLISHED.** The current package artifacts are built and checksummed, and the exact software checkpoint passes all 14 CI jobs plus independent reproduction. Manual repository description/default-branch decisions, final immutable tag/GitHub Release and user-authenticated Zenodo publication remain outstanding. No tag, GitHub Release or DOI is claimed.
