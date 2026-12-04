@@ -127,19 +127,19 @@ The required input fields are capability-specific; inspect the capability contra
 
 ## Engineering verification
 
-The latest verified software/code checkpoint is `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c` on `Publication/Software/001`:
+The documentation-frozen publication candidate is commit `0a244a6ffbe458f2fe9a8481037fb58162fb11c3` on `Publication/Software/001`:
 
-- [Engine CI run #47270044869](https://github.com/AssayFlux/Molecularis/actions/runs/47270044869): **14/14 jobs passed**, including package build, seven optional profiles, Python 3.10–3.12 compatibility and Node 22 worker tests.
-- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47270044826](https://github.com/AssayFlux/Molecularis/actions/runs/47270044826): passed on the same commit; its 14-file evidence manifest verifies exactly.
-- Full all-extras repository suite: **1,032 passed, 0 skipped**; four Biotite warnings were emitted.
-- Focused A–N and analytic/reference evaluation: **162 passed** (145 domain checks and 17 analytic/reference checks).
-- Measured package coverage: **83.34%**.
-- Commit-pinned evidence archive: **25/25** files covered by its SHA256 manifest; independent reproduction archive: **14/14** files covered.
-- Declared-dependency SPDX artifact: 27 records, with license fields left as `NOASSERTION` (not legal clearance).
-- All seven optional-profile installation/test jobs and their strict vulnerability-audit steps passed.
-- Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12.
+- [Engine CI run #47276975942](https://github.com/AssayFlux/Molecularis/actions/runs/47276975942): **14/14 jobs passed**, including package build, seven optional profiles, Python 3.10–3.12 compatibility and Node 22 worker tests.
+- [Independent Ubuntu 24.04 / Python 3.12 reproduction #47276975981](https://github.com/AssayFlux/Molecularis/actions/runs/47276975981): passed on the same commit.
+- The code-level evaluation at checkpoint `af3c33f34cf7095fa93c7c4b98ab83c215d55a6c`: 1,032 repository tests passed, zero skipped; 162 focused A–N/reference checks passed; measured coverage 83.34%.
+- All seven optional-profile installation/test jobs and strict vulnerability-audit steps passed on the documentation-frozen commit.
+- Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12; Node 22 remote worker contract tests passed.
+- The latest CI run built the wheel, sdist and curated software-only archive. Its archive is retained as a temporary Actions artifact, not yet an immutable release attachment.
+- The declared-dependency SPDX artifact contains 27 package records; license fields are `NOASSERTION`, not legal clearance.
 
-These results are tied to the cited commit and workflow artifacts. The independent runner and synthetic/reference tests establish only their stated software behaviours, fixtures and tolerances. GitHub Actions artifacts are temporary evidence, not a persistent DOI archive.
+The latest documentation-frozen commit reran CI and independent reproduction after the branch-policy edits. Earlier code-level test counts and coverage are explicitly tied to their tested code checkpoint; do not present them as newly measured at the documentation-only commit.
+
+These results are engineering evidence, not broad scientific validation. The independent runner and synthetic/reference tests establish only their stated software behaviours, fixtures and tolerances. CI metadata records `scientific_validation: false`. GitHub Actions artifacts are temporary evidence, not a persistent DOI archive.
 
 ## Performance and limitations
 
