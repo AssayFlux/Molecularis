@@ -5,6 +5,7 @@ This directory contains the JORS-specific Software Metapaper preparation for Mol
 - [Manuscript](JORS_MANUSCRIPT.md)
 - [Cover letter](JORS_COVER_LETTER.md)
 - [Readiness checklist](JORS_SUBMISSION_READINESS.md)
+- [Provisional reviewer candidates](JORS_REVIEWER_CANDIDATES.md)
 
 Target journal: Journal of Open Research Software (JORS)  
 Article type: Software Metapaper  
