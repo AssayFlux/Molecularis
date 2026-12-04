@@ -127,7 +127,7 @@ The required input fields are capability-specific; inspect the capability contra
 
 ## Engineering verification
 
-The documentation-frozen publication candidate is commit `0a244a6ffbe458f2fe9a8481037fb58162fb11c3` on `Publication/Software/001`:
+The publication-branch release candidate is the exact commit pinned by the linked CI runs on `Publication/Software/001`:
 
 - [Engine CI run #47276975942](https://github.com/AssayFlux/Molecularis/actions/runs/47276975942): **14/14 jobs passed**, including package build, seven optional profiles, Python 3.10–3.12 compatibility and Node 22 worker tests.
 - [Independent Ubuntu 24.04 / Python 3.12 reproduction #47276975981](https://github.com/AssayFlux/Molecularis/actions/runs/47276975981): passed on the same commit.
