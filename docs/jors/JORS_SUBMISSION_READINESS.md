@@ -20,13 +20,16 @@
 
 - [x] Confirm the JORS preparation commit `3f9f8cc1a783747b3fac0bfed98d62d8c27717e6` passed Engine CI: run 1098 (`47314489923`), 14/14 jobs successful.
 - [x] Confirm the same preparation commit passed independent clean-runner reproduction: run 156 (`47314490091`), Ubuntu 24.04 / Python 3.12 successful.
-- [ ] Re-run/verify CI and reproduction against the final documentation commit after all manuscript edits; the above run evidence is tied to the stated preparation commit.
-- [ ] Review the manuscript against the official JORS DOCX or LaTeX template and export the required submission file (DOCX, or PDF plus source files).
+- [ ] Re-run/verify CI and reproduction against the final documentation commit after the latest manuscript, reviewer and demonstration-protocol edits; earlier passing evidence is tied to the exact commits stated above.
+- [x] Align the manuscript's main sections and Availability metadata fields with the published JORS Software Metapaper template (Overview, Availability, Reuse Potential; archive and code-repository metadata).
+- [ ] Compile and visually inspect the final submission file using the journal's downloadable Word or LaTeX template; retain the editable source and final DOCX/PDF. The repository currently contains the editable Markdown manuscript, not a compiled submission file.
 - [ ] Confirm the journal submission metadata and software archive agree on author affiliation. The currently published software metadata records **Independent Researcher**; the manuscript draft uses **AssayFlux, India** to reflect the author's stated preference. The Zenodo record metadata must be edited by its owner if the affiliation is to be changed; do not imply it has already changed.
 - [ ] Confirm the corresponding-author email address.
+- [ ] Confirm the manuscript funding statement (including whether any external funding supported development); the APC-waiver request is separate from research funding.
 - [x] Research five provisional reviewer candidates and record publicly listed institutional contact details and expertise in `JORS_REVIEWER_CANDIDATES.md`.
 - [ ] Author verifies no conflicts of interest, confirms journal eligibility, and selects the final five. Public contact details do not establish independence or availability.
-- [ ] Confirm any third-party permissions/attributions required for figures, datasets, code or other material. The dependency review is a technical inventory, not legal clearance.
+- [x] Inspect the Apache-2.0 project licence, `pyproject.toml`, `THIRD_PARTY_NOTICES.md`, optional dependency groups and identified fixture provenance. The technical inventory is documented; it explicitly does not claim legal clearance.
+- [ ] Complete exact-version third-party licence/notice review and author confirmation for all reused fixtures, datasets, bundled components and manuscript material. No figures are currently included.
 - [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
 - [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
 
@@ -35,6 +38,10 @@
 The official JORS instructions state that Software Metapapers describe publicly available research software, require a public repository deposit under an open license and a persistent identifier, and use the journal's software-paper template. The submission checklist asks for five potential reviewers, a cover letter, author permission, and agreement to APC terms; waiver requests must be made at submission. References use Vancouver numeric style.
 
 Official instructions: https://openresearchsoftware.metajnl.com/about/submissions
+
+## Branch-difference audit
+
+A comparison of `Publication/Journal/JORS/001` against `Software-v0.1.0` found 19 additional commits and no commits behind. The file-level diff is limited to CI workflow filters, citation metadata, README/JOSS audit material and JORS preparation documents; no Python source files or runtime implementation files were changed in this journal-preparation branch.
 
 ## Scope and claim controls
 
