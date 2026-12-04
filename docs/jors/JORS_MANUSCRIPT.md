@@ -2,7 +2,7 @@
 
 **Article type:** Software Metapaper  
 **Paper Authors:** Md Safarujjaman ([ORCID: 0009-0003-0132-332X](https://orcid.org/0009-0003-0132-332X))  
-**Paper Author Roles and Affiliations:** Software development, project maintenance and documentation — AssayFlux, India.  
+**Paper Author Roles and Affiliations:** Software development, project maintenance and documentation — Independent Researcher.  
 **Corresponding author:** Md Safarujjaman (contact email to be supplied in the journal submission system)
 
 ## Abstract
@@ -103,11 +103,11 @@ Molecularis integrates with and acknowledges the scientific software ecosystem o
 
 ## Funding statement
 
-Author confirmation is required before submission. The funding statement must disclose any financial support that contributed to the software or manuscript, including funder names and grant identifiers where applicable. The author's inability to pay the publication charge is addressed separately in the cover letter and does not establish that the research received no funding.
+The author must disclose any financial support that contributed to the software or manuscript, including funder names and grant identifiers where applicable. The author's inability to pay the publication charge is addressed separately in the cover letter and does not establish that the research received no funding. The final declaration requires author confirmation.
 
 ## Competing interests
 
-Author confirmation is required before submission. The author must declare any relevant competing interests or state that none exist.
+The author must declare any relevant competing interests or state that none exist. The final declaration requires author confirmation.
 
 ## References
 
