@@ -57,3 +57,10 @@ The publication manuscript, checklist and Zenodo deposit procedure were refreshe
 
 
 The preliminary dependency inventory is not a legal clearance; third-party license, data, model and bundled-asset review remains a release gate.
+
+
+## Latest consolidated verification — 2026-12-04
+
+Publication branch checkpoint `df56ef54bb8ee1abb99c8489b4326fac82d76df8` passed [Engine CI #960](https://github.com/AssayFlux/Molecularis/actions/runs/47254144957) (6/6 jobs) and [independent Ubuntu 24.04 / Python 3.12 reproduction #51](https://github.com/AssayFlux/Molecularis/actions/runs/47254145071). CI passed 1,032 tests with no skips, 162 focused A–N/reference checks and 83.3414% coverage. Independent reproduction passed 1,032 tests, 15/15 focused suites, seven reference checks and three demonstrations. The downloaded all-extras and independent ZIPs passed GitHub SHA-256 verification and internal manifests (19/19 and 14/14). The environment SPDX contains 1,310 packages, all license fields `NOASSERTION`; it is not legal clearance. These checks apply to the stated checkpoint only; the next documentation commit must be retested.
+
+**Still blocked:** third-party dependency/data/model/asset rights review; P0 acceptance and broader scientific validation; final manuscript citation-to-code and model-formulation review; target journal/preprint checks; immutable release tag/GitHub Release; Zenodo archive and DOI. No release or DOI has been created. See [release checklist](RELEASE_AND_PREPRINT_CHECKLIST.md).
