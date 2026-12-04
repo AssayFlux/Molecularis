@@ -126,4 +126,3 @@ The author declares no competing interests.
 
 4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261-72. doi:10.1038/s41592-019-0686-2.
 
-5. PROVISIONAL — verify the public Zenodo record, author/title/version metadata and deposited archive checksum before submission. Safarujjaman M. Molecularis: A Modular Foundation for Reproducible Scientific Computing (Version 0.1.0) [computer software]. Zenodo. 2026. doi:10.5281/zenodo.24818428.
