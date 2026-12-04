@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas share typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer without mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available on GitHub and PyPI under Apache-2.0 and archived in Zenodo (DOI: 10.5281/zenodo.24818428). Automated tests and clean-runner demonstrations provide engineering evidence, not broad scientific, biological, clinical or security validation. Molecularis provides a reusable foundation for inspectable computational workflows.
+Molecularis is an open-source Python workbench for composing molecular and life-science workflows. Fourteen service areas share typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer without mandatory runtime dependencies; optional integrations connect established scientific tools. Version 0.1.0 is available on GitHub and PyPI under Apache-2.0 and archived in Zenodo (DOI: 10.5281/zenodo.24818428). Automated tests and clean-runner demonstrations provide engineering evidence, not broad scientific, biological, clinical or security validation. Molecularis provides a reusable foundation for inspectable computational workflows. It is intended for researchers building transparent, extensible workflows across scientific domains.
 
 **Keywords:** research software; reproducible computing; computational biology; scientific workflows; software provenance; Python; modular architecture
 
@@ -23,7 +23,7 @@ The project contains fourteen service areas: Molecular, Sequence, Structure, Che
 
 Molecularis complements specialised software rather than attempting to reproduce all of its functionality. Biopython provides established data structures and algorithms for computational molecular biology (3), while SciPy provides a broad collection of numerical algorithms (4). Molecularis has a different emphasis: it supplies shared contracts, execution governance and artifact lineage around selected operations, and may call these specialist packages through optional integrations. It is therefore an orchestration and provenance layer for bounded workflows, not a replacement for the underlying scientific libraries; algorithms and reference methods remain attributable to their original implementations and literature.
 
-### Implementation and Architecture
+### Implementation and architecture
 
 Molecularis is implemented in Python. The supported core installation requires Python 3.10 or newer and declares no mandatory runtime dependencies. The Python import package and command-line entry point are both `molecularis`. The distribution is published on the Python Package Index (PyPI) as `Molecularis`, version 0.1.0. It can be installed with:
 
@@ -43,7 +43,7 @@ A Rulebook is an executable set of checks associated with an operation. It is no
 
 The fourteen service areas cover a deliberately bounded range of tasks. Examples include molecular graph representation; sequence parsing, transformation and alignment; structure parsing and geometric analysis; explicit chemical graph operations; genomic and omics data handling; reaction-network simulation; phylogenetic distance and tree operations; pharmacogenomic resource matching; synthetic cohort summaries; and workflow DAG execution. Some services connect to optional external packages or executables. The detailed service documentation identifies each supported operation, dependencies and exclusions.
 
-### Quality Control
+### Quality control
 
 Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. An earlier JORS preparation branch head `fb45f7ed726bf65021190c85f44bcfd1ed6e6e35` was also checked directly: Engine CI run [47334595374](https://github.com/AssayFlux/Molecularis/actions/runs/47334595374) completed successfully with all 14 jobs passing, and independent Ubuntu 24.04 / Python 3.12 reproduction run [47334595359](https://github.com/AssayFlux/Molecularis/actions/runs/47334595359) completed successfully. These runs are tied to that exact earlier JORS branch head; subsequent changes to manuscript and submission documentation require a fresh branch-head CI/reproduction run before submission. The author confirms that the Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified. The DOI identifies the software record; byte-for-byte identity of the deposited file and the GitHub release ZIP remains a separate integrity check. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
 
