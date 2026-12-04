@@ -15,13 +15,13 @@ Molecularis is an open-source Python workbench for composing and inspecting mole
 
 ### Introduction
 
-Computational research often combines tools developed for distinct scientific domains. Each tool may expose its own data structures, command-line conventions, dependency requirements and logging practices. Connecting these tools can create fragile scripts in which assumptions about input types, execution order and provenance are implicit. Reproducible computational research therefore depends not only on preserving source code, but also on documenting computational environments, inputs, outputs and the transformations linking them [1,2].
+Computational research often combines tools developed for distinct scientific domains. Each tool may expose its own data structures, command-line conventions, dependency requirements and logging practices. Connecting these tools can create fragile scripts in which assumptions about input types, execution order and provenance are implicit. Reproducible computational research therefore depends not only on preserving source code, but also on documenting computational environments, inputs, outputs and the transformations linking them (1, 2).
 
 Molecularis addresses this software-engineering problem for molecular and life-science workflows. It is explicitly designed to support reproducible research; it is not presented as a validated scientific model, a replacement for specialist domain packages or an autonomous discovery system. Its contribution is a common execution and artifact framework through which bounded domain operations can be registered, invoked and inspected.
 
 The project contains fourteen service areas: Molecular, Sequence, Structure, Chemistry, Protein, Genomics, DNA/RNA, Simulation, Kinetics, Omics, Phylogeny, Pharmacogenomics, Cohorts and Workflows. These areas have differing levels of implementation and external integration. Their inclusion in the architecture does not mean that every planned capability is complete or independently validated.
 
-Molecularis complements specialised software rather than attempting to reproduce all of its functionality. Biopython provides established data structures and algorithms for computational molecular biology [3], while SciPy provides a broad collection of numerical algorithms [4]. Molecularis has a different emphasis: it supplies shared contracts, execution governance and artifact lineage around selected operations, and may call these specialist packages through optional integrations. It is therefore an orchestration and provenance layer for bounded workflows, not a replacement for the underlying scientific libraries; algorithms and reference methods remain attributable to their original implementations and literature.
+Molecularis complements specialised software rather than attempting to reproduce all of its functionality. Biopython provides established data structures and algorithms for computational molecular biology (3), while SciPy provides a broad collection of numerical algorithms (4). Molecularis has a different emphasis: it supplies shared contracts, execution governance and artifact lineage around selected operations, and may call these specialist packages through optional integrations. It is therefore an orchestration and provenance layer for bounded workflows, not a replacement for the underlying scientific libraries; algorithms and reference methods remain attributable to their original implementations and literature.
 
 ### Implementation and Architecture
 
@@ -67,7 +67,7 @@ Important limitations remain. The service implementations have not all undergone
 
 **Archive**
 - Name: Zenodo
-- Persistent identifier listed in project metadata (public resolution and deposited-file SHA-256 pending verification): https://doi.org/10.5281/zenodo.24818428 [5]
+- Persistent identifier listed in project metadata (public resolution and deposited-file SHA-256 pending verification): https://doi.org/10.5281/zenodo.24818428 (5)
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Publisher: Md Safarujjaman (software archive depositor)
 - Version published: 0.1.0
@@ -118,12 +118,12 @@ The author declares no competing interests.
 
 ## References
 
-[1] Wilson, G., Aruliah, D.A., Brown, C.T., Chue Hong, N.P., Davis, M. and Guy, R.T. (2014) 'Best practices for scientific computing', *PLoS Biology*, 12(1), e1001745. DOI: https://doi.org/10.1371/journal.pbio.1001745
+1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. Best practices for scientific computing. PLoS Biol. 2014;12(1):e1001745. doi:10.1371/journal.pbio.1001745.
 
 [2] Wilkinson, M.D., Dumontier, M., Aalbersberg, I.J.J., Appleton, G., Axton, M. and Baak, A. (2016) 'The FAIR Guiding Principles for scientific data management and stewardship', *Scientific Data*, 3, 160018. DOI: https://doi.org/10.1038/sdata.2016.18
 
-[3] Cock, P.J.A., Antao, T., Chang, J.T., Chapman, B.A., Cox, C.J. and Dalke, A. (2009) 'Biopython: freely available Python tools for computational molecular biology and bioinformatics', *Bioinformatics*, 25(11), pp. 1422–1423. DOI: https://doi.org/10.1093/bioinformatics/btp163
+3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics. 2009;25(11):1422-3. doi:10.1093/bioinformatics/btp163.
 
-[4] Virtanen, P., Gommers, R., Oliphant, T.E., Haberland, M., Reddy, T. and Cournapeau, D. (2020) 'SciPy 1.0: fundamental algorithms for scientific computing in Python', *Nature Methods*, 17, pp. 261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
+4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261-72. doi:10.1038/s41592-019-0686-2.
 
-[5] PROVISIONAL — verify the public Zenodo record, author/title/version metadata and deposited archive checksum before submission. Safarujjaman, M. (2026) *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
+5. PROVISIONAL — verify the public Zenodo record, author/title/version metadata and deposited archive checksum before submission. Safarujjaman M. Molecularis: A Modular Foundation for Reproducible Scientific Computing (Version 0.1.0) [computer software]. Zenodo. 2026. doi:10.5281/zenodo.24818428.
