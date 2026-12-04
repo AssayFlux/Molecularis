@@ -1,0 +1,44 @@
+# Third-party dependency license review — preliminary inventory
+
+**Review date:** 2026-12-04  
+**Scope:** dependency declarations in `pyproject.toml` and the captured publication CI environment.  
+**Status:** preliminary technical inventory only; not legal advice and not a release clearance.
+
+## Project dependency structure
+
+The project declares no mandatory core runtime dependencies (`dependencies = []`). Scientific libraries are declared in optional extras, and development/test packages are separate. The CI SBOM is a runner-environment inventory, not a list of files bundled into the Molecularis source archive: it contains operating-system packages as well as Python distributions. A dependency being installed in CI does not mean its code is copied into or redistributed with Molecularis.
+
+## Direct optional dependencies
+
+| Package | Declared extra | Version in CI #955 freeze | Preliminary upstream license evidence | Follow-up |
+|---|---|---:|---|---|
+| PyTorch (`torch`) | model | 2.15.0 | PyPI reports a multi-license expression including Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, ISC, MIT and Zlib. | Inspect exact wheel/source distribution license files and bundled third-party notices for the selected platform. |
+| jsonschema (+ format extras) | agentics, dev | 4.26.0 | CI metadata indicates MIT; verify the tagged upstream source and the extra-format dependencies. | Record all transitive packages introduced by `[format]`. |
+| AutoDock Vina (`vina`) | docking | Not present in CI #955 freeze | Official Vina documentation and its LICENSE identify Apache License 2.0. | Test/install the pinned 1.2.7 package in an isolated environment and capture its actual dependency closure and notices. |
+| OpenMM (`openmm`) | md | Not present in CI #955 freeze | Upstream documents multiple licenses: API/reference/CPU portions under MIT; CUDA/OpenCL platform portions under LGPL, with additional component-specific terms. | Review the exact 8.6.1 wheel/source package, platform selected and included license files; do not summarize the whole package as MIT-only. |
+| Biopython | sequence | 1.88 | Upstream uses the Biopython License Agreement; some files are dual-licensed under that agreement or BSD-3-Clause. | Review the exact modules used, their file headers and required copyright/permission notices. |
+| Biotite | sequence | 1.6.0 | Upstream repository identifies BSD-3-Clause. | Preserve upstream copyright and license notices if redistributed. |
+| Parasail | sequence | 1.3.4 | CI distribution metadata says BSD, but the SBOM does not express a normalized SPDX identifier. | Verify exact upstream LICENSE and normalize the correct SPDX expression. |
+| pysam | genomics | 0.24.1 | PyPI identifies MIT for 0.24.1. | Review bundled HTSlib/samtools-related components and their notices in the actual wheel/sdist. |
+| RDKit | chemistry | 2026.9.3 | PyPI identifies BSD-3-Clause for this distribution version. | Review the exact distribution's third-party notices and bundled native components. |
+
+## Evidence and limitations
+
+- The current project metadata declares `dependencies = []`; all listed scientific dependencies are optional extras, with development/test tools in `dev`.
+- The CI #955 all-extras freeze records PyTorch 2.15.0, jsonschema 4.26.0, Biopython 1.88, Biotite 1.6.0, Parasail 1.3.4, pysam 0.24.1 and RDKit 2026.9.3. Vina 1.2.7 and OpenMM 8.6.1 are declared but were not present in that captured freeze.
+- The downloaded environment SPDX document contains 1,310 package records. All records have `licenseDeclared: NOASSERTION` and `licenseConcluded: NOASSERTION`. Some package `sourceInfo` fields contain unverified distribution metadata; they are not SPDX conclusions and must not be treated as legal clearance.
+- The separate checked-in source SBOM has 29 entries, 28 `NOASSERTION` and one Biopython-specific `LicenseRef`.
+- The publication CI environment includes system packages and build/test tools that are not necessarily distributed with Molecularis. A release-specific SBOM must be generated from the actual release archive and each supported installation profile, not inferred from the whole runner image.
+- The author confirmed ownership or permission for Molecularis-authored source contributions and included materials under the intended Apache-2.0 terms on 2026-12-04. This does not grant rights to third-party software, datasets, models, examples, logos, trademarks or other external materials.
+
+## Required closure actions
+
+1. Generate separate SBOMs for the source archive, core install, each optional extra and any distributable binary/wheel.
+2. Pin and install each optional extra in a clean environment; Vina and OpenMM need explicit runs because they were absent from CI #955's captured freeze.
+3. Verify each direct and transitive dependency against its exact version's upstream license file, package contents, bundled native libraries and notices. Normalize SPDX identifiers only after source verification.
+4. Review the Biopython License Agreement and module-level dual-license exceptions; review OpenMM's MIT/LGPL component boundaries and platform-specific terms.
+5. Audit datasets, model weights, examples, PDB fixtures, external adapters and any copied snippets independently, including source, attribution, redistribution and usage restrictions.
+6. Produce a release NOTICE/third-party attribution bundle where required and verify that the actual release archive contains the required texts.
+7. Obtain qualified legal review if there is uncertainty about compatibility or obligations before declaring the Apache-2.0 release cleared.
+
+**Release gate:** remains OPEN. Do not create or publish the immutable release until these actions are completed and the release-specific inventory is reviewed.
