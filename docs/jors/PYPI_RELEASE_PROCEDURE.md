@@ -1,49 +1,46 @@
-# PyPI release procedure — Molecularis 0.1.0
+# PyPI release record — Molecularis 0.1.0
 
 **PyPI distribution:** `Molecularis` (normalized project URL: `molecularis`)  
 **Python import / CLI:** `molecularis`  
 **Version:** `0.1.0`  
-**Source branch prepared:** `Publication/Software/002`  
+**Source-preparation branch:** `Publication/Software/002`  
 **Release tag:** `PyPI-v0.1.0`  
-**Corrected source commit:** `1f3465ea195ce721f8ed7830e001fe6d4b890c08`  
+**Reviewed source commit:** `1f3465ea195ce721f8ed7830e001fe6d4b890c08`  
 **Workflow:** `.github/workflows/workflow.yml`  
-**Status:** Corrected README metadata committed; replacement of the PyPI tag, workflow run, and upload verification remain pending.
+**Publication workflow run:** [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396)  
+**Status:** Published by GitHub Actions Trusted Publishing; upload success and PyPI attestation were recorded by the workflow. The workflow log is the primary evidence. A separate post-publication clean-environment installation smoke test remains recommended.
 
-## Identity and versioning
+## Published distribution
 
-The original Zenodo archive and Git tag `Software-v0.1.0` remain unchanged. The single intended PyPI release tag is `PyPI-v0.1.0`, and it must resolve to the corrected source commit shown above. The tag is being deliberately replaced because its previous target produced a failed strict Twine check. No `r1` or alternate release tag is used.
+The publication workflow built one wheel and one source distribution, ran strict Twine validation and package metadata checks, and uploaded both artifacts using PyPI Trusted Publishing (OIDC). The run reported HTTP 200 OK for both uploads and generated a PyPI publishing attestation.
 
-The source-preparation branch declares:
+- Project: https://pypi.org/project/molecularis/
+- Version: https://pypi.org/project/molecularis/0.1.0/
+- Install: `python -m pip install Molecularis==0.1.0`
+- Import / CLI: `molecularis`
 
-```toml
-[project]
-name = "Molecularis"
-version = "0.1.0"
-readme = { file = "README.md", content-type = "text/markdown" }
+PyPI normalizes the distribution name to lowercase; the declared project name remains `Molecularis`.
+
+## Release identity and separation
+
+The intended release tag is `PyPI-v0.1.0`, pinned to the reviewed source commit above. The GitHub software release tag `Software-v0.1.0` is a separate release identity and was not replaced by the PyPI tag. The PyPI release workflow is manually dispatched from `CORE` because GitHub requires the workflow definition to exist on the default branch.
+
+The source-preparation branch is `Publication/Software/002`. The JORS branch includes this procedure as submission evidence; it does not own or modify the PyPI publishing workflow.
+
+## Remaining verification
+
+Before journal submission, perform a fresh clean-environment installation from the published index:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install Molecularis==0.1.0
+python -c "import molecularis; print(molecularis.__file__)"
+molecularis doctor
+molecularis services
 ```
 
-The README is included as the package long description, with Markdown content type. The import package and console command remain `molecularis`. PyPI normalizes the distribution name to lowercase, so the project URL is https://pypi.org/project/molecularis/ and the install command is `python -m pip install molecularis==0.1.0`.
+On Windows, use the corresponding `.venv\\Scripts\\activate` activation command. Record the OS, Python version, command output and date in the submission evidence. A successful upload does not by itself prove that every downstream installation environment works.
 
-## Release gates
-
-1. Replace `PyPI-v0.1.0` so it points exactly to corrected source commit `1f3465ea195ce721f8ed7830e001fe6d4b890c08`.
-2. Verify the remote tag target before dispatch.
-3. Run the manually dispatched package workflow from the default branch `CORE`, using `release_ref=PyPI-v0.1.0` and `confirm_publish=publish`.
-4. Confirm the workflow verifies the exact commit, project identity/version and README metadata, builds one wheel and one source distribution, passes `twine check --strict`, and verifies long-description and licence metadata in both artifacts.
-5. Confirm the publish job succeeds using PyPI Trusted Publishing (OIDC).
-6. Verify the published project page, version, wheel and source distribution on PyPI. Only then update the manuscript to state that PyPI installation is available.
-
-## Trusted Publisher configuration
-
-- Owner: `AssayFlux`
-- Repository: `Molecularis`
-- Workflow filename: `workflow.yml`
-- GitHub environment: `pypi`
-
-Create the GitHub environment `pypi` if it does not exist. Optional required reviewers can provide a final manual gate. No long-lived PyPI API token should be stored in GitHub secrets.
-
-## Workflow safeguards
-
-The workflow is manually dispatched and accepts only `PyPI-v0.1.0`. It checks out that tag and independently verifies that HEAD equals the reviewed corrected source commit. It verifies package identity, version and README metadata, builds a wheel and source distribution, runs `twine check --strict`, verifies the built long description and licence files, and publishes through PyPI Trusted Publishing. The workflow is present on `CORE` because GitHub requires a manually dispatched workflow to exist on the default branch.
-
-A successful build job is not a publication. Do not claim PyPI availability until the publish job succeeds and https://pypi.org/project/molecularis/ lists version 0.1.0.
+Do not claim Conda availability. Optional scientific dependencies, external executables, datasets and model weights remain separately installed and retain their own licences.
