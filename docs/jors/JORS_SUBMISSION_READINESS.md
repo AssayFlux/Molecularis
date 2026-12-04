@@ -41,7 +41,7 @@ Official instructions: https://openresearchsoftware.metajnl.com/about/submission
 
 ## Branch-difference audit
 
-A comparison of `Publication/Journal/JORS/001` against `Software-v0.1.0` found 25 additional commits and no commits behind. The file-level diff is limited to CI workflow filters, citation metadata, README/JOSS audit material and JORS preparation documents; no Python source files or runtime implementation files were changed in this journal-preparation branch.
+A comparison of `Publication/Journal/JORS/001` against `Software-v0.1.0` shows the JORS branch is ahead and has no commits behind. The file-level diff is limited to CI workflow filters, citation metadata, README/JOSS audit material and JORS preparation documents; no Python source files or runtime implementation files were changed in this journal-preparation branch.
 
 ## Scope and claim controls
 
