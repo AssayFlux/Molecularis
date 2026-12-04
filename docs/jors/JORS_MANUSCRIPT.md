@@ -46,7 +46,7 @@ The fourteen service areas cover a deliberately bounded range of tasks. Examples
 
 ### Quality Control
 
-Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. During preparation of this metapaper, the JORS branch passed Engine CI (14 jobs; run 1115) and independent clean-runner reproduction (Ubuntu 24.04 / Python 3.12; run 173) on preparation commit `dcab3dcb888ed9842980489fb74b2cbd221ca222`. The later changes to author metadata and submission documentation do not alter software source or runtime files. The Zenodo DOI identifies the separately versioned 0.1.0 software archive. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
+Quality control combines automated tests, schema and registry checks, static checks, package-build tests, optional-dependency jobs and clean-runner demonstrations. On the immutable `Software-v0.1.0` release commit (`7451ef55952a44852fda24bd7cc43568948c7b7f`), the Engine CI workflow completed 14 of 14 jobs successfully and the independent Ubuntu 24.04 / Python 3.12 clean-runner reproduction completed successfully. During preparation of this metapaper, the JORS branch passed Engine CI (14 jobs; run 1115) and independent clean-runner reproduction (Ubuntu 24.04 / Python 3.12; run 173) on preparation commit `dcab3dcb888ed9842980489fb74b2cbd221ca222`. The latest JORS preparation commit (`e488fb0ce9ea7188a51c209bc63bebd1ddff9974`) also passed Engine CI (run 1123; 14/14 jobs successful; [workflow run](https://github.com/AssayFlux/Molecularis/actions/runs/47320852694)) and independent clean-runner reproduction (run 181; Ubuntu 24.04 / Python 3.12; [workflow run](https://github.com/AssayFlux/Molecularis/actions/runs/47320852528)). This commit changes manuscript and submission documentation only; it does not change software source or runtime files. The Zenodo DOI identifies the separately versioned 0.1.0 software archive. These records support engineering reproducibility claims only and should not be interpreted as scientific validation.
 
 The demonstration protocol includes a synthetic DNA sequence workflow that exercises artifact round-tripping and registered Sequence operations; an idealised first-order reaction A → B evaluated with a fixed-step fourth-order Runge–Kutta method and compared with its closed-form solution; and two synthetic cross-service artifact handoffs. The kinetics example checks numerical error and mass balance for the stated model. The cross-service examples check typed artifact contracts and provenance continuity. They do not establish biological validity, gene function, experimental kinetic accuracy or the correctness of caller-supplied scientific interpretations.
 
@@ -56,13 +56,13 @@ Important limitations remain. The service implementations have not all undergone
 
 ## (2) Availability
 
-**Operating system:** Cross-platform Python environment supported by Python 3.10 or newer. The repository's CI currently verifies Linux runners; other operating systems may require additional validation.
+**Operating system:** Linux is verified in continuous integration (Ubuntu 24.04). Windows and macOS compatibility have not been independently verified for this release.
 
-**Programming language:** Python 3.10 or newer. The repository also contains a Node.js worker component with its own tests; it is not required for the core Python installation.
+**Programming language:** Python 3.10 or newer. The repository also contains a separately tested Node.js worker component; Node.js is not required for the core Python installation.
 
-**Additional system requirements:** A standard computer capable of running Python. Memory, storage and processor requirements depend on the selected service, input size and optional integrations. GPU acceleration is not required for the core package.
+**Additional system requirements:** A standard computer capable of running a supported Python interpreter. No fixed minimum RAM, storage or processor specification has been established. Requirements depend on the selected service, input size and optional integrations. GPU acceleration is not required for the core package.
 
-**Dependencies:** No mandatory runtime dependencies for the core package. Optional dependency groups are declared in `pyproject.toml`. External executables, datasets and model weights are not bundled by default.
+**Dependencies:** The core package declares no mandatory runtime dependencies. Optional extras and their declared constraints are: `agentics` — `jsonschema[format]>=4.23,<5`; `model` — `torch>=2.4,<3`; `docking` — `vina==1.2.7`; `md` — `openmm==8.6.1`; `sequence` — `biopython>=1.83,<2`, `biotite>=1.0,<2`, `parasail>=1.3.4,<2`; `genomics` — `pysam>=0.22,<1`; and `chemistry` — `rdkit>=2023.9`. Optional packages, native libraries, external executables, datasets and model weights retain their own requirements and licences and are not bundled by default.
 
 **Software location**
 
@@ -80,6 +80,8 @@ Important limitations remain. The service implementations have not all undergone
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Versioned release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0
 - Date published: 04/12/26
+
+**Emulation environment:** Not applicable; Molecularis is distributed as a native Python package and does not require an emulator.
 
 **Language:** English (repository, software and supporting documentation).
 
