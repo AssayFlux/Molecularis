@@ -4,7 +4,7 @@
 **Preparation branch:** `Publication/Journal/JORS/001`  
 **Software version described:** 0.1.0  
 **Software DOI:** https://doi.org/10.5281/zenodo.24818428  
-**Status:** Checklist assessed against the exact author-provided JORS submission checklist (4 December 2026). Software evidence is strong, but package-registry distribution, exact-template export, final rights review and author-only declarations/approvals remain. Not submitted.
+**Status:** Checklist assessed against the exact author-provided JORS submission checklist (4 December 2026). Software evidence is strong. The author has authorized PyPI preparation/publication, declared the manuscript original (software release only on Zenodo), and accepted APC payment obligations if accepted and no waiver is granted. Package publication, exact-template export, final rights review, reviewer clearance and final submission approval remain. Not submitted.
 
 ## Completed in this branch
 
@@ -37,10 +37,10 @@
 - [ ] Complete exact-version third-party licence/notice review and author confirmation for all reused fixtures, datasets, bundled components and manuscript material. No figures are currently included.
 - [x] Draft a request for a full APC waiver in the cover letter, based on the author's stated inability to pay. This is a request only; the journal must approve it before publication can be treated as fee-free.
 - [ ] Author approves the final manuscript, author details, reviewer suggestions, cover letter and fee/waiver choice.
-- [ ] Author confirms the originality / not-under-consideration declaration before submission.
+- [x] Author confirms the manuscript is original and has not been published or submitted to another journal; the software release alone is published on Zenodo (DOI 10.5281/zenodo.24818428). The author must reconfirm the portal declaration at submission.
 - [ ] Author gives final permission to submit the manuscript and confirms all author/contributor attribution and all included material are accurate.
 - [ ] Author confirms the final five reviewer suggestions are independent, eligible and conflict-free under current JORS policy.
-- [ ] Author confirms the APC/waiver choice at submission; the drafted full-waiver request is not an approval or guarantee.
+- [x] Author accepts the journal's APC payment obligation if the manuscript is accepted and a waiver is not granted. A full-waiver request may still be made, but is not an approval or guarantee; confirm the final amount and payment terms in the journal portal before final submission.
 
 ## Official JORS submission checklist — item-by-item assessment
 
@@ -49,9 +49,9 @@ This section records the checklist text supplied by the author on 4 December 202
 | JORS requirement | Current assessment | Evidence / remaining action |
 |---|---|---|
 | Code is a substantive intellectual contribution | **Editorial decision** | Manuscript describes typed service contracts, capability registry, Rulebook-governed execution and provenance-bearing artifacts. Substantiveness is for JORS editors to assess; do not mark as guaranteed. |
-| Easy installation and versioning; preferably package registry | **Partially met** | Version 0.1.0 is tagged and archived; the documented Git-tag install is reproducible. The package is not yet published to PyPI, conda or another package registry. Publishing requires a registry account/authorization and a verified release upload. |
+| Easy installation and versioning; preferably package registry | **Partially met** | Version 0.1.0 is tagged and archived; the documented Git-tag install is reproducible. The package is not yet published to PyPI, conda or another package registry. The author has authorized publication. Publishing still requires an authorized PyPI account/token and a successful verified upload; no registry release is claimed yet. |
 | Conforms to article template; DOCX acceptable | **Not yet verified** | Current Markdown and earlier A4 proof are not an export from the current official template. Obtain the template, convert, and inspect the DOCX/PDF before submission. |
-| Original, not previously published or under consideration elsewhere | **Author confirmation required** | Cover letter still contains an explicit placeholder. Author must confirm truthfully before submission. |
+| Original, not previously published or under consideration elsewhere | **Author confirmed** | Author states the manuscript is original; only the software release is published on Zenodo. Cover letter declaration updated; author must still verify the portal statement at submission. |
 | Tables/figures referenced; tables in text; figure files supplementary | **No figures or tables currently included** | Manuscript currently contains neither a numbered table nor a figure. No supplementary figure upload is therefore indicated. If any are added, cite each in the body and follow placement/file rules. |
 | Figure resolution and file size/format | **Not applicable at present** | No figure files are included. Any later figure must be at least 150 dpi (300 dpi preferred), no more than 20 MB, and in an accepted format; retain the original editable source. |
 | Author Guidelines style and bibliography | **Partially met** | Numbered Vancouver-style references and DOI URLs are present. Final formatting still needs comparison against the current template and author guidelines after template conversion. |
@@ -60,11 +60,11 @@ This section records the checklist text supplied by the author on 4 December 202
 | Five potential peer reviewers in Comments for the Editor | **Candidates prepared; author clearance outstanding** | Five names and institutional email addresses are recorded in docs/jors/JORS_REVIEWER_CANDIDATES.md. Author must verify eligibility and conflicts, then enter the final five in the portal's Comments for the Editor field. |
 | Cover letter in Comments to the Editor | **Draft prepared; portal placement outstanding** | docs/jors/JORS_COVER_LETTER.md is drafted. It must be pasted/uploaded in the portal's Comments to the Editor area as the system requires; the originality placeholder must first be resolved. |
 | All authors gave permission and meet authorship guidelines | **Author confirmation required** | One author is listed. The author must confirm the author/contributor attribution and permission statement at submission. |
-| Agree to APC payment terms; waiver request at submission | **Author decision required** | Full-waiver request drafted. The author must read and decide whether to accept the journal's payment terms if no waiver is granted. No acceptance of payment terms is recorded or made on the author's behalf. The waiver is not guaranteed unless granted in writing. |
+| Agree to APC payment terms; waiver request at submission | **Author accepted obligation** | Author explicitly accepts APC payment obligations if accepted and a waiver is not granted. A full-waiver request can still be submitted, but remains subject to written journal approval. Confirm the actual fee and payment terms in the portal before final submission. |
 
 ### Release and package-installation follow-up
 
-The current installation command installs the immutable Git tag directly from GitHub, so it is versioned and reproducible, but this does not satisfy the strongest package-registry interpretation of the JORS checklist. Do not claim PyPI/conda availability until a real registry release exists. Before attempting publication, verify the normalized distribution name, build wheel and source distribution from the tagged source, test installation in a clean environment, inspect package contents and metadata, and obtain the author's explicit authorization to publish to the selected registry.
+The current installation command installs the immutable Git tag directly from GitHub, so it is versioned and reproducible, but this does not satisfy the strongest package-registry interpretation of the JORS checklist. Do not claim PyPI/conda availability until a real registry release exists. Before attempting publication, verify the normalized distribution name, build wheel and source distribution from the tagged source, test installation in a clean environment, inspect package contents and metadata, and the author has explicitly authorized PyPI publication; obtain an authorized PyPI account/token and verify the upload before claiming registry availability.
 
 ## Journal requirements checked
 
