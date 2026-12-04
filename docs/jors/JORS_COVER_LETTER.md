@@ -9,7 +9,7 @@ Please consider the enclosed Software Metapaper describing Molecularis, an open-
 
 The software is publicly available under the Apache License 2.0 at https://github.com/AssayFlux/Molecularis. The version described in the manuscript is 0.1.0, archived on Zenodo at https://doi.org/10.5281/zenodo.24818428. The manuscript describes the architecture, implementation, quality-control evidence, availability and potential reuse of the software. It distinguishes engineering verification and synthetic demonstrations from scientific validation and explicitly documents the project's current limitations.
 
-The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. The author confirms that this manuscript is original, has not been published previously, and is not under consideration by another journal.
+The manuscript is intended for the Software Metapaper section. It is not a report of new empirical scientific results. [Author confirmation required before submission: This manuscript is original, has not been published previously, and is not under consideration by another journal.]
 
 I respectfully request a full waiver of the article processing charge. I do not have publication funding available to pay the APC. I would be grateful if the journal could consider the manuscript for a full waiver. I understand that a waiver is subject to the journal's policy and editorial approval.
 
