@@ -2,7 +2,7 @@ name: Molecularis Independent Reproducibility
 
 on:
   push:
-    branches: ["Publication/Software/001"]
+    branches: ["Publication/Software/001", "Publication/Journal/JORS/001"]
     tags: ["Software-v*"]
   pull_request:
     branches: ["Publication/Software/001"]
