@@ -25,7 +25,7 @@ Molecularis complements specialised software rather than attempting to reproduce
 
 ### Implementation and Architecture
 
-Molecularis is implemented in Python. The supported core installation requires Python 3.10 or newer and declares no mandatory runtime dependencies. The Python import package and command-line entry point are both `molecularis`. The project’s corrected PyPI distribution identity is `Molecularis`; version 0.1.1 is being prepared under that name. The archived 0.1.0 source release remains immutable and can be installed directly from its tag with:
+Molecularis is implemented in Python. The supported core installation requires Python 3.10 or newer and declares no mandatory runtime dependencies. The Python import package and command-line entry point are both `molecularis`. The project’s corrected PyPI distribution identity is `Molecularis`; version 0.1.0 is being prepared under that name. The archived 0.1.0 source release remains immutable and can be installed directly from its tag with:
 
 ```bash
 python -m venv .venv
@@ -89,7 +89,7 @@ Important limitations remain. The service implementations have not all undergone
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
 **List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
-The software archive is version-specific and citable. Version 0.1.0 remains the Zenodo-archived release; the corrected PyPI distribution name `Molecularis` is being prepared for version 0.1.1 and must not be described as available until its publication is verified. The journal article, if accepted, will have its own publication record and DOI; the Zenodo DOI above identifies the software release, not a peer-reviewed article.
+The software archive is version-specific and citable. Version 0.1.0 remains the Zenodo-archived release; the corrected PyPI distribution name `Molecularis` is being prepared for version 0.1.0 and must not be described as available until its publication is verified. The journal article, if accepted, will have its own publication record and DOI; the Zenodo DOI above identifies the software release, not a peer-reviewed article.
 
 ## (3) Reuse Potential
 
