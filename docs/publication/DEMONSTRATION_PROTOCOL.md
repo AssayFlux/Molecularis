@@ -1,8 +1,8 @@
 # Paper 01 — reproducible demonstration protocol
 
-**Status (2026-12-03):** three clean-checkout demonstrations passed on both maintained branches. Publication run [47091286742](https://github.com/AssayFlux/Molecularis/actions/runs/47091286742) tested commit `089d47cca37aec72e58d1da505c1ddd1df28e03a`; CORE run [47091267027](https://github.com/AssayFlux/Molecularis/actions/runs/47091267027) tested commit `4d7c33dc1fae14eea959804380161a40c8d75fa1`. The all-optional evidence artifacts contain the three JSON demonstration outputs and SHA-256 manifest. The two earlier owner-run Termux records remain historical evidence only. The immutable release tag and DOI archive are still pending.
+**Status (2026-12-04):** three clean-checkout demonstrations and cross-domain artifact handoffs passed in the release-pinned Engine CI run on commit `7451ef55952a44852fda24bd7cc43568948c7b7f` (run [47279275127](https://github.com/AssayFlux/Molecularis/actions/runs/47279275127)); the independent Ubuntu 24.04 / Python 3.12 reproduction also passed (run [47279275075](https://github.com/AssayFlux/Molecularis/actions/runs/47279275075)). The release was published as `Software-v0.1.0` and archived on Zenodo: https://doi.org/10.5281/zenodo.24818428. The run artifacts include the demonstration outputs, environment records and SHA-256 manifest. The earlier owner-run Termux records remain historical evidence only.
 
-**Rule:** every final publication claim must be regenerated from the exact immutable release commit after the release tag is created.
+**Rule:** publication claims must remain tied to the immutable release commit and its archived evidence; any later source-code change requires a new versioned release and fresh evidence.
 
 ## Demonstration A — sequence artifact and Rulebook operations
 
@@ -35,7 +35,7 @@ These are deterministic sequence-format/translation fixtures. They do not establ
 3. Artifact ID, SHA-256, schema, media type and round-trip result are in the demo JSON and SHA-256 manifest.
 4. Standard genetic-code table parity passed against Biopython; the demo still uses an explicitly selected table and does not infer organism or gene context.
 
-**Still required after release tagging:** rerun the demonstration from the exact tagged commit and archive the final release bundle persistently.
+**Completed for version 0.1.0:** the clean-checkout demonstrations ran on the immutable release commit, and the release archive and evidence are available through the Zenodo record and linked GitHub Actions artifacts.
 
 ## Demonstration B — first-order reaction kinetics
 
