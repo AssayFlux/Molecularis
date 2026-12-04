@@ -72,7 +72,7 @@ Important limitations remain. The service implementations have not all undergone
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Publisher: Md Safarujjaman (software archive depositor)
 - Version published: 0.1.0
-- Date published: 04 December 2026
+- Date published: 04/12/26
 
 **Code repository**
 - Name: GitHub
