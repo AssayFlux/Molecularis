@@ -1,3 +1,5 @@
+> **Software release scope:** Molecularis is currently being prepared as a software-only release. Successful engineering tests do not establish broad biological or clinical validity. No medical/clinical use, diagnostic capability, security certification or scientific validation is claimed; CI evidence records `scientific_validation: false`. Optional third-party engines and packages retain their own licenses and must be installed separately.
+
 <!-- Molecularis | AssayFlux -->
 
 <p align="center">
