@@ -44,6 +44,7 @@ The CI evidence metadata explicitly sets `scientific_validation: false`. Enginee
 7. [Manuscript working draft](MANUSCRIPT_DRAFT.md)
 8. [Release and preprint checklist](RELEASE_AND_PREPRINT_CHECKLIST.md)
 9. [Zenodo DOI deposit procedure](ZENODO_DOI_DEPOSIT_GUIDE.md)
+10. [Preliminary third-party dependency license inventory](DEPENDENCY_LICENSE_REVIEW.md)
 
 ## Release gate
 
@@ -53,3 +54,6 @@ Do not describe Molecularis as released or archived until an approved immutable 
 ## Documentation refresh verification note
 
 The publication manuscript, checklist and Zenodo deposit procedure were refreshed after CI #948 and independent reproduction #39. The CI #948 / #39 results apply to commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a`, not to subsequent documentation commits. Re-run the publication CI and independent reproduction on the current branch head before freezing a release candidate.
+
+
+The preliminary dependency inventory is not a legal clearance; third-party license, data, model and bundled-asset review remains a release gate.
