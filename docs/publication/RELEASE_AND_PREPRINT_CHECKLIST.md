@@ -65,3 +65,7 @@
 P0 acceptance, broad biological/clinical validation, additional truth sets, scientific domain acceptance, P5 model training, manuscript formulation/citation review, journal eligibility and preprint policy are future research/paper tasks. They must not be represented as complete, but they do not block a carefully scoped software release.
 
 **Current decision: RELEASE CANDIDATE VERIFIED; NOT YET PUBLISHED.** The publication-branch head pinned by the latest successful runs passes Engine CI (14/14) and independent reproduction. Repository description is verified. `CORE` remains default and the publication branch remains separate. The owner still needs to create the immutable tag; tagged CI, GitHub Release, Zenodo deposit and DOI remain outstanding. No tag, GitHub Release or DOI is claimed.
+
+### Existing tag warning (checked 2026-12-04)
+
+The GitHub Release was deleted by the repository owner, but the Git ref `refs/tags/v0.1.0` still exists and resolves to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`, not the publication branch. Deleting a GitHub Release does not delete its Git tag. Do not create a new release from this existing tag. Before publication, either delete the stale tag in GitHub and then create the intended tag at the approved publication-branch commit, or choose a distinct release tag and keep package metadata version 0.1.0 only if the release naming policy permits it. Verify the tag ref SHA directly before creating the GitHub Release.
