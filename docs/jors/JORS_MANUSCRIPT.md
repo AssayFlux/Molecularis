@@ -7,7 +7,7 @@
 
 ## Abstract
 
-Molecularis is an open-source Python workbench for composing and inspecting molecular and life-science workflows. It organises fourteen service areas around shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect selected established scientific tools. Version 0.1.0 is archived on Zenodo and released under Apache-2.0. Automated tests, continuous integration and clean-runner demonstrations provide engineering evidence for selected operations and reproducibility mechanisms. They do not establish broad scientific, biological, clinical or security validation. Molecularis offers an extensible foundation for researchers needing traceable, inspectable computational workflows.
+Molecularis is an open-source Python workbench for composing and inspecting molecular and life-science workflows. It organises fourteen service areas around shared typed contracts, a capability registry, a local Rulebook-governed runtime and provenance-bearing artifacts. The core package supports Python 3.10 or newer and has no mandatory runtime dependencies; optional integrations connect selected established scientific tools. Version 0.1.0 is distributed through GitHub and PyPI under Apache-2.0; the Zenodo DOI recorded in the project metadata remains subject to final public-record and archive-integrity verification. Automated tests, continuous integration and clean-runner demonstrations provide engineering evidence for selected operations and reproducibility mechanisms. They do not establish broad scientific, biological, clinical or security validation. Molecularis offers an extensible foundation for researchers needing traceable, inspectable computational workflows.
 
 **Keywords:** research software; reproducible computing; computational biology; scientific workflows; software provenance; Python; modular architecture
 
@@ -33,7 +33,7 @@ molecularis doctor
 molecularis services
 ```
 
-The version-specific source archive remains available from the immutable `Software-v0.1.0` GitHub release and the Zenodo record.
+The version-specific source archive is available from the immutable `Software-v0.1.0` GitHub release. The Zenodo DOI listed in the project metadata must be confirmed as a public record containing the matching version 0.1.0 archive before this manuscript is submitted.
 
 Development installation and tests are documented in the repository README. Optional extras are provided for Agentics/schema validation, machine-learning integration, docking, molecular dynamics, sequence analysis, genomics and chemistry. These extras are installed separately; they are not mandatory components of the core package. External executables, reference datasets and model weights may require separate installation and licensing.
 
@@ -67,7 +67,7 @@ Important limitations remain. The service implementations have not all undergone
 
 **Archive**
 - Name: Zenodo
-- Persistent identifier: https://doi.org/10.5281/zenodo.24818428 [5]
+- Persistent identifier listed in project metadata (public resolution and deposited-file SHA-256 pending verification): https://doi.org/10.5281/zenodo.24818428 [5]
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Publisher: Md Safarujjaman (software archive depositor)
 - Version published: 0.1.0
@@ -94,7 +94,7 @@ Important limitations remain. The service implementations have not all undergone
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
 **List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
-The software archive is version-specific and citable. Version 0.1.0 is available from Zenodo and as the `Molecularis` distribution on PyPI. The PyPI project page is https://pypi.org/project/Molecularis/0.1.0/. The journal article, if accepted, will have its own publication record and DOI; the Zenodo DOI above identifies the software release, not a peer-reviewed article.
+The GitHub release and PyPI distribution identify version 0.1.0. The Zenodo DOI above is intended to identify the software release, not a peer-reviewed article; its public resolution, metadata and deposited-file hash must be verified before submission. Until that check is complete, the Zenodo archive should not be described as confirmed or submission-ready.
 
 ## (3) Reuse Potential
 
@@ -126,4 +126,4 @@ The author declares no competing interests.
 
 [4] Virtanen, P., Gommers, R., Oliphant, T.E., Haberland, M., Reddy, T. and Cournapeau, D. (2020) 'SciPy 1.0: fundamental algorithms for scientific computing in Python', *Nature Methods*, 17, pp. 261–272. DOI: https://doi.org/10.1038/s41592-019-0686-2
 
-[5] Safarujjaman, M. (2026) *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
+[5] PROVISIONAL — verify the public Zenodo record, author/title/version metadata and deposited archive checksum before submission. Safarujjaman, M. (2026) *Molecularis: A Modular Foundation for Reproducible Scientific Computing* (Version 0.1.0) [computer software]. Zenodo. DOI: https://doi.org/10.5281/zenodo.24818428
