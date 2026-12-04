@@ -11,7 +11,7 @@
 <!-- ═══════════════ PUBLICATION & REPOSITORY STATUS ═══════════════ -->
 <p align="center">
   <a href="https://doi.org/10.5281/zenodo.24818428"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24818428-7B5AA6?style=flat-square&labelColor=302A35" alt="Zenodo DOI"></a>
-  <a href="https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0"><img src="https://img.shields.io/badge/SOFTWARE- v0.1.0-527D75?style=flat-square&labelColor=302A35" alt="Software release 0.1.0"></a>
+  <a href="https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0"><img src="https://img.shields.io/badge/SOFTWARE-v0.1.0-527D75?style=flat-square&labelColor=302A35" alt="Software release 0.1.0"></a>
   <a href="https://orcid.org/0009-0003-0132-332X"><img src="https://img.shields.io/badge/ORCID-0009--0003--0132--332X-A6CE39?style=flat-square&logo=orcid&logoColor=white&labelColor=302A35" alt="Author ORCID"></a>
 </p>
 
