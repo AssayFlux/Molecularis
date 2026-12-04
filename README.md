@@ -136,7 +136,7 @@ Engineering evidence for that exact commit:
 - All seven optional-profile install/test jobs and strict vulnerability-audit steps passed in the final Engine CI.
 - Core install and CLI smoke checks passed on Python 3.10, 3.11 and 3.12; Node 22 remote worker contract tests passed.
 
-A documentation-correction patch release, **0.1.1**, is being prepared on `Publication/Software/001`. It updates post-release status documentation and adds tag-triggered CI; it does not claim new scientific validation. Do not use its archive until the new candidate's CI and checksum checks pass.
+A release archive refresh release, **0.1.0**, is being prepared on `Publication/Software/001`. It updates post-release status documentation and adds tag-triggered CI; it does not claim new scientific validation. Do not use its archive until the new candidate's CI and checksum checks pass.
 
 These results are engineering evidence, not broad scientific validation. CI metadata records `scientific_validation: false`. The SBOM license fields `NOASSERTION` are not legal clearance.
 ## Performance and limitations
@@ -147,11 +147,11 @@ Successful execution, a passing test, a generated candidate or a service registr
 
 ## Software release status
 
-- **Published:** Molecularis 0.1.0 — [GitHub Release](https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0), tag `Software-v0.1.0`, commit `7451ef55952a44852fda24bd7cc43568948c7b7f`.
-- **Published asset:** `molecularis-software-release-0.1.0.zip`; SHA-256 `bc62f7f738aed72e35f542ea99beb7669aa035e72aa7a31c93db93c1c9d0c01e`.
-- **In preparation:** 0.1.1 documentation-correction patch. It must receive its own successful CI run, immutable `Software-v0.1.1` tag and separate GitHub Release. Do not overwrite or move the 0.1.0 tag.
-- **Not yet completed:** Zenodo deposit and DOI. No DOI is claimed.
-- **Legacy tag:** `v0.1.0` still points to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`; it is not the software publication tag.
+- **Target version:** Molecularis 0.1.0 — refreshed software-only archive candidate.
+- **Replacement release:** pending removal of the superseded GitHub release/tag, creation of the replacement `Software-v0.1.0` tag, and successful tagged CI.
+- **Archive status:** candidate; calculate a new SHA-256 from the rebuilt ZIP. The historical checksum is not valid for this refreshed archive.
+- **Zenodo:** no deposit or DOI is claimed.
+- **Legacy tag:** `v0.1.0` points to CORE commit `67cba00051aafbc21d026c20ef90eb681130474d`; it is distinct from the software publication tag.
 
 The repository default remains `CORE`; `Publication/Software/001` remains separate and is not merged into CORE. See the [publication preparation index](docs/publication/README.md), [release checklist](docs/publication/RELEASE_AND_PREPRINT_CHECKLIST.md), [Zenodo deposit guide](docs/publication/ZENODO_DOI_DEPOSIT_GUIDE.md), and [dependency review](docs/publication/DEPENDENCY_LICENSE_REVIEW.md). No manuscript, preprint or journal submission is part of this software-only release.
 ## Citation
