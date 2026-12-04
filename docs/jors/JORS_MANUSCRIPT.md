@@ -15,7 +15,7 @@ Molecularis is an open-source Python workbench for composing molecular and life-
 
 ### Introduction
 
-Computational research often combines tools developed for distinct scientific domains. Each tool may expose its own data structures, command-line conventions, dependency requirements and logging practices. Connecting these tools can create fragile scripts in which assumptions about input types, execution order and provenance are implicit. Reproducible computational research therefore depends not only on preserving source code, but also on documenting computational environments, inputs, outputs and the transformations linking them (1, 2).
+Computational research often combines tools developed for distinct scientific domains. Each tool may expose its own data structures, command-line conventions, dependency requirements and logging practices. Connecting these tools can create fragile scripts in which assumptions about input types, execution order and provenance are implicit. Reproducible computational research therefore depends not only on preserving source code, but also on documenting computational environments, inputs, outputs and the transformations linking them [1, 2].
 
 Molecularis addresses this software-engineering problem for molecular and life-science workflows. It is explicitly designed to support reproducible research; it is not presented as a validated scientific model, a replacement for specialist domain packages or an autonomous discovery system. Its contribution is a common execution and artifact framework through which bounded domain operations can be registered, invoked and inspected.
 
@@ -118,11 +118,11 @@ The author declares no competing interests.
 
 ## References
 
-1. Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. Best practices for scientific computing. PLoS Biol. 2014;12(1):e1001745. doi:10.1371/journal.pbio.1001745.
+[1] Wilson G, Aruliah DA, Brown CT, Chue Hong NP, Davis M, Guy RT, et al. (2014) Best practices for scientific computing. PLoS Biol 12(1): e1001745. doi:10.1371/journal.pbio.1001745.
 
-2. Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. The FAIR Guiding Principles for scientific data management and stewardship. Sci Data. 2016;3:160018. doi:10.1038/sdata.2016.18.
+[2] Wilkinson MD, Dumontier M, Aalbersberg IJJ, Appleton G, Axton M, Baak A, et al. (2016) The FAIR Guiding Principles for scientific data management and stewardship. Sci Data 3: 160018. doi:10.1038/sdata.2016.18.
 
-3. Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics. 2009;25(11):1422-3. doi:10.1093/bioinformatics/btp163.
+[3] Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, et al. (2009) Biopython: freely available Python tools for computational molecular biology and bioinformatics. Bioinformatics 25(11): 1422–1423. doi:10.1093/bioinformatics/btp163.
 
-4. Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods. 2020;17:261-72. doi:10.1038/s41592-019-0686-2.
+[4] Virtanen P, Gommers R, Oliphant TE, Haberland M, Reddy T, Cournapeau D, et al. (2020) SciPy 1.0: fundamental algorithms for scientific computing in Python. Nat Methods 17: 261–272. doi:10.1038/s41592-019-0686-2.
 
