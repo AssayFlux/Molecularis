@@ -219,6 +219,34 @@ jobs:
             artifacts/publication-benchmarks/domain-suite/
           if-no-files-found: error
 
+  package-build:
+    name: Build and smoke-test distributable packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build source and wheel distributions
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+          python -m zipfile -l dist/*.whl
+          tar -tzf dist/*.tar.gz
+      - name: Install built wheel into an isolated environment
+        run: |
+          python -m venv /tmp/molecularis-wheel-test
+          /tmp/molecularis-wheel-test/bin/python -m pip install --no-deps dist/*.whl
+          /tmp/molecularis-wheel-test/bin/python -c "import molecularis; print('Molecularis package import: PASS')"
+          /tmp/molecularis-wheel-test/bin/molecularis --help
+      - name: Upload release-candidate package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: molecularis-package-build
+          path: dist/*
+          if-no-files-found: error
+
   scientific-optional-profiles:
     runs-on: ubuntu-latest
     timeout-minutes: 35
