@@ -62,9 +62,19 @@ This section records the checklist text supplied by the author on 4 December 202
 | All authors gave permission and meet authorship guidelines | **Author confirmation required** | One author is listed. The author must confirm the author/contributor attribution and permission statement at submission. |
 | Agree to APC payment terms; waiver request at submission | **Author accepted obligation** | Author explicitly accepts APC payment obligations if accepted and a waiver is not granted. A full-waiver request can still be submitted, but remains subject to written journal approval. Confirm the actual fee and payment terms in the portal before final submission. |
 
-### Release and package-installation follow-up
+### Release and package-installation status
 
-The current installation command installs the immutable Git tag directly from GitHub, so it is versioned and reproducible, but this does not satisfy the strongest package-registry interpretation of the JORS checklist. Do not claim PyPI/conda availability until a real registry release exists. Before attempting publication, verify the normalized distribution name, build wheel and source distribution from the tagged source, test installation in a clean environment, inspect package contents and metadata, and the author has explicitly authorized PyPI publication; verify the prepared `Publication/Software/002` source, create the immutable `PyPI-v0.1.0` tag only after tests pass, configure the PyPI trusted publisher for owner `AssayFlux`, repository `Molecularis`, workflow filename `workflow.yml` and environment `pypi`; run the workflow against `PyPI-v0.1.0` and verify https://pypi.org/project/molecularis/ lists version 0.1.0 before claiming registry availability.
+The PyPI registry release is complete. GitHub Actions run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) built the wheel and source distribution, passed strict package validation, and uploaded both artifacts with HTTP 200 OK responses through Trusted Publishing. The PyPI project is https://pypi.org/project/Molecularis/0.1.0/ and the version-pinned installation command is:
+
+```bash
+python -m pip install Molecularis==0.1.0
+```
+
+The workflow logs verify upload, not an independent clean-environment `pip install` performed after publication. That separate installation smoke test remains recommended before submission. Conda availability is not claimed. The immutable Zenodo and `Software-v0.1.0` release artifacts were not modified.
+
+### Article category and research-claim boundary
+
+This submission is prepared as a **JORS peer-reviewed Software Metapaper**. JORS describes Software Metapapers as peer-reviewed articles about reusable research software; it also publishes full-length research papers on creating, maintaining and evaluating research software. The current manuscript documents software architecture, availability, quality-control evidence and reuse potential. It does not report a new empirical scientific study. Recasting it as a conventional full-length research paper would require a defined research question, defensible methods, results, comparison data and analysis that are not established by the current manuscript. Do not invent or infer those results.
 
 ## Journal requirements checked
 
