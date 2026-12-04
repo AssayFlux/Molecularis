@@ -64,11 +64,24 @@ Important limitations remain. The service implementations have not all undergone
 
 **Dependencies:** No mandatory runtime dependencies for the core package. Optional dependency groups are declared in `pyproject.toml`. External executables, datasets and model weights are not bundled by default.
 
-**Software location:**  
-- Source repository: https://github.com/AssayFlux/Molecularis  
-- Versioned software release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0  
-- Archived software record: https://doi.org/10.5281/zenodo.24818428 [5]  
-- License: Apache License 2.0 for project-authored software, with third-party components retaining their own terms and notices.
+**Software location**
+
+**Archive**
+- Name: Zenodo
+- Persistent identifier: https://doi.org/10.5281/zenodo.24818428 [5]
+- Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
+- Publisher: Zenodo
+- Version published: 0.1.0
+- Date published: 04 December 2026
+
+**Code repository**
+- Name: GitHub
+- Identifier: https://github.com/AssayFlux/Molecularis
+- Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
+- Versioned release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0
+- Date published: 04 December 2026
+
+**Language:** English.
 
 **Version:** 0.1.0  
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
