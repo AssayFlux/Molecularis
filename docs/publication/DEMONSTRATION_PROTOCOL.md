@@ -74,7 +74,7 @@ Maximum component-wise absolute error decreased by factors 16.003 and 651.833. P
 3. Three step sizes showed decreasing error and mass-balance residuals below 1.5 × 10⁻¹⁵ mol/L.
 4. The result remains a synthetic mathematical reference demonstration, not experimental or broad scientific validation.
 
-**Still required after release tagging:** rerun from the exact tagged commit and archive the final evidence bundle in a persistent DOI repository.
+**Completed for version 0.1.0:** the exact tagged commit was tested in the release-pinned Engine CI and independent clean-runner workflows; the software archive is preserved on Zenodo and the run artifacts retain the evidence manifest and checksums.
 
 ## Why these two workflows
 
