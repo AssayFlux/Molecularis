@@ -11,7 +11,7 @@ Molecularis is an open-source Python workbench for composing and inspecting mole
 
 **Keywords:** research software; reproducible computing; computational biology; scientific workflows; software provenance; Python; modular architecture
 
-## Overview
+## (1) Overview
 
 ### Introduction
 
@@ -54,7 +54,7 @@ The repository also includes unit and integration tests, schema validation, benc
 
 Important limitations remain. The service implementations have not all undergone independent domain-expert review or broad comparison against experimental truth sets. Platform-wide P0 security and operational acceptance remains open. In particular, the local runtime should not be treated as an adversarial-code sandbox, and the project does not claim clinical readiness, diagnostic use, patient-data privacy certification or validated biological prediction. Performance is workload-dependent; the project retains a documented sequence-alignment benchmark in which its implementation was slower than the specialised Biopython reference for the tested workload.
 
-## Availability
+## (2) Availability
 
 **Operating system:** Cross-platform Python environment supported by Python 3.10 or newer. The repository's CI currently verifies Linux runners; other operating systems may require additional validation.
 
@@ -70,7 +70,7 @@ Important limitations remain. The service implementations have not all undergone
 - Name: Zenodo
 - Persistent identifier: https://doi.org/10.5281/zenodo.24818428 [5]
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
-- Publisher: Zenodo
+- Publisher: Md Safarujjaman (software archive depositor)
 - Version published: 0.1.0
 - Date published: 04 December 2026
 
@@ -79,17 +79,17 @@ Important limitations remain. The service implementations have not all undergone
 - Identifier: https://github.com/AssayFlux/Molecularis
 - Licence: Apache License 2.0 for project-authored software; third-party components retain their own licences and notices.
 - Versioned release: https://github.com/AssayFlux/Molecularis/releases/tag/Software-v0.1.0
-- Date published: 04 December 2026
+- Date published: 04/12/26
 
-**Language:** English.
+**Language:** English (repository, software and supporting documentation).
 
 **Version:** 0.1.0  
 **Author:** Md Safarujjaman, ORCID 0009-0003-0132-332X.  
-**Contributors:** The release metadata identifies Md Safarujjaman as the software author. Any additional contributors should be credited if the repository history or author records establish contributions before submission.
+**List of contributors:** Md Safarujjaman — software development, project maintenance and documentation; Independent Researcher. The version 0.1.0 release metadata identifies no additional software contributors. The author should recheck the repository's contributor and attribution records before submission.
 
 The software archive is version-specific and citable. The journal article, if accepted, will have its own publication record and DOI; the Zenodo DOI above identifies the software release, not a peer-reviewed article.
 
-## Reuse Potential
+## (3) Reuse Potential
 
 Molecularis may be useful to researchers and research-software developers who need to connect heterogeneous molecular and life-science operations while retaining explicit data contracts and computational lineage. The shared capability registry and Rulebook execution model provide a starting point for adding domain operations without requiring every service to invent its own command interface, artifact format or provenance mechanism.
 
