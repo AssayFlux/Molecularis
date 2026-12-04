@@ -2,7 +2,7 @@
 
 **Status: the author confirms the public Zenodo DOI https://doi.org/10.5281/zenodo.24818428 is verified. This repository audit has not independently downloaded the Zenodo file; the deposited archive checksum comparison remains open.**
 
-## Exact archive to deposit
+## Expected source-release archive for comparison
 
 - File: `molecularis-software-release-0.1.0.zip`
 - Size: 790,598 bytes
@@ -10,7 +10,7 @@
 - Direct asset: https://github.com/AssayFlux/Molecularis/releases/download/Software-v0.1.0/molecularis-software-release-0.1.0.zip
 - GitHub release asset digest (SHA-256): `c1addb2f477b4e43a3a5bf5bf96a38520fbb585a1c8551c43a4a72969c4b6c34`
 
-The release API reports the digest above for the exact asset. After downloading the file for deposit, independently calculate SHA-256 locally and compare it with this value before uploading. After Zenodo upload, download the deposited file again and compare the checksum a second time.
+The GitHub release API reports the digest above for the exact source asset. To complete the remaining archive-integrity check, download the already-published file from the Zenodo record, calculate its SHA-256 locally, and compare it with this GitHub digest. Do not create a replacement deposit or overwrite the existing Zenodo record as part of this check.
 
 ## Metadata prepared
 
