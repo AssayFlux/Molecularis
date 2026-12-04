@@ -1,4 +1,6 @@
-# Zenodo DOI deposit procedure
+# Zenodo DOI deposit procedure — software-only release
+
+**Scope:** archive the Molecularis software release only. No paper/preprint is included in this deposit. Scientific validation and future manuscripts are separate later work.
 
 **Status:** preparation guide only. Molecularis has not been deposited in Zenodo and has no DOI. Do not state that a DOI exists until Zenodo confirms publication and provides the record.
 
@@ -9,7 +11,7 @@ Do not create or publish a public software release until all of the following ar
 1. The author has confirmed ownership or permission for every source contribution and bundled material.
 2. Third-party source, dependency, data, model-weight, example and external-adapter terms have been inventoried and reviewed. The current SPDX SBOM contains unresolved `NOASSERTION` entries; it is not a license-compatibility opinion.
 3. The chosen outbound license is compatible with every included contribution and redistributed asset. The current repository metadata says Apache-2.0; that metadata alone does not establish rights.
-4. The final manuscript claims, citations, tables, figures and dependency versions have been checked against the exact release candidate.
+4. The software description, README claims, citation metadata, package contents and dependency versions have been checked against the exact release candidate. No manuscript is required for this software-only deposit.
 5. The exact release commit has passed the required CI and independent reproduction gates. A moving branch name is not a release identifier.
 6. The release archive has been inspected for secrets, private data, accidental caches, local paths and files that should not be redistributed.
 
@@ -38,13 +40,13 @@ After all release gates pass:
 Compare the draft with `.zenodo.json`, `CITATION.cff` and the release tag:
 
 - **Upload type:** Software.
-- **Title:** Molecularis: A Modular Foundation for Reproducible Scientific Computing.
+- **Title:** Molecularis (software release). Use the exact project title approved in the release metadata; do not imply a paper is included.
 - **Version:** exact tagged version.
 - **Creator:** Md Safarujjaman.
 - **ORCID:** 0009-0003-0132-332X.
 - **Affiliation:** Independent Researcher (author-confirmed).
 - **License:** only the license cleared by the completed rights review.
-- **Description:** accurately state the bounded engineering/reference evidence and limitations; preserve `scientific_validation: false` and do not imply general biological, clinical, security or journal validation.
+- **Description:** describe the software, supported features, installation and reproducibility evidence only. Preserve `scientific_validation: false`; explicitly state that broad biological, clinical and security validation are not claimed. Do not present this deposit as a paper.
 - **Related identifier:** the GitHub repository/release URL with the appropriate relation.
 - **Keywords:** scientific computing, computational biology, molecular science, reproducible research, software provenance and Python.
 
@@ -57,9 +59,9 @@ Inspect the actual archive file list and download/open the archive before public
 3. Open the public DOI landing page and verify title, authors, ORCID, affiliation, version, license, description, publication date and downloadable archive.
 4. Download the archived file and independently calculate SHA-256. Record the digest, file size, DOI URL, Zenodo record ID, GitHub tag, release URL and commit SHA in the repository's release evidence.
 5. Confirm the DOI resolves from a clean browser session and that the archive is the intended tagged source.
-6. Update `CITATION.cff`, manuscript Availability section, README and release checklist with the real DOI and exact tag only after verification.
+6. Update `CITATION.cff`, README and release checklist with the real DOI and exact tag only after verification. Update any future manuscript only when one is separately prepared.
 7. Run post-tag CI and confirm that the tagged source still passes. Keep the branch and CORE separate; do not merge them as part of publication preparation.
 
 ## Current Molecularis status
 
-As of the current publication preparation, no immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Third-party license/data/model rights review and the final citation-to-code audit remain open. Stage 7 is therefore partial. The latest previously verified branch-head runs are CI #948 and independent reproduction #39 on commit `8b2cd15007029493dceedbbc999f7da80cc3fb6a`; later documentation edits must not be described as tested until new runs confirm them.
+As of this guide's latest verified status, no immutable tag, GitHub Release, Zenodo deposit or DOI has been created. Third-party license/data/model rights review, clean-install verification and release archive inspection remain open. Manuscript citation-to-code review, journal/preprint policy and broad scientific validation are explicitly deferred and are not requirements for this software-only deposit. Retest the final branch commit and exact release tag before archiving.
