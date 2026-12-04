@@ -66,6 +66,8 @@ This section records the checklist text supplied by the author on 4 December 202
 
 ### Release and package-installation status
 
+The JORS branch's `pyproject.toml` has been aligned with the published `PyPI-v0.1.0` package metadata (`name = "Molecularis"`, README long-description metadata, and version `0.1.0`). Comparing `Software-v0.1.0` with `Publication/Software/002` shows three packaging commits ahead and only `pyproject.toml` changed; no Python source/runtime files changed between those refs. The JORS branch now uses the same package metadata as the PyPI release branch.
+
 The PyPI registry release is complete. GitHub Actions run [47332381396](https://github.com/AssayFlux/Molecularis/actions/runs/47332381396) built the wheel and source distribution, passed strict package validation, and uploaded both artifacts with HTTP 200 OK responses through Trusted Publishing. The PyPI project is https://pypi.org/project/Molecularis/0.1.0/ and the version-pinned installation command is:
 
 ```bash
